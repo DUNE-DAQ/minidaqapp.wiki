@@ -3,7 +3,7 @@ Welcome to the minidaqapp wiki!
 ### Repository Notes
 
 Some initial notes on repositories, 16-Dec-2020 (all of these are in the DUNE-DAQ project):
-* _minidaqapp_ - (this repository) is currently envisioned to simply have configuration elements for the overall MiniDAQApp process. The DAQModules and supporting code is expected to be drawn from other repositories.
+* _minidaqapp_ - (this repository) is currently envisioned to simply have configuration elements for the overall MiniDAQApp process. The DAQModules and supporting code are expected to be drawn from other repositories.
 * _dataformats_ - has the code for raw data structures.  Currently, this includes both data that is produced by the detector electronics and data that is produced by the DAQ system (that becomes part of the raw data). 
 * _tbd1_ - has the messages that are passed between DAQModules in the MiniDAQApp.  (These messages are data structures that are only used inside the DAQ.)
 * _readout_ - this repository has the DAQModules and supporting code for the Readout/Upstream DAQ part of the MiniDAQApp.
