@@ -27,7 +27,8 @@
    * there were other topics that were discussed, and Eric will incorporate those
 1. Repositories
    * it was proposed to rename _daq-rawdata_ to _dataformats_ **and** add the DAQ raw data format classes/structures that Eric and Phil have been working on to this repo.  So, this repo will have raw data decoders and DAQ data structures.
-   * Alessandro will create a new repo named minidaqapp which we will use to store the overall application configuration (jsonnet and json).  And, if you are reading this, you realize that I will be using this repo as a convenient place to provide notes, etc. on the overall application.
+   * Alessandro will create a new repo named minidaqapp which we will use to store the overall application configuration (jsonnet and json).  And, if you are reading this, you realize that I will also be using this repo as a convenient place to provide notes, etc. on the overall application.
+   * Adam and Alessandro will work out what the “dataflow” repo should be called.
 1. We looked at the configurations that we have so far for the TriggerDecisionEmulator test environment and the FakeMiniDAQApp sample environment in the _ddpdemo_ repo.
    * There was a question from Roland about what type of configuration information is available to DAQModules at the INIT transition - only information about the Queues.  Module-specific configuration should be provided in the CONF step.
 1. Updates from the sub-groups:
