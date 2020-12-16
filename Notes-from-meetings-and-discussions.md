@@ -23,24 +23,16 @@ Topics of discussion at the MiniDAQApp meeting:
    * We talked about the use of typedefs for our DAQ raw data structures.  A consensus was not reached.
    * Component lists - we agreed that "actual" components can be determine from the data Fragments present in the TriggerRecord.  For the list of requested components that we store in the TriggerRecordHeader, it would be nice to use an old-school representation (i.e. not an std::vector) so that an extra serialization step will not be needed.
    * operator<< is desirable.  There was some discussion about whether this could/should include the raw data.  TBD.
-
-daqrawdata
-* both the existing decoders and the data structures that the DAQ adds/controls
-
-dataformats  (daq-rawdata will become this)
-
-We will put the common data structures in the existing repo that Roland mentioned
-
-
-The “init” transition does not include module-specific configuration; just queues
-ome possible topics of discussion that I have noted:
-“MiniDAQApp” name
-Style Guide updates (and corresponding code changes)
-contents of the messages and data structures
-configuration
-updates from the sub-groups
-data structures and messages
-readout
-dataflow
-trigger decision emulator
-updates to the diagrams (I’ll probably just talk with Giovanna offline)
+   * there were other topics that were discussed, and Eric will incorporate those
+1. Repositories
+   * it was proposed to rename _daq-rawdata_ to _dataformats_ **and** add the DAQ raw data format classes/structures that Eric and Phil have been working on to this repo.  So, this repo will have raw data decoders and DAQ data structures.
+   * Alessandro will create a new repo named minidaqapp which we will use to store the overall application configuration (jsonnet and json).  And, if you are reading this, you realize that I will be using this repo as a convenient place to provide notes, etc. on the overall application.
+1. We looked at the configurations that we have so far for the TriggerDecisionEmulator test environment and the FakeMiniDAQApp sample environment in the _ddpdemo_ repo.
+   * There was a question from Roland about what type of configuration information is available to DAQModules at the INIT transition - only information about the Queues.  Module-specific configuration should be provided in the CONF step.
+1. Updates from the sub-groups:
+   * we had already discussed the messages and data structures...
+   * Phil described the configuration parameters that are currently available in the TriggerDecisionEmulator and how those can be used to specify the different TriggerDecisions (e.g. ones with varying readout windows)
+   * For the Dataflow scope, we described the skeleton application and our current work assignments:  Carlos: RequestGeneator, Marco: FragmentReceiver, Adam: DataWriter
+   * I've copied the update from Roland on the Readout part below
+1. Updates to diagrams - I'll work on those
+1. Next meeting: January 5th or 6th.  The goal is to have a working meeting in which we are integrating the various parts together.  Of course, we will be starting such integration as soon as we can.
