@@ -65,6 +65,6 @@ We will have 2 source Modules per physicial FELIX card (with configurable output
 
 ### Notes from the DFWG meeting
 
-Phil gave a nice presentation on our work on the MiniDAQApp.  A couple of suggestions came out of the ensuing discussion:
+Phil gave a [nice presentation on our work on the MiniDAQApp](https://indico.fnal.gov/event/46960/).  A couple of suggestions came out of the ensuing discussion:
 1. It would be nice to have a list of the repositories that contain the various code pieces.  (To help with this, I started a list on the _minidaqapp_ repo Wiki page.)
-1. We should remember to run tests in which the TriggerDecision asks for data that is no longer in the Upstream DAQ buffers, to verify tha this situation is gracefully handled.  This came out of a discussion about how the different time values in the as;ldf message are used.
+1. We should remember to run tests in which the TriggerDecision asks for data that is no longer in the Upstream DAQ buffers, to verify tha this situation is gracefully handled.  This came out of a discussion about how the different time values in the TimeSync message are used.
