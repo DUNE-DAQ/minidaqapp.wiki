@@ -1,8 +1,9 @@
-16-Dec-2020; Notes from MiniDAQApp discussion and DFWG meeting; Kurt's notes
+## 16-Dec-2020
 
-Topics of discussion at the MiniDAQApp meeting:
+### Notes from MiniDAQApp meeting/discussion, Kurt's notes
+
 1. starting to use the “MiniDAQApp” name - no objections
-1. Style guide updates.  A general proposal was to import Google recommendations on variable names.  I'm not sure if that is consistent with the specific choices that we discussed, but here are the specific choices:
+1. Style Guide updates.  A general proposal was to import Google recommendations on variable names.  I'm not sure if that is consistent with the specific choices that we discussed, but here are the specific choices:
    1. local variables have lower-case letters and underscores ("my_value")
    1. class data members have lower-case letters, underscores, and a trailing underscore ("my_data_member_")
    1. static data members: capitals or "s_"?  I think that the consensus was all upper-case letters with underscores, but I could be wrong.
@@ -36,3 +37,34 @@ Topics of discussion at the MiniDAQApp meeting:
    * I've copied the update from Roland on the Readout part below
 1. Updates to diagrams - I'll work on those
 1. Next meeting: January 5th or 6th.  The goal is to have a working meeting in which we are integrating the various parts together.  Of course, we will be starting such integration as soon as we can.
+
+### Notes from Roland
+
+Please find below the status of Readout Modules and software libraries:
+
+- We discussed with Giovanna few weeks ago, that due to the possiblity that the readout will need to deal with more than just 3 (WIB/PD/TP) kind of raw data, a generic  templated Readout functional elements could help a lot on the long-run. 
+- I had a look and followed the discussion about the templated DAQModules and network queues, and had a discussion with Phil about this. I got inspired by the implementation, as it's very similar that I would like to solve in the readout.
+ I adapted the mechanisms and came up with the attached design for the functional elements. (The RequestHandler is not on it, but it's already implemented on a similar fashion.)
+
+- The Readout package consists of 2 kinds of DAQModules:
+ +Source modules (FelixCard, FakeCard, any module that does not have input queues, as they generate data and push FE raw data pointers to output appfwk queues.
+   -> FelixCardReader : 80% done, I have some issues with unfinished configuration and a missing lib in the UPS product...
+   -> FakeCardReader : Done. I can simulate WIB links (with an adjustable ratelimiter) to create WIB Frames (from a small ProtoDUNE FELIX link dump file). (It also configured to !fake! the timestamp, to increment them by 25 ticks, simulating a proper stream. I'm planning to add configurable, or triggerable ways to inject malformed, error frames.) 
+
+ + Handler module:
+   -> Contains a templated "context"/"ReadoutModel" that acts as a glue to instantiate FE raw type specific raw-processor pipeline, latency buffer, and request handler implementations.
+   -> I have a full chain working for the WIB (12 x WIB frame char array) raw type, up to the point that I'm removing the old, non-requested data. (Included timestampt continuity check and ways to extend the raw-checker pipeline.
+   -> I'm ready to implement the "Requested Data" domain's last remaining feature: the extraction and pushing the Fragment to the output queues.
+   -> As soon as I see the "dataformats" package expanded with the DataRequest  and the Fragment, I'll finish the remaining parts. (I'll also add a "fake-self-trigger" module, as an integrity/performance tester module for spike-, ramp-, and other test schenarios. 
+
+Example running can be found under:
+https://urldefense.proofpoint.com/v2/url?u=https-3A__github.com_DUNE-2DDAQ_readout&d=DwIF-g&c=gRgGjJ3BkIsb5y6s49QqsA&r=lfJn8IlK95ZGuafYS9SD4g&m=hRRO0KMScbznLyC7vvguWBc4-XrSugGUiosHE6lQPl0&s=92q3NDIGuqis7r1hHCP1YTH-qIJKhH0obciEMTaPh6w&e= 
+(I'll extend the README with a link to a small ProtoDUNE dump file that contains 10 superchunks, and I'm using for testing.)
+
+We will have 2 source Modules per physicial FELIX card (with configurable output queue types), and individual instances of Handler modules per logical link. (10 for WIB links, 2 for TPs, X for PDs.)
+
+### Notes from the DFWG meeting
+
+Phil gave a nice presentation on our work on the MiniDAQApp.  A couple of suggestions came out of the ensuing discussion:
+1. It would be nice to have a list of the repositories that contain the various code pieces.  (To help with this, I started a list on the _minidaqapp_ repo Wiki page.)
+1. We should remember to run tests in which the TriggerDecision asks for data that is no longer in the Upstream DAQ buffers, to verify tha this situation is gracefully handled.  This came out of a discussion about how the different time values in the as;ldf message are used.
