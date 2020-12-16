@@ -12,4 +12,4 @@ Some initial notes on repositories, 16-Dec-2020 (all of these are in the DUNE-DA
 
 ### Developer Notes
 
-[[Notes from meetings and discussions|Notes from meetings and discussions]]
+* [[Notes from meetings and discussions|Notes from meetings and discussions]]
