@@ -9,3 +9,7 @@ Some initial notes on repositories, 16-Dec-2020 (all of these are in the DUNE-DA
 * _readout_ - this repository has the DAQModules and supporting code for the Readout/Upstream DAQ part of the MiniDAQApp.
 * _tbd2_ - has the code for the Dataflow part of the MiniDAQApp (e.g. gathering Fragments into TriggerRecords, writing TriggerRecords into HDF5 files)
 * _trigemu_ - has the code for the Trigger Decision Emulator
+
+### Developer Notes
+
+[[Notes from meetings and discussions|Notes from meetings and discussions]]
