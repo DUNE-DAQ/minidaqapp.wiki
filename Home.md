@@ -1,5 +1,7 @@
 Welcome to the minidaqapp wiki!
 
+[[MiniDAQApp Diagrams|MiniDAQApp Diagrams]]
+
 ### Repository Notes
 
 To help people understand/remember where the various pieces of the MiniDAQApp are located, here is a list of the repositories that contribute (valid as of 16-Dec-2020):
