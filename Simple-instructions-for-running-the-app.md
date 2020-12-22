@@ -12,14 +12,14 @@
 1. add HighFive setup lines to your .dunedaq_area file:
 ```
 3d2
-<     "/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev"
+<     "/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev" 
 23d21
 <     "highfive v2_2_2 e19:prof"
 ```
 1. add the new repositories to the sourcecode/CMakeLists.txt file:
 ```
 24c24
-< set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "ipm" "driver" "udaq-readout" "dataformats" "dfmessages" "ddpdemo" "listrev" "dfmodules")
+< set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "ipm" "driver" "udaq-readout" "dataformats" "dfmessages" "ddpdemo" "listrev" "trigemu" "dfmodules")
 ---
 > set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "ipm" "driver" "udaq-readout" "ddpdemo" "listrev")
 ```
