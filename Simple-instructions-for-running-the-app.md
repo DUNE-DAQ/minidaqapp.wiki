@@ -6,7 +6,7 @@
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/EmulatedFragments`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git`
 1. add HighFive setup lines to your .dunedaq_area file:
