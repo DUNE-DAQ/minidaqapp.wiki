@@ -35,6 +35,6 @@
    * `git checkout feature/HDF5WriterConfig`
    * 'cd ../minidaqapp`
    * `git checkout feature/WorkBranchForDFModuleChanges`
-   * 'cd ../..`
+   * `cd ../..`
    * do a clean rebuild
 * Please Note that once you update to this code, you will need to delete the HDF5 file that is created in MyTopDir after every time that you run `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
