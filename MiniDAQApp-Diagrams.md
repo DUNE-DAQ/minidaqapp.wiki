@@ -10,6 +10,6 @@ Here is a view of the Readout Scope internals.
 
 ***
 
-Here is a view of the app from the perspective of the Dataflow Scope.  (Actually, this diagram is more along the lines of what a demo application would look like in which the Dataflow part has the actual DAQModules that will be crated, and the parts outside of the DF Scope are emulators.)
+Here is a view of the app from the perspective of the Dataflow Scope.  It has some fake pieces along with some real ones (e.g. TriggerDecisionEmulator and DataWriter).
 
-![](https://user-images.githubusercontent.com/36311946/102424949-e7868680-3fd1-11eb-8cc2-c9536b2c3d52.png)
+![](https://user-images.githubusercontent.com/36311946/102998960-d10a8e80-44ed-11eb-94f4-12f52a5c5c45.png)
