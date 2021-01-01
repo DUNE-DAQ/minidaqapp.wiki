@@ -28,3 +28,13 @@
 1. `setup_runtime_environment`
 1. `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
 
+### Additional notes as of 02-Jan-2021
+
+* to pick up the latest code and configuration changes, including some initial _Inhibit_ generation and some writing of the data to an HDF5 file, update to the following code in your software area:
+   * `cd sourcecode/dfmodules`
+   * `git checkout feature/HDF5WriterConfig`
+   * 'cd ../minidaqapp`
+   * `git checkout feature/WorkBranchForDFModuleChanges`
+   * 'cd ../..`
+   * do a clean rebuild
+* Please Note that once you update to this code, you will need to delete the HDF5 file that is created in MyTopDir after every time that you run `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
