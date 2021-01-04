@@ -36,7 +36,8 @@
    * `cd ../minidaqapp`
    * `git checkout feature/WorkBranchForDFModulesChanges`
    * `cd ..`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git 
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
+   * `git checkout develop` 
    * `cd ..`
    * do a clean rebuild
 * Please Note that once you update to this code, you will need to delete the HDF5 file that is created in MyTopDir after every time that you run `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
