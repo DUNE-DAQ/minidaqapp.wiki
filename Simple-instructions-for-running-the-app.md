@@ -37,6 +37,7 @@
    * `git checkout feature/WorkBranchForDFModulesChanges`
    * `cd ..`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
+   * `cd daq-cmake`
    * `git checkout develop` 
    * `cd ..`
    * do a clean rebuild
