@@ -30,6 +30,8 @@
 
 ### Additional notes as of 02-Jan-2021
 
+**Apologies:  the steps described below are not working as of 04-Jan-2021.  There is a problem with building and running one of the _dfmodules_ unit tests.  Hopefully, this will be resolved soon.**
+
 * to pick up the latest code and configuration changes, including some initial _Inhibit_ generation and some writing of the data to an HDF5 file, update to the following code in your software area:
    * `cd sourcecode/dfmodules`
    * `git checkout feature/HDF5WriterConfig`
