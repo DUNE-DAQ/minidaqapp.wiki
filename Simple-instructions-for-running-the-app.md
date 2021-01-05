@@ -1,12 +1,13 @@
 
-### Steps as of 22-Dec-2020
+### Steps as of 05-Jan-2021
 
 1. create a new software area using the instructions for dunedaq-v2.0.0
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/EmulatedFragments`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git`
 1. add HighFive setup lines to your .dunedaq_area file:
@@ -27,18 +28,4 @@
 1. `build_daq_software.sh --install`
 1. `setup_runtime_environment`
 1. `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
-
-### Additional notes as of 04-Jan-2021
-
-* to pick up the latest code and configuration changes, including some initial _Inhibit_ generation and some writing of the data to an HDF5 file, update to the following code in your software area:
-   * `cd sourcecode/dfmodules`
-   * `git checkout feature/HDF5WriterConfig`
-   * `cd ../minidaqapp`
-   * `git checkout feature/WorkBranchForDFModulesChanges`
-   * `cd ..`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
-   * `cd daq-cmake`
-   * `git checkout develop` 
-   * `cd ../..`
-   * do a clean rebuild
-* Please Note that once you update to this code, you will need to delete the HDF5 file that is created in MyTopDir after every time that you run `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
+   * Please Note that youu will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
