@@ -4,7 +4,7 @@
 1. create a new software area using the instructions for dunedaq-v2.0.0
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git`
