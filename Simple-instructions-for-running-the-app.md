@@ -32,15 +32,15 @@
 
 ### Steps to enable and view TRACE messages
 
-In our code, we have added "TRACE" statements to provide additional debugging information beyond what is output with ERS reporting.  These statements start with "TLOG(TLVL_DEBUG)" or "TLOG(<a number>)".  By default, many of these messages do *not* get written anywhere because their "trace level" (the number that is given as the argument to the TLOG macro) has not been enabled.  However, it is straightforward to enable these messages and then view them.  
+In our code, we have added "TRACE" statements to provide additional debugging information beyond what is output with ERS reporting.  These statements start with "TLOG(TLVL_DEBUG)" or "TLOG(&lt;a number&gt;)".  By default, many of these messages do *not* get written anywhere because their "TRACE level" (the number that is given as the argument to the TLOG macro) has not been enabled.  However, it is straightforward to enable these messages and then view them.  
 
-Here are suggested steps.  These are in addition to the usual setting up of the build and runtime environment.
+Here are suggested steps for doing that.  These steps are 'in addition' to the usual setting up of the build and runtime environment.
 * `export TRACE_FILE=<MyTopDir>/log/<MyUserName>_dunedaq.trace`
    * for example, `export TRACE_FILE=/afs/cern.ch/work/b/biery/public/dunedaq/current/log/biery_dunedaq.trace`
 * run the application using the `daq_application` command above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
 * run `tlvls`
-   * this outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
+   * this command outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
 * enable levels with `tonM -n <TRACE NAME> <level>`
    * for example. `tonM -n DataWriter 27`
 * re-run `tlvls` to confirm that the expected level is now set
