@@ -28,13 +28,22 @@
 1. `build_daq_software.sh --install`
 1. `setup_runtime_environment`
 1. `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
-   * Please Note that youu will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
+   * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
 
+### Steps to enable and view TRACE messages
 
-set the TRACE_FILE env variable
-run the application
-exit the app
-run "tlvls" (shows all of the levels
-enable some levels (with "tonM -n DataWriter 27")
-run the app again
-tshow - | more (entries are in reverse time order)
+In our code, we have added "TRACE" statements to provide additional debugging information beyond what is output with ERS reporting.  These statements start with "TLOG(TLVL_DEBUG)" or "TLOG(<a number>)".  By default, many of these messages do *not* get written anywhere because their "trace level" (the number that is given as the argument to the TLOG macro) has not been enabled.  However, it is straightforward to enable these messages and then view them.  
+
+Here are suggested steps.  These are in addition to the usual setting up of the build and runtime environment.
+* `export TRACE_FILE=<MyTopDir>/log/<MyUserName>_dunedaq.trace`
+   * for example, `export TRACE_FILE=/afs/cern.ch/work/b/biery/public/dunedaq/current/log/biery_dunedaq.trace`
+* run the application using the `daq_application` command above
+   * this populates the list of already-enabled TRACE levels so that you can view them in the next step
+* run `tlvls`
+   * this outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
+* enable levels with `tonM -n <TRACE NAME> <level>`
+   * for example. `tonM -n DataWriter 27`
+* re-run `tlvls` to confirm that the expected level is now set
+* re-run the application
+* view the TRACE messages using `tshow | tdelta -ct 1 | more`
+   * note that the messages are displayed in reverse time order
