@@ -49,8 +49,9 @@ Here are suggested steps for doing that.  These steps are 'in addition' to the u
    * note that the messages are displayed in reverse time order
 
 A couple of additional notes:
-* The "level" that is displayed in the 7th column of the `tshow` output is offset by 8 from the level number that appears in the code.  (I presume that this is related to the TRACE+ERS integration.  That is, probably some number of lower-numbered levels are used for ERS messages and/or reserved for TRACE+ERS.)
+* For debug-level messages (TRACE levels above 4), the "level" that is displayed in the 7th column of the `tshow` output is offset by 8 from the level number that appears in the code.  (I presume that this is related to the TRACE+ERS integration.  That is, probably some number of lower-numbered levels are used for ERS messages and/or reserved for TRACE+ERS.)
 * There are many other TRACE 'commands' that allow you to enable and disable messages.  For example,
    * `tonMg <level>` enables the specified level for *all* TRACE names (the "g" means global in this context)
    * `toffM -n <TRACE NAME> <level>` disables the specified level for the specified TRACE name
    * `toffMg <level>` disables the specified level for *all* TRACE names
+   * `tlvlM -n <TRACE name> <mask>` enables all of the levels specified in the bitmask
