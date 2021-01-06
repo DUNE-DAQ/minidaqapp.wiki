@@ -29,3 +29,12 @@
 1. `setup_runtime_environment`
 1. `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
    * Please Note that youu will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
+
+
+set the TRACE_FILE env variable
+run the application
+exit the app
+run "tlvls" (shows all of the levels
+enable some levels (with "tonM -n DataWriter 27")
+run the app again
+tshow - | more (entries are in reverse time order)
