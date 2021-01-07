@@ -21,3 +21,5 @@ The exact commit hashes and branches of everything in my working area are:
 ```
 
 `minidaqapp/schema/slightlyreal-minidaq-app-readout-timesyncs.jsonnet` is like `slightlyreal-minidaq-app.jsonnet` but the readout modules `DataLinkHandler` and `FakeCardReader` are included, and `FakeTimeSyncSource` is removed. `TimeSync` messages are sent from the `DataLinkHandler` to `TriggerDecisionEmulator`.
+
+I can run `slightlyreal-minidaq-app-readout-timesyncs.json` "successfully" in that it doesn't crash, doesn't print lots of errors (although there are some), and a non-empty HDF5 file is created at the end.
