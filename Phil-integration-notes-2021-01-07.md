@@ -20,6 +20,6 @@ The exact commit hashes and branches of everything in my working area are:
 ./dataformats   2bd9175     main     
 ```
 
-`minidaqapp/schema/slightlyreal-minidaq-app-readout-timesyncs.jsonnet` is like `slightlyreal-minidaq-app.jsonnet` but the readout modules `DataLinkHandler` and `FakeCardReader` are included, and `FakeTimeSyncSource` is removed. `TimeSync` messages are sent from the `DataLinkHandler` to `TriggerDecisionEmulator`.
+`minidaqapp/schema/slightlyreal-minidaq-app-readout-timesyncs.jsonnet` is like `slightlyreal-minidaq-app.jsonnet` but the readout modules `DataLinkHandler` and `FakeCardReader` are included, and `FakeTimeSyncSource` is removed. `TimeSync` messages are sent from the `DataLinkHandler` to `TriggerDecisionEmulator` (instead of from `FakeTimeSyncSource` as before). The `FakeDataProd` modules remain, and are connected to the fragment receiver. The `DataLinkHandler`'s data output is not connected to anything.
 
 I can run `slightlyreal-minidaq-app-readout-timesyncs.json` "successfully" in that it doesn't crash, doesn't print lots of errors (although there are some), and a non-empty HDF5 file is created at the end.
