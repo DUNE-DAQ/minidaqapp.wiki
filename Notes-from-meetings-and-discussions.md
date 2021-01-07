@@ -22,7 +22,8 @@ Updates:
 * Giovanna has committed changes to the readout repo to create multiple links from the Fake Card Source to the DataLinkHandler(s).
 * Phil has connected a DLH instance to the FakeFragRec
    * he is seeing a crash in the DataWriter - unable to create the dataset for Link xyz
-* Roland added empty Fragment responses to the DLH.  Added request window matching to the data in the latency buffer.  
+* Roland added empty Fragment responses to the DLH.  Added request window matching to the data in the latency buffer. 
+* We should add error handling to the DataWriter to not crash the application when a duplicate entry/Fragment is requested to be written. 
 
 ## 16-Dec-2020
 
