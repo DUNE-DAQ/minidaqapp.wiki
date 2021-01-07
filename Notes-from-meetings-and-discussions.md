@@ -1,3 +1,17 @@
+## 07-Jan-2021
+
+Integration work session, 07-Jan-2021
+
+Eric has created a couple of tags in the dataformats repo, one for the 05-Jan state and one for 06-Jan.
+And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (it will have the components inside it).
+
+Carlos is working on adding the map of APA+Link to DataLinkHandler.
+
+Marco mentioned that the run number doesn’t seem to be in the TriggerDecision, it would be great to add it.
+
+Marco has made the switch to the MPMC queue input to the FragmentReceiver.
+
+
 ## 16-Dec-2020
 
 ### Notes from MiniDAQApp meeting/discussion, Kurt's notes
