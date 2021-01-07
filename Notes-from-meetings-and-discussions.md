@@ -6,6 +6,7 @@ And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (i
 * Carlos is working on adding the map of APA+Link to DataLinkHandler.
 * Marco mentioned that the run number doesn’t seem to be in the TriggerDecision, it would be great to add it.
 * Marco has made the switch to the MPMC queue input to the FragmentReceiver.
+* We talked about the configuration for the mapping of APA+Link to Queue for the RequestGenerator.
 
 
 ## 16-Dec-2020
