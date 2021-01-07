@@ -1,0 +1,23 @@
+Working area based on instructions here:
+
+https://github.com/DUNE-DAQ/minidaqapp/wiki/Simple-instructions-for-running-the-app
+
+And readout package based on instructions here:
+
+https://github.com/DUNE-DAQ/readout/blob/master/README.md
+
+The exact commit hashes and branches of everything in my working area are:
+
+```
+./minidaqapp    adf8bba     feature/add-config-with-readout-timesyncs
+./trigemu       b34f5c4     main                                   
+./dfmodules     d955e9f     feature/HDF5WriterConfig               
+./readout       ebcdab0     philiprodrigues/jsonnet-config         
+./filecmd       223b0de     master                                 
+./appfwk        465e33d     develop                                
+./dfmessages    b68cdee     main                                   
+./daq-cmake     c055599     develop                                
+./dataformats   2bd9175     main     
+```
+
+`minidaqapp/schema/slightlyreal-minidaq-app-readout-timesyncs.jsonnet` is like `slightlyreal-minidaq-app.jsonnet` but the readout modules `DataLinkHandler` and `FakeCardReader` are included, and `FakeTimeSyncSource` is removed. `TimeSync` messages are sent from the `DataLinkHandler` to `TriggerDecisionEmulator`.
