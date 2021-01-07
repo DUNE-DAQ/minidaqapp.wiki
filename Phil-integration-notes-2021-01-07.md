@@ -10,7 +10,7 @@ The exact commit hashes and branches of everything in my working area are:
 
 ```
 ./minidaqapp    adf8bba     feature/add-config-with-readout-timesyncs
-./trigemu       b34f5c4     main                                   
+./trigemu       fab62e7     main                                   
 ./dfmodules     d955e9f     feature/HDF5WriterConfig               
 ./readout       ebcdab0     philiprodrigues/jsonnet-config         
 ./filecmd       223b0de     master                                 
