@@ -12,6 +12,9 @@ And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (i
    * each DLH handles one line, so it makes sense that each link gets its own DataRequest
 * Another question: where should we set the APA number in the components list?
    * at the moment, the TDE sets the APA number to zero, and we will leave this like it is, for now.  (config param at some point?)  We will treat links as a simple list 0..9 (a la 0..1499 in the future), for now.
+* Phil reported that he has successfully connected a DataLinkHandler producing TimeSync messages to the TriggerDecisionEmulator (without removing the FakeDataProducers).
+
+08:45 CT: Phil will work with Roland to incorporate the DataLinkHandlers in a system, replacing the FakeDataProducers.  Giovanna will work on the config to support multiple DLHs.  Adam will look at the dataformats PR for TriggerRecordHeader changes.  Marco will test the switch to a single MPMC queue between the data producers and the FragmentReceiver.  Carlos will continue looking at the link-to-queue map.  We'll reconvene in ~2 hours.
 
 
 ## 16-Dec-2020
