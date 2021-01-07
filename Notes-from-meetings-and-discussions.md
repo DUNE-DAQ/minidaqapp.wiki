@@ -16,6 +16,9 @@ And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (i
 
 08:45 CT: Phil will work with Roland to incorporate the DataLinkHandlers in a system, replacing the FakeDataProducers.  Giovanna will work on the config to support multiple DLHs.  Adam will look at the dataformats PR for TriggerRecordHeader changes.  Marco will test the switch to a single MPMC queue between the data producers and the FragmentReceiver.  Carlos will continue looking at the link-to-queue map.  We'll reconvene in ~2 hours.
 
+Updates:
+* Adam and I worked together to get the _NestedGroups_ branch in the _dfmodules_ repo merged into its _main_ branch.
+
 
 ## 16-Dec-2020
 
