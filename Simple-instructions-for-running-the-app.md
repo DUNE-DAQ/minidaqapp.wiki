@@ -1,7 +1,7 @@
 &#x1F534; _**Please Note that these instructions are temporarily broken.**_
 _**We are in the process of updating various packages, and as one example, the dataformats package has some recent changes that other packages have not yet caught up with.**_ &#x1F534;
 
-### Steps as of 05-Jan-2021
+### Steps as of 07-Jan-2021
 
 1. create a new software area using the instructions for dunedaq-v2.0.0
 1. add the following repositories to the /sourcecode area:
