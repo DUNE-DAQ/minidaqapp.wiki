@@ -41,6 +41,9 @@ Steps:
    * test inhibit
    * test long runs
 
+For discussion:
+* Initialization of Fragment and TriggerRecord header fields to default or null/zero values.
+
 ## 16-Dec-2020
 
 ### Notes from MiniDAQApp meeting/discussion, Kurt's notes
