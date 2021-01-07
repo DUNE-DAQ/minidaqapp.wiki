@@ -19,6 +19,9 @@ And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (i
 Updates:
 * Adam and I worked together to get the _NestedGroups_ branch in the _dfmodules_ repo merged into its _main_ branch.  This should be transparent to everything else that is going on.
 * So far, Dataflow folks (and others?) have been sticking with slightly older dataformats code (_snapshot_before_changes_06Jan2021_ tag)
+* Giovanna has committed changes to the readout repo to create multiple links from the Fake Card Source to the DataLinkHandler(s).
+* Phil has connected a DLH instance to the FakeFragRec
+   * he is seeing a crash in the DataWriter - unable to create the dataset for Link xyz
 
 
 ## 16-Dec-2020
