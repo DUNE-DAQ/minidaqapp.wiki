@@ -7,7 +7,7 @@ _**We are in the process of updating various packages, and as one example, the d
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git`
+   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b snapshot_before_changes_06Jan2021`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git`
