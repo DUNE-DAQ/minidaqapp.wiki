@@ -9,6 +9,7 @@ And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (i
 * Marco has made the switch to the MPMC queue input to the FragmentReceiver.
 * We talked about the configuration for the mapping of APA+Link to Queue for the RequestGenerator.
 * Question for Roland: does he want one or N requests per DLH.
+   * each DLH handles one line, so it makes sense that each link gets its own DataRequest
 * Another question: where should we set the APA number in the components list?
 
 
