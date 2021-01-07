@@ -11,6 +11,7 @@ And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (i
 * Question for Roland: does he want one or N requests per DLH.
    * each DLH handles one line, so it makes sense that each link gets its own DataRequest
 * Another question: where should we set the APA number in the components list?
+   * at the moment, the TDE sets the APA number to zero, and we will leave this like it is, for now.  (config param at some point?)  We will treat links as a simple list 1..1500, for now.
 
 
 ## 16-Dec-2020
