@@ -17,7 +17,7 @@ The exact commit hashes and branches of everything in my working area are:
 ./appfwk        465e33d     develop                                
 ./dfmessages    b68cdee     main                                   
 ./daq-cmake     c055599     develop                                
-./dataformats   2bd9175     main     
+./dataformats   2bd9175     tag:snapshot_before_changes_06Jan2021
 ```
 
 `minidaqapp/schema/slightlyreal-minidaq-app-readout-timesyncs.jsonnet` is like `slightlyreal-minidaq-app.jsonnet` but the readout modules `DataLinkHandler` and `FakeCardReader` are included, and `FakeTimeSyncSource` is removed. `TimeSync` messages are sent from the `DataLinkHandler` to `TriggerDecisionEmulator` (instead of from `FakeTimeSyncSource` as before). The `FakeDataProd` modules remain, and are connected to the fragment receiver. The `DataLinkHandler`'s data output is not connected to anything.
