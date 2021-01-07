@@ -25,6 +25,19 @@ Updates:
 * Roland added empty Fragment responses to the DLH.  Added request window matching to the data in the latency buffer. 
 * We should add error handling to the DataWriter to not crash the application when a duplicate entry/Fragment is requested to be written. 
 
+Steps:
+* today:
+   * single DLH without crash
+   * multiple DLH
+   * real data
+   * new Fragment Receiver
+* tomorrow:
+   * new RequestGenerator
+   * new dataformats??  we'll do this work on branches
+   * test stop/start
+   * test inhibit
+   * test long runs
+
 ## 16-Dec-2020
 
 ### Notes from MiniDAQApp meeting/discussion, Kurt's notes
