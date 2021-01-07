@@ -28,9 +28,12 @@ Updates:
 Steps:
 * today:
    * single DLH without crash
+      * Eric has found an issue in the pushing of the Fragment onto the output queue; this is being worked on
    * multiple DLH
    * real data
    * new Fragment Receiver
+      * there seems to be an issue with sending the 2nd, 3rd, etc TriggerRecords to the DataWriter, so we're waiting for that to be looked into
+   * something new: I noticed that the Link number is appearing twice in the HDF5 file internal layout (both a Group and a Dataset); a GitHub Issue has been filed and assigned to Adam
 * tomorrow:
    * new RequestGenerator
    * new dataformats??  we'll do this work on branches
