@@ -18,6 +18,7 @@ And, a pending Pull Request is to make TriggerRecordHeader more like Fragment (i
 
 Updates:
 * Adam and I worked together to get the _NestedGroups_ branch in the _dfmodules_ repo merged into its _main_ branch.
+* So far, Dataflow folks have been sticking with slightly older dataformats code (_snapshot_before_changes_06Jan2021_ tag)
 
 
 ## 16-Dec-2020
