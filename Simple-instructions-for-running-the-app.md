@@ -9,7 +9,7 @@ _**We are in the process of updating various packages, and as one example, the d
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b snapshot_before_changes_06Jan2021`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b main`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git`
 1. add HighFive setup lines to your .dunedaq_area file:
