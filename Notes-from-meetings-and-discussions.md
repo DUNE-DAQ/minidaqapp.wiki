@@ -32,7 +32,7 @@ Steps:
    * multiple DLH
    * real data
    * new Fragment Receiver
-      * there was a problem with sending the 2nd, 3rd, etc TriggerRecords to the DataWriter, but there now is a temporary fix for that.
+      * there was a problem with sending the 2nd, 3rd, etc TriggerRecords to the DataWriter, but there now is a fix for that.
    * something new: I noticed that the Link number is appearing twice in the HDF5 file internal layout (both a Group and a Dataset); a GitHub Issue has been filed and assigned to Adam
 * tomorrow:
    * new RequestGenerator
