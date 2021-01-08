@@ -1,36 +1,35 @@
-&#x1F534; _**Please Note that these instructions are temporarily broken.**_
-_**We are in the process of updating various packages, and as one example, the dataformats package has some recent changes that other packages have not yet caught up with.**_ &#x1F534;
+&#x1F534; _**Please Note that these instructions are generating empty data fragments. The debugging on real request handling is ongoing.**_ &#x1F534;
 
-### Steps as of 07-Jan-2021
+### Steps as of 08-Jan-2021
 
 1. create a new software area using the instructions for dunedaq-v2.0.0
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b snapshot_before_changes_06Jan2021`
+   * `git clone https://github.com/DUNE-DAQ/dataformats.git`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b main`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/AttemptCombo`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git`
-1. add HighFive setup lines to your .dunedaq_area file:
+   * `git clone https://github.com/DUNE-DAQ/readout.git`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b feature/add-config-with-readout-fragments`
+1. add HighFive and Felix stuff setup lines to your .dunedaq_area file:
     ```
     3d2
     <     "/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev" 
     23d21
     <     "highfive v2_2_2 e19:prof"
+    <     "udaq_readout_deps v0_0_1"
     ```
-1. add the new repositories to the sourcecode/CMakeLists.txt file:
+1. add the needed repositories to the sourcecode/CMakeLists.txt file:
     ```
-    24c24
-    < set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "ipm" "driver" "udaq-readout" "dataformats" "dfmessages" "ddpdemo" "listrev" "trigemu" "dfmodules")
-    ---
-    > set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "ipm" "driver" "udaq-readout" "ddpdemo" "listrev")
+    < set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "dataformats" "dfmessages" "readout" "trigemu" "dfmodules")
     ```
 1. `setup_build_environment`
 1. `build_daq_software.sh --install`
 1. `setup_runtime_environment`
-1. `daq_application -c stdin://sourcecode/minidaqapp/test/slightlyreal-minidaq-app.json`
+1. `daq_application -c stdin://sourcecode/minidaqapp/test/minidaq-app-fake-readout.json`
    * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
+   * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each. The correct fragment headers are filled, but the raw data are 0 size.
 
 ### Steps to enable and view TRACE messages
 
