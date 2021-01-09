@@ -1,6 +1,6 @@
 * Configure the TriggerDecisionEmulator to generate TriggerDecisions that have request windows that are far off the actual time being processed by the Readout components and verify that the system gracefully reports that data is missing in the output to disk.
 
-* Increase progressively number of links and check how many can be handled. First tests on epdtdifogkv04 indicate that with more than 2 links we can't keep up with 2 MHZ fake input rate. This is not expected.
+* Increase progressively number of links and check how many can be handled. First tests on epdtdifogkv04 indicate that with more than 2 links we can't keep up with 2 MHZ fake input rate. :exclamation:
 
 * stop/start
 
