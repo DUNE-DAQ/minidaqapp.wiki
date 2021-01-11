@@ -10,6 +10,6 @@ Here is a view of the Readout Scope internals.
 
 ***
 
-Here is a view of the "slightly real" app from the perspective of the Dataflow Scope.  It has some fake pieces along with some real ones (e.g. TriggerDecisionEmulator and DataWriter).
+Here is a view of the app with many 'real' modules included.
 
-![](https://user-images.githubusercontent.com/36311946/102998960-d10a8e80-44ed-11eb-94f4-12f52a5c5c45.png)
+![](https://user-images.githubusercontent.com/36311946/104197413-9dcf6700-53ea-11eb-84be-faec37d60fd9.png)
