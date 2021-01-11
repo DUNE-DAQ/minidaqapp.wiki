@@ -27,3 +27,65 @@ The exact commit hashes and branches of everything in my working area are:
 I can run `slightlyreal-minidaq-app-readout-timesyncs.json` "successfully" in that it doesn't crash, doesn't print lots of errors (although there are some), and a non-empty HDF5 file is created at the end.
 
 The latest item is `slightlyreal-minidaq-app-readout-fragments.json(net)` which removes the `FakeDataProd`s and connects the `DataLinkHandler`s up to the request and fragment response queues. Currently there is just one link, and `daq_application` crashes when I run with this config. I suspect memory corruption.
+
+## Update 2021-01-11
+
+These hashes/branches, which include all the latest changes to `dataformats`:
+
+```
+./minidaqapp         88f7475    * feature/fake-readout-multi-link
+./trigemu            6edc45e    * philiprodrigues/trigger-delay
+./dfmodules          3852625    * feature/TriggerRecordHeader
+./readout            a690616    * philiprodrigues/multi-link-trigger-match
+./filecmd            223b0de    * master
+./appfwk             b4b8145    * philiprodrigues/folly-queue-no-spin (develop should be fine too)
+./dfmessages         b68cdee    * main
+./daq-cmake          c055599    * develop
+./dataformats        122d517    * (HEAD detached at snapshot_after_changes_11Jan2021)
+```
+
+`src/ReadoutModel.hpp:67` is (still) modified to read `fake_trigger_ = false;`
+
+Ran `minidaqapp/test/minidaq-app-fake-readout.json` which has two links and uses (non-fake) `RequestGenerator` and `FragmentReceiver`. This results in lots of HDF5 files which look to have a sensible size (~500kB per file), each containing exactly one fragment, or the `TriggerRecordHeader`:
+
+```
+> h5dump -H fake_minidaqapp_run000000_file000[456].hdf5 
+HDF5 "fake_minidaqapp_run000000_file0004.hdf5" {
+GROUP "/" {
+   GROUP "TriggerRecord00002" {
+      DATASET "TriggerRecordHeader" {
+         DATATYPE  H5T_STD_I8LE
+         DATASPACE  SIMPLE { ( 96, 1 ) / ( 96, 1 ) }
+      }
+   }
+}
+}
+HDF5 "fake_minidaqapp_run000000_file0005.hdf5" {
+GROUP "/" {
+   GROUP "TriggerRecord00002" {
+      GROUP "FELIX" {
+         GROUP "APA000" {
+            DATASET "Link00" {
+               DATATYPE  H5T_STD_I8LE
+               DATASPACE  SIMPLE { ( 562440, 1 ) / ( 562440, 1 ) }
+            }
+         }
+      }
+   }
+}
+}
+HDF5 "fake_minidaqapp_run000000_file0006.hdf5" {
+GROUP "/" {
+   GROUP "TriggerRecord00002" {
+      GROUP "FELIX" {
+         GROUP "APA000" {
+            DATASET "Link01" {
+               DATATYPE  H5T_STD_I8LE
+               DATASPACE  SIMPLE { ( 562440, 1 ) / ( 562440, 1 ) }
+            }
+         }
+      }
+   }
+}
+}
+```
