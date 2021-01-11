@@ -46,7 +46,7 @@ These hashes/branches, which include all the latest changes to `dataformats`:
 
 `src/ReadoutModel.hpp:67` is (still) modified to read `fake_trigger_ = false;`
 
-Ran `minidaqapp/test/minidaq-app-fake-readout.json` which has two links and uses (non-fake) `RequestGenerator` and `FragmentReceiver`. This results in lots of HDF5 files which look to have a sensible size (~500kB per file), each containing exactly one fragment, or the `TriggerRecordHeader`:
+Ran `minidaqapp/test/minidaq-app-fake-readout.json` which has two links and uses (non-fake) `RequestGenerator` and `FragmentReceiver`. The data rate in `FakeCardReader` is slowed down by a factor of 100 because the machine I'm using doesn't seem to be able to handle the full rate. This results in lots of HDF5 files which look to have a sensible size (~500kB per file), each containing exactly one fragment, or the `TriggerRecordHeader`:
 
 ```
 > h5dump -H fake_minidaqapp_run000000_file000[456].hdf5 
