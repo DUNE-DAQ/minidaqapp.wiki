@@ -20,7 +20,8 @@ Round table:
 _scrap_ command implementation (reverse of conf)
    * init, conf, start, stop, scrap 
    * pause and resume for TDE ; pause/resume/pause/resume...
-   * start stop start stop?  not a requirement
+   * start/stop/start/stop?  not a requirement at this time
+   * we need to address overall (inter-module) stop issues later
 
 non-zero run number is expected/desired.
 
