@@ -19,6 +19,7 @@
     23d21
     <     "highfive v2_2_2 e19:prof"
     <     "udaq_readout_deps v0_0_1"
+    <     "hdf5 v1_12_0a e19:prof"
     ```
 1. add the needed repositories to the sourcecode/CMakeLists.txt file:
     ```
@@ -44,7 +45,7 @@ Here are suggested steps for doing that.  These steps are 'in addition' to the u
 * run `tlvls`
    * this command outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
 * enable levels with `tonM -n <TRACE NAME> <level>`
-   * for example, `tonM -n DataWriter 27`
+   * for example, `tonM -n DataWriter DEBUG+17`
 * re-run `tlvls` to confirm that the expected level is now set
 * re-run the application
 * view the TRACE messages using `tshow | tdelta -ct 1 | more`
