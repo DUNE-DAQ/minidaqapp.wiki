@@ -1,6 +1,6 @@
-&#x1F534; _**Please Note that these instructions are generating empty data fragments. The debugging on real request handling is ongoing.**_ &#x1F534;
+&#x1F534; _**Please Note that these instructions are generating intermittent empty data fragments. The debugging on real request handling is ongoing.**_ &#x1F534;
 
-### Steps as of 08-Jan-2021
+### Steps as of 12-Jan-2021
 
 1. create a new software area using the instructions for dunedaq-v2.0.0
 1. add the following repositories to the /sourcecode area:
@@ -8,10 +8,10 @@
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/AttemptCombo`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git`
-   * `git clone https://github.com/DUNE-DAQ/readout.git`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b feature/add-config-with-readout-fragments`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/TriggerRecordHeader`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/trigger-delay`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b philiprodrigues/multi-link-trigger-match`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b feature/fake-readout-multi-link`
 1. add HighFive and Felix stuff setup lines to your .dunedaq_area file:
     ```
     3d2
