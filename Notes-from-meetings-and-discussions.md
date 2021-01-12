@@ -1,4 +1,10 @@
 ## 12-Jan-2021
+
+Topic: preparing for "a release":  
+* list of packages on Phil's page (minus filecmd).
+* branches: _develop_ is where new changes changes go, _master_ has code that is part of a release
+* what externals are needed:  hdf5 and udaq_readout_deps (currently these are in products_dev)
+
 Notes to start:
 * changes in trigemu and dataformats (same branches as before, backward-compatible changes)
 * synchronization issues?
