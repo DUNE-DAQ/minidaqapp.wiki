@@ -7,6 +7,7 @@ Topic: preparing for "a release":
 * there is a dune-daq patch release coming in the next week...  Alessandro would like the minidaqapp release to follow that one.
 * to-do: add instructions for how to modify a configuration
 * next steps:  real FELIX, IPM to allow for multiple processes
+* tag set of mininidaqapp packages by the end of the week (on the _master_ branch) [develop is merged into master, and that is the tag point; all of the branches that we have now are merged into _develop_]
 
 Notes to start:
 * changes in trigemu and dataformats (same branches as before, backward-compatible changes)
