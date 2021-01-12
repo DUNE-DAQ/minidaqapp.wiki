@@ -1,5 +1,6 @@
 ## 12-Jan-2021
 Notes to start:
+* changes in trigemu and dataformats (same branches as before, backward-compatible changes)
 * synchronization issues?
 * removing compiler warnings in progress?
 * what are good machines to use for testing?
