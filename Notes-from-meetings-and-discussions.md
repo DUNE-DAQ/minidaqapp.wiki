@@ -25,6 +25,12 @@ _scrap_ command implementation (reverse of conf)
 
 non-zero run number is expected/desired.
 
+is there an error bit set in the Fragment header when an empty fragment is created?  to be checked...
+DataWriter can log a warning about these
+TriggerRecordHeader error bit also?  To be discussed.
+
+Adam is testing the performance of HDF5 writing.
+
 Notes to start:
 * changes in trigemu and dataformats (same branches as before, backward-compatible changes)
 * synchronization issue
