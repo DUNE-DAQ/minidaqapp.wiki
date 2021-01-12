@@ -10,7 +10,12 @@ Topic: preparing for "a release":
 * next steps:  real FELIX, IPM to allow for multiple processes, configuration with python
 
 Round table:
-* 
+* dfmessages: ready
+* dataformats: ready
+* trigemu: ready (any logging cleanup? ERS_INFO->ERS_LOG on state transitions)
+* readout: still work to be done
+* dfmodules: need some logging cleanup; otherwise ready; clang-format and linter would be nice; Adam will look into why TRH is last
+* minidaqapp: needs the latest config, once that is available
 
 Notes to start:
 * changes in trigemu and dataformats (same branches as before, backward-compatible changes)
@@ -19,9 +24,12 @@ Notes to start:
    * one option is to have the readout module wait for a little bit of time...
    * another option is to add an artificial delay in the TDE trigger time; this doesn't seem to always fix the issue
    * could a requested time window that ends with "now" work?
-   * Roland prefers a model in which the readout code pushes "too early" requests back onto the internal request queue (not the Queue from the RequestGenerator)
-* removing compiler warnings in progress?
+   * Roland prefers a model in which the readout code pushes "too early" requests back onto the internal request queue (not the Queue from the RequestGenerator)  [is this something that we want by the end of the week? yes]
+* removing compiler warnings in progress? [hopefully soon; others can help?]
 * what are good machines to use for testing?
+   * these are part of a CERN testbed; at Fermilab, we can use the mu2edaq cluster
+   * it would be nice to provide a single-link configuration that can be run anywhere
+* if there is time to update to the new Style Guide recommendations, those would be great.
 
 ## 07-Jan-2021
 
