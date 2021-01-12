@@ -6,16 +6,16 @@ Topic: preparing for "a release":
 * what externals are needed:  HighFive, hdf5, and udaq_readout_deps (currently these are in products_dev) [trying to keep FELIX out of this release...]
 * there is a dune-daq patch release coming in the next week...  Alessandro would like the minidaqapp release to follow that one.
 * to-do: add instructions for how to modify a configuration
-* tag set of mininidaqapp packages by the end of the week (on the _master_ branch) [develop is merged into master, and that is the tag point; all of the branches that we have now are merged into _develop_]
-* next steps:  real FELIX, IPM to allow for multiple processes, configuration with python
+* tag a set of mininidaqapp packages by the end of the week (on the _master_ branch) [develop is merged into master, and that is the tag point; all of the branches that we have now are merged into _develop_]
+* future (post-v1) steps:  real FELIX, IPM to allow for multiple processes, configuration with python
 
 Round table:
-* dfmessages: ready (needs develop branch)
-* dataformats: ready
+* dfmessages: ready (needs _develop_ branch)
+* dataformats: ready (needs _develop_ branch)
 * trigemu: ready (any logging cleanup? ERS_INFO->ERS_LOG on state transitions)
 * readout: still work to be done
-* dfmodules: need some logging cleanup; otherwise ready; clang-format and linter would be nice; Adam will look into why TRH is last
-* minidaqapp: needs the latest config, once that is available
+* dfmodules: need some logging cleanup; otherwise ready; clang-format and linter would be nice; Adam will look into why TRH is listed last in _h5dump_ outputs
+* minidaqapp: needs the latest config
 
 _scrap_ command implementation (reverse of conf)
    * init, conf, start, stop, scrap 
