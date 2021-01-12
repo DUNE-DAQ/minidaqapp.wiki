@@ -33,6 +33,10 @@
    * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each. The correct fragment headers are filled, but the raw data are 0 size. You can increase the number of links by changing the _minidaq-app-fake-readout.jsonnet_ schema file and regenerating the json.
 
+### Suggestions for modifying the configuration
+
+Coming soon...
+
 ### Steps to enable and view TRACE messages
 
 In our code, we have added "TRACE" statements to provide additional debugging information beyond what is output with ERS reporting.  These statements start with "TLOG(TLVL_DEBUG)" or "TLOG(&lt;a number&gt;)".  By default, many of these messages do *not* get written anywhere because their "TRACE level" (the number that is given as the argument to the TLOG macro) has not been enabled.  However, it is straightforward to enable these messages and then view them.  
