@@ -17,6 +17,13 @@ Round table:
 * dfmodules: need some logging cleanup; otherwise ready; clang-format and linter would be nice; Adam will look into why TRH is last
 * minidaqapp: needs the latest config, once that is available
 
+_scrap_ command implementation (reverse of conf)
+   * init, conf, start, stop, scrap 
+   * pause and resume for TDE ; pause/resume/pause/resume...
+   * start stop start stop?  not a requirement
+
+non-zero run number is expected/desired.
+
 Notes to start:
 * changes in trigemu and dataformats (same branches as before, backward-compatible changes)
 * synchronization issue
