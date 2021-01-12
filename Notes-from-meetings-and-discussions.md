@@ -6,12 +6,20 @@ Topic: preparing for "a release":
 * what externals are needed:  HighFive, hdf5, and udaq_readout_deps (currently these are in products_dev) [trying to keep FELIX out of this release...]
 * there is a dune-daq patch release coming in the next week...  Alessandro would like the minidaqapp release to follow that one.
 * to-do: add instructions for how to modify a configuration
-* next steps:  real FELIX, IPM to allow for multiple processes
 * tag set of mininidaqapp packages by the end of the week (on the _master_ branch) [develop is merged into master, and that is the tag point; all of the branches that we have now are merged into _develop_]
+* next steps:  real FELIX, IPM to allow for multiple processes, configuration with python
+
+Round table:
+* 
 
 Notes to start:
 * changes in trigemu and dataformats (same branches as before, backward-compatible changes)
-* synchronization issues?
+* synchronization issue
+   * TDE gets TimeSync messages from Readout; TDE is sending triggers for "now"; data may not be in the readout latency buffer for "now"
+   * one option is to have the readout module wait for a little bit of time...
+   * another option is to add an artificial delay in the TDE trigger time; this doesn't seem to always fix the issue
+   * could a requested time window that ends with "now" work?
+   * Roland prefers a model in which the readout code pushes "too early" requests back onto the internal request queue (not the Queue from the RequestGenerator)
 * removing compiler warnings in progress?
 * what are good machines to use for testing?
 
