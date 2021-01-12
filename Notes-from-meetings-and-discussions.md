@@ -10,7 +10,7 @@ Topic: preparing for "a release":
 * next steps:  real FELIX, IPM to allow for multiple processes, configuration with python
 
 Round table:
-* dfmessages: ready
+* dfmessages: ready (needs develop branch)
 * dataformats: ready
 * trigemu: ready (any logging cleanup? ERS_INFO->ERS_LOG on state transitions)
 * readout: still work to be done
@@ -30,6 +30,10 @@ DataWriter can log a warning about these
 TriggerRecordHeader error bit also?  To be discussed.
 
 Adam is testing the performance of HDF5 writing.
+
+We need to work on HDF5 reading, too.  Adam says that there is code to do this; to be confirmed that it works.
+It would be nice to have an 'event dump' utility.  To be created in dfmodules...
+h5 tools - to be investigate.
 
 Notes to start:
 * changes in trigemu and dataformats (same branches as before, backward-compatible changes)
