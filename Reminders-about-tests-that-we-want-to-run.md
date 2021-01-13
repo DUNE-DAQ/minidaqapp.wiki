@@ -13,3 +13,5 @@
 * Have variable readout windows for different trigger decision.
 
 * overlapping trigger requests
+
+* measure triggers being written at disk rate
