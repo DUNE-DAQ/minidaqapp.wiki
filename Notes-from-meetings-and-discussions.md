@@ -10,7 +10,8 @@ Questions:
 * lots of messages and compile warnings from the readout package.  Phil will check with Roland.  (I'd like this to be done today; I can help)
 * readout package _develop_ branch has the contributions from all of the work branches; Roland is looking at a possible config change that is needed; Roland is adding re-queue; readout is not linking against any FELIX-related library at this time (no longer need one of the "dev" products (udaq))
 * dfmodules needs to merge to _develop_; others?  trigemu has a couple of changes that can be merged soon
-
+* best to delete feature branches when they are merged to _develop_
+* Adam: HDF5 performance (questions about test conditions, including the presence of the disk cache)
 
 ## 12-Jan-2021
 
