@@ -18,6 +18,7 @@ Questions:
 * Phil has modified readout code to make the stopping transition quicker
 * discussed the tests on the Tests page
 * activity diagram of start and stop
+* Eric will look into creating an example of a condition/watch variable
 
 ## 12-Jan-2021
 
