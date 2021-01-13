@@ -12,6 +12,12 @@ Questions:
 * dfmodules needs to merge to _develop_; others?  trigemu has a couple of changes that can be merged soon
 * best to delete feature branches when they are merged to _develop_
 * Adam: HDF5 performance (questions about test conditions, including the presence of the disk cache)
+   * data dump utility in Python (dfmodules/scripts)  [discussion aobut C++, too]
+* someone will look at PR in minidaqapp (KAB)
+* communicating via Slack and Github issues, as appropriate
+* Phil has modified readout code to make the stopping transition quicker
+* discussed the tests on the Tests page
+* activity diagram of start and stop
 
 ## 12-Jan-2021
 
