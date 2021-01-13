@@ -19,6 +19,7 @@ Questions:
 * discussed the tests on the Tests page
 * activity diagram of start and stop
 * Eric will look into creating an example of a condition/watch variable
+* interruptible thread (jthread) in c++20
 
 ## 12-Jan-2021
 
