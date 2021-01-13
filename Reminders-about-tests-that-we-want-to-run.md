@@ -15,3 +15,5 @@
 * overlapping trigger requests
 
 * measure triggers being written at disk rate
+
+* test that Inhibits are generated when the disk rate can't support the data rate
