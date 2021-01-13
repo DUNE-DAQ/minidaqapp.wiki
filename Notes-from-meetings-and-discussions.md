@@ -1,3 +1,13 @@
+## 13-Jan-2021
+
+Questions:
+* is there anything to be done with the producer threads 'settling down'?
+   * not really, OS-related
+   * help can be found by starting things a little differently
+   * start_trigger & stop_trigger?  or, be paused at startup, and resume actually starts things (this choice)
+   * Giovanna has tuned/organized the configuration parameters to help make things more stable (also a readout bug fix yesterday)
+   * command-line options to 'moo compile' or some other tool to specify the down-select or other param value ??
+
 ## 12-Jan-2021
 
 Topic: preparing for "a release": 
