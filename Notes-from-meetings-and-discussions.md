@@ -7,6 +7,10 @@ Questions:
    * start_trigger & stop_trigger?  or, be paused at startup, and resume actually starts things (this choice)
    * Giovanna has tuned/organized the configuration parameters to help make things more stable (also a readout bug fix yesterday)
    * command-line options to 'moo compile' or some other tool to specify the down-select or other param value ??
+* lots of messages and compile warnings from the readout package.  Phil will check with Roland.  (I'd like this to be done today; I can help)
+* readout package _develop_ branch has the contributions from all of the work branches; Roland is looking at a possible config change that is needed; Roland is adding re-queue; readout is not linking against any FELIX-related library at this time (no longer need one of the "dev" products (udaq))
+* dfmodules needs to merge to _develop_; others?  trigemu has a couple of changes that can be merged soon
+
 
 ## 12-Jan-2021
 
