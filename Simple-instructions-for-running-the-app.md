@@ -6,8 +6,8 @@
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
+   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/TriggerRecordHeader`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/naming-convention`
    * `git clone https://github.com/DUNE-DAQ/readout.git`
