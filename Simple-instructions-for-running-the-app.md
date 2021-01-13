@@ -9,7 +9,7 @@
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/TriggerRecordHeader`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/naming-convention`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/good-server-params`
 1. add HighFive setup line to your .dunedaq_area file:
