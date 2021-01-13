@@ -2,7 +2,7 @@
 
 ### Steps as of 13-Jan-2021
 
-1. create a new software area using the instructions for dunedaq-v2.0.0
+1. create a new software area using the [instructions for dunedaq-v2.0.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.0.0)
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
