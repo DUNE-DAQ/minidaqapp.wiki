@@ -1,4 +1,4 @@
-&#x1F534; _**Please Note that these instructions are generating intermittent empty data fragments. The debugging on real request handling is ongoing.**_ &#x1F534;
+&#x1F534; _**These instructions show how to run a pre-defined configuration. In the minidaqapp package you can modify the jsonnet file in the schema directory to change parameters such as number of links, trigger rate, etc. **_ &#x1F534;
 
 ### Steps as of 12-Jan-2021
 
