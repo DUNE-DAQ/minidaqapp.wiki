@@ -1,19 +1,21 @@
+## Tests required for first version of MiniDAQApp
+
 * Configure the TriggerDecisionEmulator to generate TriggerDecisions that have request windows that are far off the actual time being processed by the Readout components and verify that the system gracefully reports that data is missing in the output to disk.
 
-* Increase progressively number of links and check how many can be handled. First tests on epdtdifogkv04 indicate that with more than 2 links we can't keep up with 2 MHZ fake input rate. :exclamation:
-
-* stop/start
-
-* It seems that most modules have not implemented a scrap command, thus scrap/conf is not possible yet. :unamused:
+* Increase progressively number of links and check how many can be handled. First tests on `epdtdifogkv04` at CERN indicate that with 10 links, we're able to keep up with the full 2 MHz data rate
 
 * With the maximum number of links that can be handled in input, progressively increase the trigger rate and try to reach the disc throughput limit.
 
-* Include a varied number of links into the trigger decision. :heavy_check_mark:
+* Include a varied number of links into the trigger decision. (Done by Giovanna) :heavy_check_mark:
 
-* Have variable readout windows for different trigger decision.
+* Have variable readout windows for different trigger decision
 
-* overlapping trigger requests
+* Make overlapping trigger requests and check that the readout code produces the correct output. We'll start this by just duplicating trigger decisions, so they're totally overlapping (but with the trigger number different)
 
-* measure triggers being written at disk rate
+* Check that Inhibits are generated when the disk rate can't support the data rate
 
-* test that Inhibits are generated when the disk rate can't support the data rate
+## Tests to wait until after the first version of the MiniDAQApp
+
+* Be able to send `stop` command and then `start` command to the same job. This will have to wait until we understand how to correctly stop and flush the queues
+
+* Be able to send `scrap` command and then `conf` to the same job. The full sequence of commands would be `init -> conf -> start -> stop -> scrap -> conf -> start -> stop` so unfortunately this also depends on the stop/start test above
