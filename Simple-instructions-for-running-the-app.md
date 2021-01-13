@@ -9,10 +9,10 @@
    * `git clone https://github.com/DUNE-DAQ/dataformats.git`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/TriggerRecordHeader`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/trigger-delay`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/naming-convention`
    * `git clone https://github.com/DUNE-DAQ/readout.git`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/good-server-params`
-1. add HighFive and Felix stuff setup lines to your .dunedaq_area file:
+1. add HighFive setup line to your .dunedaq_area file:
     ```
     3d2
     <     "/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev" 
