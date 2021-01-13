@@ -11,3 +11,5 @@
 * Include a varied number of links into the trigger decision. :heavy_check_mark:
 
 * Have variable readout windows for different trigger decision.
+
+* overlapping trigger requests
