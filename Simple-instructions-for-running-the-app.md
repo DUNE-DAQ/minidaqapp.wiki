@@ -18,7 +18,7 @@
     <     "/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev" 
     23d21
     <     "highfive v2_2_2 e19:prof"
-    <     "hdf5 v1_12_0a e19:prof"
+    <     "hdf5 v1_12_0a e19:prof"  # this is only needed if you want access to the h5dump-shared command
     ```
 1. add the needed repositories to the sourcecode/CMakeLists.txt file:
     ```
