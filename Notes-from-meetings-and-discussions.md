@@ -20,6 +20,11 @@ Questions:
 * activity diagram of start and stop
 * Eric will look into creating an example of a condition/watch variable
 * interruptible thread (jthread) in c++20
+* Goal for tomorrow's meeting?
+   * decide on tags?
+* features to be included vs. deferred in minidaqapp v1
+   * included: silent running, scrap command, 10 links at full rate, inhibits when there is 'back-pressure'
+   * deferred: stop/start, scrap/conf, no FELIX, IPM to allow for multiple processes, configuration with python
 
 ## 12-Jan-2021
 
