@@ -10,15 +10,14 @@
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/TriggerRecordHeader`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/trigger-delay`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b philiprodrigues/multi-link-trigger-match`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b feature/fake-readout-multi-link`
+   * `git clone https://github.com/DUNE-DAQ/readout.git
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/good-server-params`
 1. add HighFive and Felix stuff setup lines to your .dunedaq_area file:
     ```
     3d2
     <     "/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev" 
     23d21
     <     "highfive v2_2_2 e19:prof"
-    <     "udaq_readout_deps v0_0_1"
     <     "hdf5 v1_12_0a e19:prof"
     ```
 1. add the needed repositories to the sourcecode/CMakeLists.txt file:
