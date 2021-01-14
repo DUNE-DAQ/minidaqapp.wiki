@@ -9,6 +9,7 @@
    * Roland would like to add latency buffer extraction limits (hopefully implemented and tested in next 24 hours)
 * What tests remain to be done?
    * see the tests page
+   * Phil or Roland will provide a sample calculation of Fragment data size expected as a function of readout window size
 * What steps should we use for tagging, etc.
    * we can tag the packages ourselves with non-official tags and then pass the baton to sw coordination folks (kurt will check with Alessandro)
    * our dependencies will need to change once the patch release of build-tools is available (dfmodules daq-cmake update)
