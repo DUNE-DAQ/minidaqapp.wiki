@@ -31,6 +31,7 @@
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into /tmp (if you put the data anywhere else you'll need to modify the json file accordingly).
 1. `daq_application -c stdin://sourcecode/minidaqapp/test/minidaq-app-fake-readout.json`
    * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
+   * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each. The correct fragment headers are filled, but the raw data are 0 size. You can increase the number of links by changing the _minidaq-app-fake-readout.jsonnet_ schema file and regenerating the json.
 
 1. If you wish to change rate in the course of a run, this is best done using the REST command interface for command distribution. To do this you should have built the restcmd package, together with the rest of the software.
