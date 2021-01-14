@@ -6,7 +6,8 @@
 
 * Increase progressively number of links and check how many can be handled. First tests on `epdtdifogkv04` at CERN indicate that with 10 links, we're able to keep up with the full 2 MHz data rate (Done by Giovanna) :heavy_check_mark:
 
-* With the maximum number of links that can be handled in input, progressively increase the trigger rate and try to reach the disc throughput limit.  To still be done
+* With the maximum number of links that can be handled in input, progressively increase the trigger rate and try to reach the disc throughput limit. (Done by Eric) ✔️ 
+  * I was able to run a test with 10 links, slowdown factor of 2, trigger rate of 8 Hz and window scale of 800x. This resulted in a steady state of trigger inhibits and ~650 MB/s to disk. Based on a rough calculation from the DataWriter "Processing trigger number" message, I was actually getting about 2 Hz.
 
 * Include a varied number of links into the trigger decision. (Done by Giovanna) :heavy_check_mark:
 
@@ -16,8 +17,10 @@
 
 * Check that Inhibits are generated when the disk rate can't support the data rate :heavy_check_mark:
    * As a simple test of this, I (Kurt) added a temporary 1.5 second sleep to the DataWriter code (this sleep happened every time a TriggerRecord was written).  With a 2-link system with a slowdown factor on 10, running on lxplus, I saw the expected initial rate of ~1.0 Hz for the first 10 events, and then inhibits started.  For the rest of the run, the overall rate was limited to ~0.67 Hz, as we would expect.  (Recall that the current threshold for generating an Inhibit is 5 TriggerRecords being processed by the Dataflow and Readout subsystems.)
+   * See also results from test above, where due to a disk write rate limit of 650 MB/s, inhibits were used to downscale an 8 Hz requested trigger rate to ~2 Hz
 
 * Verify that the size of the Fragments are what is expected, given the requested readout window.
+  * Modulo the notes below, the large trigger window test had a trigger window width of 960,000 ticks and Fragment size of 17,823,240 bytes, which is the expected size from the trigger window plus 5568 bytes for 12 extra WIB frames
 
 ## Tests to wait until after the first version of the MiniDAQApp
 
