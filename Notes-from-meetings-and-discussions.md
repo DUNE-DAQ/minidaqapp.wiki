@@ -10,6 +10,7 @@
 *    What tests remain to be done?
 *    What steps should we use for tagging, etc.
    * we can tag the packages ourselves with non-official tags and then pass the baton to sw coordination folks (kurt will with Ale)
+   * our dependencies will need to change once the patch release of build-tools is available (dfmodules daq-cmake update)
 
 ## 13-Jan-2021
 
