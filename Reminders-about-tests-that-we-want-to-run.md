@@ -181,3 +181,18 @@ I then ran the system with the debug printout of the first 400 bytes from each F
 ```
 
 </details>
+<details><summary>Calculating Expected Fragment size</summary>
+
+From #np04-daq-integration slack:
+```
+One WIB frame has size W=464 bytes
+There are C=25 ticks of the 50 MHz clock per TPC digitization
+So the size of TPC data on one link for a trigger window of T ticks is (T/C)*W = 18.56*T bytes
+(There's a further wrinkle in that each item on the readout buffer contains 12 frames, so the number of frames returned is rounded up(?) to the nearest 12. So T should be divisible by 25*12=300 in order to get exactly the number of bytes you expect)
+FragHeader size = 72B
+```
+
+This results in an expected Fragment payload size of 22,272 bytes for 1200 tick trigger windows. However, currently one extra item is included in each Fragment (12 WIB frames), leading to a total Fragment size of 27,912 bytes.
+
+See https://github.com/DUNE-DAQ/readout/issues/15 for details on this issue.
+</details>
