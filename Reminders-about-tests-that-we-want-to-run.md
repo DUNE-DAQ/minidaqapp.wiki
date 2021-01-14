@@ -1,6 +1,8 @@
 ## Tests required for first version of MiniDAQApp
 
-* Configure the TriggerDecisionEmulator to generate TriggerDecisions that have request windows that are far off the actual time being processed by the Readout components and verify that the system gracefully reports that data is missing in the output to disk.
+* Configure the TriggerDecisionEmulator to generate TriggerDecisions that have request windows that are far off the actual time being processed by the Readout components and verify that the system gracefully reports that data is missing in the output to disk.  (Phil will do this.)
+
+* requests in the future (Giovanna and/or Phil)
 
 * Increase progressively number of links and check how many can be handled. First tests on `epdtdifogkv04` at CERN indicate that with 10 links, we're able to keep up with the full 2 MHz data rate
 
