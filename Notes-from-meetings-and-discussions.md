@@ -1,7 +1,11 @@
 ## 14-Jan-2021
 
-*    Are the branches listed on the Simple Instructions page the right ones?
+* Are the branches listed on the Simple Instructions page the right ones?
+   * out of bound request changes are on a _readout_ branch.  These may still need to be tested
+   * dfmodules and minidaqapp should be able to be merged to _develop_ soon after the meeting
 *    What changes are still in the pipeline?
+   * out of bounds requests, clang-format in dfmodules
+   * avoiding sleeps (sample available)
 *    What tests remain to be done?
 *    What steps should we use for tagging, etc
 
