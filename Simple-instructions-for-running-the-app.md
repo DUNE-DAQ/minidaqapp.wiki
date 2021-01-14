@@ -47,11 +47,13 @@
 
 Coming soon...
 
-### Steps to enable and view TRACE messages 
+### Steps to enable and view ERS and TRACE debug messages 
 
-In our code, we have added "TRACE" statements to provide additional debugging information beyond what is output with ERS reporting.  These statements start with "TLOG(TLVL_DEBUG)" or "TLOG(&lt;a number&gt;)".  By default, many of these messages do *not* get written anywhere because their "TRACE level" (the number that is given as the argument to the TLOG macro) has not been enabled.  However, it is straightforward to enable these messages and then view them.  
+In the code, we have added ERS and TRACE statements to provide additional debugging information beyond what is output with ERS_LOG and ERS_INFO.  
 
-Here are suggested steps for doing that.  These steps are 'in addition' to the usual setting up of the build and runtime environment.
+To enable ERS debug messages, use `export TDAQ_ERS_DEBUG_LEVEL=N` to display messages up to and including N.  These messages are printed to the console.
+
+Here are suggested steps for enabling TRACE debug statements:
 * `export TRACE_FILE=<MyTopDir>/log/<MyUserName>_dunedaq.trace`
    * for example, `export TRACE_FILE=/afs/cern.ch/work/b/biery/public/dunedaq/current/log/biery_dunedaq.trace`
 * run the application using the `daq_application` command above
