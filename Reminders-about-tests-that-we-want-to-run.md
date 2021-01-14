@@ -4,9 +4,9 @@
 
 * requests in the future (Giovanna and/or Phil)
 
-* Increase progressively number of links and check how many can be handled. First tests on `epdtdifogkv04` at CERN indicate that with 10 links, we're able to keep up with the full 2 MHz data rate
+* Increase progressively number of links and check how many can be handled. First tests on `epdtdifogkv04` at CERN indicate that with 10 links, we're able to keep up with the full 2 MHz data rate (Done by Giovanna) :heavy_check_mark:
 
-* With the maximum number of links that can be handled in input, progressively increase the trigger rate and try to reach the disc throughput limit.
+* With the maximum number of links that can be handled in input, progressively increase the trigger rate and try to reach the disc throughput limit.  To still be done
 
 * Include a varied number of links into the trigger decision. (Done by Giovanna) :heavy_check_mark:
 
