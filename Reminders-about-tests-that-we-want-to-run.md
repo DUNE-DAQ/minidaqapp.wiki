@@ -17,6 +17,8 @@
 * Check that Inhibits are generated when the disk rate can't support the data rate
    * As a simple test of this, I (Kurt) added a temporary 1.5 second sleep to the DataWriter code (this sleep happened every time a TriggerRecord was written).  With a 2-link system with a slowdown factor on 10, running on lxplus, I saw the expected initial rate of ~1.0 Hz for the first 10 events, and then inhibits started.  For the rest of the run, the overall rate was limited to ~0.67 Hz, as we would expect.  (Recall that the current threshold for generating an Inhibit is 5 TriggerRecords being processed by the Dataflow and Readout subsystems.)
 
+* Verify that the size of the Fragments are what is expected, given the requested readout window.
+
 ## Tests to wait until after the first version of the MiniDAQApp
 
 * Be able to send `stop` command and then `start` command to the same job. This will have to wait until we understand how to correctly stop and flush the queues
