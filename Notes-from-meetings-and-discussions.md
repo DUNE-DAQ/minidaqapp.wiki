@@ -15,6 +15,7 @@
 * h5py for the data-dumper utility (Adam): how to make this available?  Adam will check with Alessandro.  FragmentHeader is now available.  (A more direct connection to the C++ class definitions will come later.)
 * Phil thinking about stop/start.
 * Marco asked about user documentation and where to store it.  A user focus may lead to a focus on configuration changes that might be made.
+   * minidaqapp Wiki page with one paragraph on each module (Phil will start)
 
 ## 13-Jan-2021
 
