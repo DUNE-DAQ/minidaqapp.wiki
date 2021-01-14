@@ -5,9 +5,11 @@
    * dfmodules and minidaqapp should be able to be merged to _develop_ soon after the meeting
 *    What changes are still in the pipeline?
    * out of bounds requests, clang-format in dfmodules
-   * avoiding sleeps (sample available)
+   * avoiding sleeps (sample available)  Wholesale changes in this regard will wait until after the tag.
+   * Roland would like to add latency buffer extraction limits (hopefully implemented and tested in next 24 hours)
 *    What tests remain to be done?
-*    What steps should we use for tagging, etc
+*    What steps should we use for tagging, etc.
+   * we can tag the packages ourselves with non-official tags and then pass the baton to sw coordination folks (kurt will with Ale)
 
 ## 13-Jan-2021
 
