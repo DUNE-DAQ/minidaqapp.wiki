@@ -11,7 +11,7 @@
 *    What steps should we use for tagging, etc.
    * we can tag the packages ourselves with non-official tags and then pass the baton to sw coordination folks (kurt will with Ale)
    * our dependencies will need to change once the patch release of build-tools is available (dfmodules daq-cmake update)
-* h5py for the data-dumper utility (Adam): how to make this available?  Adam will check with Alessandro.  FragmentHeader is now available.  (Swig [or other more direct connection to the C++ class definitions] will come later)
+* h5py for the data-dumper utility (Adam): how to make this available?  Adam will check with Alessandro.  FragmentHeader is now available.  (A more direct connection to the C++ class definitions will come later.)
 
 ## 13-Jan-2021
 
