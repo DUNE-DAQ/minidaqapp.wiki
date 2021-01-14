@@ -5,7 +5,8 @@
 1. create a new software area using the [instructions for dunedaq-v2.0.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.0.0)
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b c05559978dc`
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
+   * `cd daq-cmake ; git checkout c05559978dc ; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/TriggerRecordHeader`
