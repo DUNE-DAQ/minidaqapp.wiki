@@ -13,6 +13,8 @@
    * our dependencies will need to change once the patch release of build-tools is available (dfmodules daq-cmake update)
    * getting HighFive into official _products_
 * h5py for the data-dumper utility (Adam): how to make this available?  Adam will check with Alessandro.  FragmentHeader is now available.  (A more direct connection to the C++ class definitions will come later.)
+* Phil thinking about stop/start.
+* Marco asked about user documentation and where to store it.  A user focus may lead to a focus on configuration changes that might be made.
 
 ## 13-Jan-2021
 
