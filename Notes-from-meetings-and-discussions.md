@@ -1,3 +1,10 @@
+## 14-Jan-2021
+
+*    Are the branches listed on the Simple Instructions page the right ones?
+*    What changes are still in the pipeline?
+*    What tests remain to be done?
+*    What steps should we use for tagging, etc
+
 ## 13-Jan-2021
 
 Questions:
