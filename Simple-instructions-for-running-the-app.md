@@ -12,6 +12,8 @@
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/good-server-params`
+   * `git clone https://github.com/DUNE-DAQ/restcmd.git` (optional)
+
 1. add HighFive setup line to your .dunedaq_area file:
     ```
     3d2
@@ -31,11 +33,20 @@
    * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in MyTopDir after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each. The correct fragment headers are filled, but the raw data are 0 size. You can increase the number of links by changing the _minidaq-app-fake-readout.jsonnet_ schema file and regenerating the json.
 
+1. If you wish to change rate in the course of a run, this is best done using the REST command interface for command distribution. To do this you should have built the restcmd package, together with the rest of the software.
+   * Open 2 terminals (let's assume on the same host); 
+   * In one terminal run: `daq_application -c rest://localhost:12345`;
+   * In the other terminal run: `python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file sourcecode/minidaqapp/test/minidaq-app-fake-readout.json`;
+   * give the run control commands in the second terminal and start the run;
+   * Ctrl-c the python application, change the value of the _trigger_interval_ticks_ parameter for the _resume_ command parameters in the `minidaq-app-fake-readout.json` file.
+   * run again: `python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file sourcecode/minidaqapp/test/minidaq-app-fake-readout.json`;
+   * send the *pause* and then the *resume* commands.
+
 ### Suggestions for modifying the configuration
 
 Coming soon...
 
-### Steps to enable and view TRACE messages
+### Steps to enable and view TRACE messages 
 
 In our code, we have added "TRACE" statements to provide additional debugging information beyond what is output with ERS reporting.  These statements start with "TLOG(TLVL_DEBUG)" or "TLOG(&lt;a number&gt;)".  By default, many of these messages do *not* get written anywhere because their "TRACE level" (the number that is given as the argument to the TLOG macro) has not been enabled.  However, it is straightforward to enable these messages and then view them.  
 
