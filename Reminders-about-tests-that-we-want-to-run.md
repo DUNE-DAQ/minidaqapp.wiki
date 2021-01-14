@@ -10,9 +10,9 @@
 
 * Include a varied number of links into the trigger decision. (Done by Giovanna) :heavy_check_mark:
 
-* Have variable readout windows for different trigger decision
+* Have variable readout windows for different trigger decision  (KAB)
 
-* Make overlapping trigger requests and check that the readout code produces the correct output. We'll start this by just duplicating trigger decisions, so they're totally overlapping (but with the trigger number different)
+* Make overlapping trigger requests and check that the readout code produces the correct output. We'll start this by just duplicating trigger decisions, so they're totally overlapping (but with the trigger number different)  (KAB)
 
 * Check that Inhibits are generated when the disk rate can't support the data rate
    * As a simple test of this, I (Kurt) added a temporary 1.5 second sleep to the DataWriter code (this sleep happened every time a TriggerRecord was written).  With a 2-link system with a slowdown factor on 10, running on lxplus, I saw the expected initial rate of ~1.0 Hz for the first 10 events, and then inhibits started.  For the rest of the run, the overall rate was limited to ~0.67 Hz, as we would expect.  (Recall that the current threshold for generating an Inhibit is 5 TriggerRecords being processed by the Dataflow and Readout subsystems.)
