@@ -34,5 +34,8 @@ The organization of MiniDAQApp v1 in terms of app framework modules and queues i
 
 ## Miscellaneous modules
 
-## `TriggerDecisionEmulator`
+### [`TriggerDecisionEmulator`](https://github.com/DUNE-DAQ/trigemu/tree/develop/plugins)
 
+`TriggerDecisionEmulator` (TDE) creates trigger decisions and sends them to the dataflow subsystem. In this respect, it is effectively a fake Module-Level Trigger. TDE generates triggers at fixed timestamp intervals, controlled by configuration. Each trigger decision requests data for a random window of time, and from a random number of links. The random values are between limits set by configuration - the lower and upper bounds may be set equal to effectively remove the randomness.
+
+The `TimeSync` message queue needs some explanation: TDE must generate trigger decisions with timestamps that are likely to be present in the data in the frontend buffers - that is, timestamps that are close to "now". In the full system with a real data selection system, this happens automatically, since the trigger decisions are generated based on the data coming from the frontend, but in the MiniDAQApp v1, we have to fake it. We do this by having the `DataLinkHandler` modules periodically send the timestamp of the newest item in their buffers to the TDE, allowing it to estimate the "current" timestamp.
