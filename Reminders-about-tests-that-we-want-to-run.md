@@ -12,7 +12,7 @@
 * Include a varied number of links into the trigger decision. (Done by Giovanna) :heavy_check_mark:
 
 * Have variable readout windows for different trigger decision  (Done by Kurt)  :heavy_check_mark:
-   * I set the min/max_readout_window_ticks in the configuration file to 900 and 1500.  I ran with 5 links at 1 Hz for ~30 seconds.  I saw the readout width reported in the FragmentHeader vary between 900 (0x384) and 1500 (0x5dc).  The Fragment size were quantized at 
+   * I set the min/max_readout_window_ticks in the configuration file to 900 and 1500.  I ran with 5 links at 1 Hz for ~30 seconds.  I saw the readout width reported in the FragmentHeader vary between 900 (0x384) and 1500 (0x5dc).  The Fragment sizes were quantized at 22344 and 27912 bytes, with approximately 50% of them having the smaller value and 50% having the larger value (presumably for readout windows between 900 and 1199 ticks and between 1200 and 1499 ticks, respectively).  The readout width and corresponding Fragment size was variable among the five fragments in each TriggerRecord, as expected.
 
 * Make overlapping trigger requests and check that the readout code produces the correct output. We'll start this by just duplicating trigger decisions, so they're totally overlapping (but with the trigger number different)  (Done by Kurt; see results below) :heavy_check_mark:
 
