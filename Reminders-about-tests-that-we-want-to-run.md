@@ -11,7 +11,8 @@
 
 * Include a varied number of links into the trigger decision. (Done by Giovanna) :heavy_check_mark:
 
-* Have variable readout windows for different trigger decision  (KAB)
+* Have variable readout windows for different trigger decision  (Done by Kurt)  :heavy_check_mark:
+   * I set the min/max_readout_window_ticks in the configuration file to 900 and 1500.  I ran with 5 links at 1 Hz for ~30 seconds.  I saw the readout width reported in the FragmentHeader vary between 900 (0x384) and 1500 (0x5dc).  The Fragment size were quantized at 
 
 * Make overlapping trigger requests and check that the readout code produces the correct output. We'll start this by just duplicating trigger decisions, so they're totally overlapping (but with the trigger number different)  (Done by Kurt; see results below) :heavy_check_mark:
 
