@@ -1,20 +1,21 @@
 ## 14-Jan-2021
-
 * Are the branches listed on the Simple Instructions page the right ones?
+   * yes, as of the current time
+* What changes are still in the pipeline?
    * out of bound request changes are on a _readout_ branch.  These may still need to be tested
+   * clang-format in dfmodules
    * dfmodules and minidaqapp should be able to be merged to _develop_ soon after the meeting
-*    What changes are still in the pipeline?
-   * out of bounds requests, clang-format in dfmodules
    * avoiding sleeps (sample available)  Wholesale changes in this regard will wait until after the tag.
    * Roland would like to add latency buffer extraction limits (hopefully implemented and tested in next 24 hours)
-*    What tests remain to be done?
-*    What steps should we use for tagging, etc.
-   * we can tag the packages ourselves with non-official tags and then pass the baton to sw coordination folks (kurt will with Ale)
+* What tests remain to be done?
+   * see the tests page
+* What steps should we use for tagging, etc.
+   * we can tag the packages ourselves with non-official tags and then pass the baton to sw coordination folks (kurt will check with Alessandro)
    * our dependencies will need to change once the patch release of build-tools is available (dfmodules daq-cmake update)
    * getting HighFive into official _products_
 * h5py for the data-dumper utility (Adam): how to make this available?  Adam will check with Alessandro.  FragmentHeader is now available.  (A more direct connection to the C++ class definitions will come later.)
 * Phil thinking about stop/start.
-* Marco asked about user documentation and where to store it.  A user focus may lead to a focus on configuration changes that might be made.
+* Marco asked about user documentation and where to store it.  A focus on possible configuration changes might be appropriate for users.
    * minidaqapp Wiki page with one paragraph on each module (Phil will start)
 
 ## 13-Jan-2021
