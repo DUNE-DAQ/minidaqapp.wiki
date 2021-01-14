@@ -3,7 +3,7 @@
 * Configure the TriggerDecisionEmulator to generate TriggerDecisions that have request windows that are far off the actual time being processed by the Readout components and verify that the system gracefully reports that data is missing in the output to disk.  (Phil will do this.)
 
 * requests in the future
-   * test by Kurt:  I modified the `"trigger_delay_ticks" : std.floor( 12* CLOCK_SPEED_HZ/DATA_RATE_SLOWDOWN_FACTOR),` line in the minidaq-app-fake-readout.jsonnet/json file (`12*` instead of `2*`) and ran with the _readout_ code on its _develop_ branch.  That produced empty Fragments.  I then updated the _readout_ code to its _roland-sipos/requeue-oob-request_ branch and tried to run.  In both of two tests, the system crashed on the second event because there were Fragments with duplicate link numbers in the second TriggerRecord.
+   * test by Kurt:  I modified the `"trigger_delay_ticks" : std.floor( 12* CLOCK_SPEED_HZ/DATA_RATE_SLOWDOWN_FACTOR),` line in the TriggerDecisionEmulator part of the minidaq-app-fake-readout.jsonnet/json file (`12*` instead of `2*`) and ran with the _readout_ code on its _develop_ branch.  That produced empty Fragments.  I then updated the _readout_ code to its _roland-sipos/requeue-oob-request_ branch and tried to run.  In both of two tests, the system crashed on the second event because there were Fragments with duplicate link numbers in the second TriggerRecord.  I'm not sure if my test conditions were reasonable; I was trying to put the request window 12 seconds in the future.
 
 * Increase progressively number of links and check how many can be handled. First tests on `epdtdifogkv04` at CERN indicate that with 10 links, we're able to keep up with the full 2 MHz data rate (Done by Giovanna) :heavy_check_mark:
 
