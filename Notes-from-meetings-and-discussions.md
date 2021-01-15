@@ -1,6 +1,12 @@
 ## 15-Jan-2021
 * How we track issues that we notice (independent of when we work on them)?
-   * Roland suggests GitHub Projects
+   * Roland suggests GitHub Projects for larger issues; GitHub Issues for bugs
+* Requeueing: Giovanna has checked that all TRs appear in the data file, with non-empty Fragments
+* requests that arrive after the data - Roland is working on a fix for that.
+* Roland is also adding a check on the request window size
+* for packages that are not undergoing changes, _develop_ should be frozen so that we can pass the baton to the release manager
+* dfmodules will get the fix for not crashing on duplicate fragment (Adam will validate)
+* minidaqapp package - still on branch - waiting for new _moo_ version
 
 
 ## 14-Jan-2021
