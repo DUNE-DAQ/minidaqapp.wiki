@@ -15,6 +15,8 @@
    * (Alessandro has done an initial successful test of a build with v2.1)
 * discussion of command order
 * Phil: [common patterns that we should incorporate in appfwk?] state machine integration in the appfwk; sleeps and condition variables; pushing and popping from Queues; command distribution and order; flushing of Queues; connecting sinks and sources at Init time; utility functions (e.g system clock, name of current thread; pin-ning tasks to certain cores, etc)
+* next steps: TBD (e.g. in upstream DAQ realm: real FELIX vs. emulated Trigger Primitives)
+   * main users of mdapp v1 is daq working group people
 
 ## 14-Jan-2021
 * Are the branches listed on the Simple Instructions page the right ones?
