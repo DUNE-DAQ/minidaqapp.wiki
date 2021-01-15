@@ -9,7 +9,7 @@
    * `cd daq-cmake ; git checkout c05559978dc ; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/good-server-params`
