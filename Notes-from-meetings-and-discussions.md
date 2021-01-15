@@ -1,6 +1,7 @@
 ## 15-Jan-2021
 * How we track issues that we notice (independent of when we work on them)?
    * Roland suggests GitHub Projects for larger issues; GitHub Issues for bugs
+   * each package should create a Project to capture the larger issues
 * Requeueing: Giovanna has checked that all TRs appear in the data file, with non-empty Fragments
 * requests that arrive after the data - Roland is working on a fix for that.
 * Roland is also adding a check on the request window size
