@@ -77,7 +77,7 @@ A couple of additional notes:
    * `tlvlM -n <TRACE name> <mask>` enables all of the levels specified in the bitmask
 
 ### Instructions to use the `hdf5_dump.py` tool
-Install the h5py python module on your local machine: `sudo pip3 install h5py`
+Install the h5py python module on your local machine, `sudo pip3 install h5py`, or in your _dunedaq_ development environment, `setup_build_environment; pip3 install h5py`.
 
 The tool can be used to parse both TriggerRecordHeaders and FragmentHeaders. There is also a sample HDF5 output file in the `dfmodules/scripts` repository.
 To run the script:
