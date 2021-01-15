@@ -11,8 +11,8 @@
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/good-server-params`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b v1.0.0`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git` (optional)
 
 1. add HighFive setup line to your .dunedaq_area file:
