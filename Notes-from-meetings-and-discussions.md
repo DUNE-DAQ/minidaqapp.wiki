@@ -10,6 +10,7 @@
 * minidaqapp package - still on branch - waiting for new _moo_ version
    * expect to control trigger rate, link speed, and number of links
 * for now, h5py should be installed locally in order to use the data-dump utility (Adam)
+* Alessandro: release 2.1 final touches in progress.  The release with mdapp will be 2.2.  For repos where development is ready, _develop_ will contain all of the changes.  local package tags are independent of the release tag.  e.g. dfmodules v1.0.0  (releases have dune-daq in the tag name)
 
 
 ## 14-Jan-2021
