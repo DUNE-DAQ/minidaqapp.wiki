@@ -7,6 +7,7 @@
 * for packages that are not undergoing changes, _develop_ should be frozen so that we can pass the baton to the release manager
 * dfmodules will get the fix for not crashing on duplicate fragment (Adam will validate)
 * minidaqapp package - still on branch - waiting for new _moo_ version
+   * expect to control trigger rate, link speed, and number of links
 
 
 ## 14-Jan-2021
