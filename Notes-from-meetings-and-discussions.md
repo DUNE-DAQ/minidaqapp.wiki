@@ -9,6 +9,7 @@
 * dfmodules will get the fix for not crashing on duplicate fragment (Adam will validate)
 * minidaqapp package - still on branch - waiting for new _moo_ version
    * expect to control trigger rate, link speed, and number of links
+* for now, h5py should be installed locally in order to use the data-dump utility (Adam)
 
 
 ## 14-Jan-2021
