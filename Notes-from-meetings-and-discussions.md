@@ -13,6 +13,8 @@
 * Alessandro: release 2.1 final touches in progress.  The release with mdapp will be 2.2.  For repos where development is ready, _develop_ will contain all of the changes.  local package tags are independent of the release tag.  e.g. dfmodules v1.0.0  (releases have dune-daq in the tag name)
 * first round of tags based on v2.0, apply patches to run with v2.1, then second round of tags.
    * (Alessandro has done an initial successful test of a build with v2.1)
+* discussion of command order
+* Phil: [common patterns that we should incorporate in appfwk?] state machine integration in the appfwk; sleeps and condition variables; pushing and popping from Queues; command distribution and order; flushing of Queues; connecting sinks and sources at Init time; utility functions (e.g system clock, name of current thread; pin-ning tasks to certain cores, etc)
 
 ## 14-Jan-2021
 * Are the branches listed on the Simple Instructions page the right ones?
