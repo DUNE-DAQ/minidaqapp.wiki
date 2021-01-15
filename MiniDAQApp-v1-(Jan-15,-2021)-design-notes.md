@@ -23,6 +23,9 @@ The organization of MiniDAQApp v1 in terms of app framework modules and queues i
 ### `RequestGenerator`
 
 ### `FragmentReceiver`
+The fragment receiver constantly loops between its input queues (fragments and trigger decisions) to pulls the objects and keeps them stored in `books`, i.g. maps whose keys are unique trigger IDs. The trigger IDs consist of the pair of trigger_number and run_number and they are used to associate a trigger decisions with its corresponding fragments. Once the books contain for a trigger requests the corresponding number of associated fragments, a trigger record is created and it is sent to output. Please note that we only check the number of fragments, we don't check if there is a GeoID match. 
+
+The system is simple and so there are not many configurable elements.  There is a timeout that at the moment is simply controlling how much time is necessary before the receiver starts to complain that a certain fragments is too late. The timeout is in timestamps between the last receiver trigger decision and the the fragment timestamp. 
 
 ### `DataWriter`
 
