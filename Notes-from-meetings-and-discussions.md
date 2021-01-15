@@ -1,4 +1,6 @@
 ## 15-Jan-2021
+* How we track issues that we notice (independent of when we work on them)?
+   * Roland suggests GitHub Projects
 
 
 ## 14-Jan-2021
