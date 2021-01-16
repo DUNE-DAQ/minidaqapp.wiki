@@ -21,7 +21,11 @@ The organization of MiniDAQApp v1 in terms of app framework modules and queues i
 ## Data flow modules
 
 ### `RequestGenerator`
+The request generator constantly loops over its input queue (trigger decisions produced_&_sent by the TDE described below). Each trigger decision is then split by its trigger decision components (identified by their GeoID). Each trigger decision component is then converted into its corresponding data request (dfmessages::DataRequest) and each data request is then mapped into its corresponding DataLinkHandler queue. Finally each data request generated is then send to the corresponding DataLinkHandler queue. 
 
+The mapping between GeoID and DataLinkHandler queue (output) is done at configuration time and it is defined  [RequestGenerator-schema](https://github.com/DUNE-DAQ/dfmodules/blob/develop/schema/dfmodules-RequestGenerator-schema.jsonnet)
+
+ 
 ### `FragmentReceiver`
 The fragment receiver constantly loops between its input queues (fragments and trigger decisions) to pulls the objects and keeps them stored in `books`, i.g. maps whose keys are unique trigger IDs. The trigger IDs consist of the pair of trigger_number and run_number and they are used to associate a trigger decisions with its corresponding fragments. Once the books contain for a trigger requests the corresponding number of associated fragments, a trigger record is created and it is sent to output. Please note that we only check the number of fragments, we don't check if there is a GeoID match. 
 
