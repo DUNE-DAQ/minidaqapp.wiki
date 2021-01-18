@@ -6,8 +6,9 @@
 
 1. create a new software area using the [instructions for dunedaq-v2.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.1.0) &#x1F538;FIXME&#x1F538; use v2.2.0
 
-<!--
+
 1. add the following repositories to the /sourcecode area:
+<!--
    * `git clone https://github.com/DUNE-DAQ/appfwk.git`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
    * `cd daq-cmake ; git checkout c05559978dc ; cd ..`
@@ -16,9 +17,9 @@
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b v1.0.0`
+-->
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/restcmd.git` (optional)
-
+<!--
 1. add HighFive setup line to your .dunedaq_area file:
     ```
     3d2
@@ -30,11 +31,11 @@
     ```
     < set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "dataformats" "dfmessages" "readout" "trigemu" "dfmodules" "minidaqapp")
     ```
-1. `setup_build_environment`
-1. `build_daq_software.sh --install`
-1. `setup_runtime_environment`
-
 -->
+1. `dbt-setup-build-environment`
+1. `dbt-build.sh --install`
+1. `dbt-setup-runtime-environment`
+
 
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
 1. generate your configuration: `moo -M ./install/minidaqapp/share/schema/minidaqapp compile minidaq-app-fake-readout.jsonnet > minidaq-app-fake-readout.json`
