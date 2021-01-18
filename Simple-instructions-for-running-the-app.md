@@ -1,6 +1,8 @@
-&#x1F534; *These instructions show how to run a pre-defined configuration. In the minidaqapp package you can modify the jsonnet file in the schema directory to change parameters such as number of links, trigger rate, etc.* &#x1F534;
 
-### Steps as of 18-Jan-2021
+### Preparing to run the application
+
+&#x1F534; * In release dunedaq-v2.2.0 stop/start is *not* supported yet.
+
 
 1. create a new software area using the [instructions for dunedaq-v2.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.1.0)
 
