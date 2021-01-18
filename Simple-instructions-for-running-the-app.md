@@ -43,7 +43,7 @@
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
 
-1. If you wish to change rate in the course of a run, this is best done using the REST command interface for command distribution. To do this you should have built the restcmd package, together with the rest of the software.
+1. If you wish to change rate in the course of a run, this is best done using the REST command interface for command distribution.
    * Open 2 terminals (let's assume on the same host); 
    * In one terminal run: `daq_application -c rest://localhost:12345`;
    * In the other terminal run: `send-restcmd.py --interactive --file ./minidaq-app-fake-readout.json`;
