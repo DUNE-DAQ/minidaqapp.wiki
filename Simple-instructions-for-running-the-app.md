@@ -46,9 +46,10 @@
 
 ### Suggestions for modifying the configuration
 
-The configuration jsonnet file has been setup in a way that it allows to easily change the parameters that users will want to change often. Those are: the run number, the number of data links, the trigger rate, the downscaling in clock frequency (to run on slow/shared hosts).
+The configuration jsonnet file has been prepared in a way that it allows to easily change the parameters that users will want to change often. Those are: the run number, the number of data links, the trigger rate, the downscaling in clock frequency (to run on slow/shared hosts).
 
-In order to generate a new configuration file you can issue this command:
+In order to generate a new configuration file you can issue this command, from your work area:
+
 `moo -M ./install/minidaqapp/share/schema/minidaqapp -A TRIGGER_RATE_HZ=1.0 -A RUN_NUMBER=333 -A NUMBER_OF_DATA_PRODUCERS=2 -A DATA_RATE_SLOWDOWN_FACTOR=10 compile minidaq-app-fake-readout.jsonnet > my_minidaq-app-fake-readout.json`
 
 ### Steps to enable and view ERS and TRACE debug messages 
