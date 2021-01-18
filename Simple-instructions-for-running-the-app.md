@@ -24,24 +24,25 @@
     ```
 1. add the needed repositories to the sourcecode/CMakeLists.txt file:
     ```
-    < set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "dataformats" "dfmessages" "readout" "trigemu" "dfmodules")
+    < set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "dataformats" "dfmessages" "readout" "trigemu" "dfmodules" "minidaqapp")
     ```
 1. `setup_build_environment`
 1. `build_daq_software.sh --install`
 1. `setup_runtime_environment`
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into /tmp (if you put the data anywhere else you'll need to modify the json file accordingly).
-1. `daq_application -c stdin://sourcecode/minidaqapp/test/minidaq-app-fake-readout.json`
-   * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in /tmp (or wherever directory you have configured for the data file writing) after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
+1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
+1. generate your configuration: `moo -M ./install/minidaqapp/share/schema/minidaqapp compile minidaq-app-fake-readout.jsonnet > minidaq-app-fake-readout.json`
+1. `daq_application -c stdin://./minidaq-app-fake-readout.json`
+   * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in ./ (or wherever directory you have configured for the data file writing) after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
-   * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each. The correct fragment headers are filled, but the raw data are 0 size. You can increase the number of links by changing the _minidaq-app-fake-readout.jsonnet_ schema file and regenerating the json.
+   * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
 
 1. If you wish to change rate in the course of a run, this is best done using the REST command interface for command distribution. To do this you should have built the restcmd package, together with the rest of the software.
    * Open 2 terminals (let's assume on the same host); 
    * In one terminal run: `daq_application -c rest://localhost:12345`;
-   * In the other terminal run: `python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file sourcecode/minidaqapp/test/minidaq-app-fake-readout.json`;
+   * In the other terminal run: `send-restcmd.py --interactive --file ./minidaq-app-fake-readout.json`;
    * give the run control commands in the second terminal and start the run;
-   * Ctrl-c the python application, change the value of the _trigger_interval_ticks_ parameter for the _resume_ command parameters in the `minidaq-app-fake-readout.json` file.
-   * run again: `python ./sourcecode/restcmd/scripts/send-restcmd.py --interactive --file sourcecode/minidaqapp/test/minidaq-app-fake-readout.json`;
+   * Ctrl-c the python application, change the trigger rate using the instructions of the next section.
+   * run again: `send-restcmd.py --interactive --file ./minidaq-app-fake-readout.json`;
    * send the *pause* and then the *resume* commands.
 
 ### Suggestions for modifying the configuration
@@ -50,7 +51,7 @@ The configuration jsonnet file has been prepared in a way that it allows to easi
 
 In order to generate a new configuration file you can issue this command, from your work area:
 
-`moo -M ./install/minidaqapp/share/schema/minidaqapp -A TRIGGER_RATE_HZ=1.0 -A RUN_NUMBER=333 -A NUMBER_OF_DATA_PRODUCERS=2 -A DATA_RATE_SLOWDOWN_FACTOR=10 compile minidaq-app-fake-readout.jsonnet > my_minidaq-app-fake-readout.json`
+`moo -M ./install/minidaqapp/share/schema/minidaqapp -A TRIGGER_RATE_HZ=1.0 -A RUN_NUMBER=333 -A NUMBER_OF_DATA_PRODUCERS=2 -A DATA_RATE_SLOWDOWN_FACTOR=10 compile minidaq-app-fake-readout.jsonnet > minidaq-app-fake-readout.json`
 
 ### Steps to enable and view ERS and TRACE debug messages 
 
