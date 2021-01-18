@@ -4,7 +4,7 @@
 &#x1F534; In release dunedaq-v2.2.0 stop/start is *not* supported yet.
 
 
-1. create a new software area using the [instructions for dunedaq-v2.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.1.0)
+1. create a new software area using the [instructions for dunedaq-v2.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.1.0) &#x1F538;FIXME&#x1F538; use v2.2.0
 
 <!--
 1. add the following repositories to the /sourcecode area:
