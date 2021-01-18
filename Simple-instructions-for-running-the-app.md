@@ -1,7 +1,7 @@
 
-### Preparing to run the application
+### Preparing to run the application for the first time
 
-&#x1F534; * In release dunedaq-v2.2.0 stop/start is *not* supported yet.
+&#x1F534; In release dunedaq-v2.2.0 stop/start is *not* supported yet.
 
 
 1. create a new software area using the [instructions for dunedaq-v2.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.1.0)
