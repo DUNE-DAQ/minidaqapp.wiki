@@ -32,6 +32,7 @@
     < set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "dataformats" "dfmessages" "readout" "trigemu" "dfmodules" "minidaqapp")
     ```
 -->
+1. cd into your work area
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
