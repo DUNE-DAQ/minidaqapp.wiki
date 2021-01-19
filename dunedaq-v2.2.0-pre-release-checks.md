@@ -59,3 +59,6 @@ After setting up the runtime environment `minidaqapp-confgen.py` is reachable vi
 ```
 minidaqapp-confgen.py my_minidaq_config.json
 ```
+
+### Additional information
+- `minidaqapp.confgen` imports the queue and module specifications from schema files using moo.otypes.load_type. The search path for schema files is set as part of the runtime environment. It includes daq ups packages as local packages (from 'build/<package_name>/schema/). Therefore 'dbt-build.sh' must be run before any local changes can be picked up. The same applies to python modules.
