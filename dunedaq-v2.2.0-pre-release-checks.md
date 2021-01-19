@@ -1,6 +1,21 @@
-## Setting up a work area for python-based configuration test
+## MiniDAQ app python-based configuration smoke test
 
-Cut 'n paste instructions
+### Context
+An example for python basis DAQ application configuration generation configuration is available in `minidaqapp`, in the `thea/python-confgen` branch.
+It consists of the `minidaqapp.confgen` module (`python/minidaqapp/confgen.py`) and the CLI script (`scripts/minidaqapp-confgen.py`) that invokes `the minidaqapp.confgen.generate` function.
+
+`minidaqapp.confgen.generate` exposes the same arguments of its jsonnet counterpart: 
+```
+def generate(
+    NUMBER_OF_DATA_PRODUCERS=2,          
+    DATA_RATE_SLOWDOWN_FACTOR = 10,
+    RUN_NUMBER = 333, 
+    TRIGGER_RATE_HZ = 1.0
+    ):
+```
+###  Setting up a work area for python-based configuration test
+
+Minimal cut & paste instructions for your convenience:
 ```sh
 git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b dunedaq-v2.1.0
 git clone https://github.com/DUNE-DAQ/daq-release.git -b thea/prep-dunedaq-v2.2.0
@@ -19,4 +34,27 @@ git clone https://github.com/DUNE-DAQ/minidaqapp.git -b thea/python-confgen
 dbt-setup-build-environment
 dbt-build.sh
 dbt-setup-runtime-environment
+```
+
+## Generating a new configuration
+
+`minidaqapp-confgen.py` provides the commandline options to override the `minidaqapp.confgen.generate` config values. The `-h/--help` flag is the quickest way to check them when in doubt
+```
+> minidaqapp-confgen.py -h
+Usage: minidaqapp-confgen.py [OPTIONS] [JSON_FILE]
+
+  JSON_FILE: Output json configuration file.
+
+Options:
+  -n, --number-of-data-producers INTEGER
+  -s, --data-rate-slowdown-factor INTEGER
+  -r, --run-number INTEGER
+  -t, --trigger-rate-hz FLOAT
+  -h, --help                      Show this message and exit.
+```
+
+After setting up the runtime environment `minidaqapp-confgen.py` is reachable via `PATH`, e.g.
+
+```
+minidaqapp-confgen.py my_minidaq_config.json
 ```
