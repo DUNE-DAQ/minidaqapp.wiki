@@ -33,6 +33,28 @@ The system is simple and so there are not many configurable elements.  There is 
 
 ### `DataWriter`
 
+The data writer is responsible for writing out trigger records to a file. Currently, the data store is implemented with the HDF5 format and the data written for each trigger record is structured by "detector_type/APA_number/link_number". The TriggerRecordHeader is also included in each TriggerRecord entry. Here is an example of the structure of an HDF5 file as written by the data writer: 
+```
+GROUP "TriggerRecord00013" {
+      GROUP "FELIX" {
+         GROUP "APA000" {
+            DATASET "Link00" {
+               DATATYPE  H5T_STD_I8LE
+               DATASPACE  SIMPLE { ( 27912, 1 ) / ( 27912, 1 ) }
+            }
+      }
+      DATASET "TriggerRecordHeader" {
+         DATATYPE  H5T_STD_I8LE
+         DATASPACE  SIMPLE { ( 288, 1 ) / ( 288, 1 ) }
+      }
+   }
+```   
+
+An inhibit mechanism is also in place in case the data writer is not able to sustain the rate of incoming data.
+    
+The data writer accepts multiple configuration parameters. The most relevant are the directory_path (path where the output file is stored), max_file_size_bytes (maximum size in bytes of each output file) and filename_parameters.
+
+
 ## Readout modules
 
 ### `FakeCardSource`
