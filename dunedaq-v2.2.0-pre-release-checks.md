@@ -36,7 +36,7 @@ dbt-build.sh
 dbt-setup-runtime-environment
 ```
 
-## Generating a new configuration
+### Generating a new configuration
 
 `minidaqapp-confgen.py` provides the commandline options to override the `minidaqapp.confgen.generate` config values. The `-h/--help` flag is the quickest way to check them when in doubt
 ```
