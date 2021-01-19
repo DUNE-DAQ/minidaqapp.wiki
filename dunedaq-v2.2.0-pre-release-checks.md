@@ -7,7 +7,7 @@ git clone https://github.com/DUNE-DAQ/daq-release.git -b thea/prep-dunedaq-v2.2.
 source daq-buildtools/dbt-setup-env.sh
 mkdir pywork
 cd pywork
-dbt-create.sh -r ../daq-release/configs/ dunedaq-v2.2.0-pytest
+dbt-create.sh -r ../daq-release/configs/ dunedaq-v2.2.0-prep
 cd sourcecode/
 git clone https://github.com/DUNE-DAQ/appfwk.git -b thea/python-confgen
 git clone https://github.com/DUNE-DAQ/dataformats.git -b v1.0.0
