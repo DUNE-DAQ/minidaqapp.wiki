@@ -3,6 +3,7 @@
 * Action items?
    * merge and tag _dfmodules_?
    * merge and tag _minindaqapp_?
+   * review and test 'Simple Instructions'
 
 ## 15-Jan-2021
 * How we track issues that we notice (independent of when we work on them)?
