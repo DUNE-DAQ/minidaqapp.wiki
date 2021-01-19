@@ -38,7 +38,8 @@ dbt-setup-runtime-environment
 
 ### Generating a new configuration
 
-`minidaqapp-confgen.py` provides the commandline options to override the `minidaqapp.confgen.generate` config values. The `-h/--help` flag is the quickest way to check them when in doubt
+`minidaqapp-confgen.py` provides the commandline options to change the `minidaqapp.confgen.generate` config values. 
+The `-h/--help` flag is the quickest way to check the list of options when in doubt
 ```
 > minidaqapp-confgen.py -h
 Usage: minidaqapp-confgen.py [OPTIONS] [JSON_FILE]
