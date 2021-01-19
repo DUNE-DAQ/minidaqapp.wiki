@@ -68,7 +68,7 @@ minidaqapp-confgen.py my_minidaq_config.json
    ```
    Issue reported to Brett.
 - `readout`: `DataLinkHandler`'s and `FakeCardReader`'s `Str` type was defined as a string matching the `string` pattern.
-- `minidaqapp`: added 
+- `minidaqapp`: added cli script and confgen module.
 
 
 ### Additional information
