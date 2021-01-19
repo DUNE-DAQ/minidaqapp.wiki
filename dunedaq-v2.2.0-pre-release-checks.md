@@ -68,11 +68,11 @@ minidaqapp-confgen.py my_minidaq_config.json
 ### Summary of changes to minidaqapp repositories
 - `appfwk`: added `StartParams` and `EmptyParams` records.
             added `appfwk.utils` utility functions.
-- `dfmodules`: minor issue with empty string records.
+- **FIXED** `dfmodules`: minor issue with empty string records. 
    ```
    s.field("file_index_prefix", self.fnprefix, "", doc="Prefix for the file index part of the filename"),
    ```
-   Issue reported to Brett.
+   Issue reported to Brett and fixed.
 - `readout`: `DataLinkHandler`'s and `FakeCardReader`'s `Str` type was defined as a string matching the `string` pattern.
 - `minidaqapp`: added cli script and confgen module.
 
