@@ -1,9 +1,13 @@
 ## 19-Jan-2021
-* Is dunedaq-v2.1.0 released?
+* Is dunedaq-v2.1.0 released?  Yes.
 * Action items?
-   * merge and tag _dfmodules_?
-   * merge and tag _minindaqapp_; Kurt
+   * merge and tag _dfmodules_?  Adam has tested the branch in the PR.
+   * merge and tag _minidaqapp_; Kurt
    * review and test 'Simple Instructions'; Kurt, others?
+* what else needs to be done for dunedaq-v2.2.0?
+   * dunedaq-v2.1.0 does not yet have the latest _moo_ (2.2.0 will have the latest)
+   * the latest _moo_ is needed for the latest _minidaqapp_ changes
+   * dunedaq-v2.1.0 has support for Python configurations
 
 ## 15-Jan-2021
 * How we track issues that we notice (independent of when we work on them)?
