@@ -2,8 +2,8 @@
 * Is dunedaq-v2.1.0 released?
 * Action items?
    * merge and tag _dfmodules_?
-   * merge and tag _minindaqapp_?
-   * review and test 'Simple Instructions'
+   * merge and tag _minindaqapp_; Kurt
+   * review and test 'Simple Instructions'; Kurt, others?
 
 ## 15-Jan-2021
 * How we track issues that we notice (independent of when we work on them)?
