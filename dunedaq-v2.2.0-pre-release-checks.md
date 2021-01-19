@@ -7,31 +7,35 @@ It consists of the `minidaqapp.confgen` module (`python/minidaqapp/confgen.py`) 
 `minidaqapp.confgen.generate` exposes the same arguments of its jsonnet counterpart: 
 ```
 def generate(
-    NUMBER_OF_DATA_PRODUCERS=2,          
-    DATA_RATE_SLOWDOWN_FACTOR = 10,
-    RUN_NUMBER = 333, 
-    TRIGGER_RATE_HZ = 1.0
-    ):
+        NUMBER_OF_DATA_PRODUCERS=2,          
+        DATA_RATE_SLOWDOWN_FACTOR = 10,
+        RUN_NUMBER = 333, 
+        TRIGGER_RATE_HZ = 1.0,
+        DATA_FILE="./frames.bin",
+        OUTPUT_PATH=".",
+    )
 ```
 ###  Setting up a work area for python-based configuration test
 
 Minimal cut & paste instructions for your convenience:
 ```sh
-git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b dunedaq-v2.1.0
+git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b develop
 git clone https://github.com/DUNE-DAQ/daq-release.git -b thea/prep-dunedaq-v2.2.0
 source daq-buildtools/dbt-setup-env.sh
 mkdir pywork
 cd pywork
 dbt-create.sh -r ../daq-release/configs/ dunedaq-v2.2.0-prep
+dbt-setup-build-environment
 cd sourcecode/
+git clone https://github.com/DUNE-DAQ/daq-cmake -b develop
+git clone https://github.com/DUNE-DAQ/cmdlib -b v1.0.2
 git clone https://github.com/DUNE-DAQ/appfwk.git -b thea/python-confgen
 git clone https://github.com/DUNE-DAQ/dataformats.git -b v1.0.0
 git clone https://github.com/DUNE-DAQ/dfmessages.git -b v1.0.0
-git clone https://github.com/DUNE-DAQ/dfmodules.git -b thea/python-confgen
+git clone https://github.com/DUNE-DAQ/dfmodules.git -b v1.1.0
 git clone https://github.com/DUNE-DAQ/trigemu.git -b v1.0.0
 git clone https://github.com/DUNE-DAQ/readout.git -b thea/python-confgen
 git clone https://github.com/DUNE-DAQ/minidaqapp.git -b thea/python-confgen
-dbt-setup-build-environment
 dbt-build.sh
 dbt-setup-runtime-environment
 ```
@@ -44,13 +48,15 @@ The `-h/--help` flag is the quickest way to check the list of options when in do
 > minidaqapp-confgen.py -h
 Usage: minidaqapp-confgen.py [OPTIONS] [JSON_FILE]
 
-  JSON_FILE: Output json configuration file.
+  JSON_FILE: Input raw data file. JSON_FILE: Output json configuration file.
 
 Options:
   -n, --number-of-data-producers INTEGER
   -s, --data-rate-slowdown-factor INTEGER
   -r, --run-number INTEGER
   -t, --trigger-rate-hz FLOAT
+  -d, --data-file PATH
+  -o, --output-path PATH
   -h, --help                      Show this message and exit.
 ```
 
