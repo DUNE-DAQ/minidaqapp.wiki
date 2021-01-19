@@ -52,7 +52,7 @@ GROUP "TriggerRecord00013" {
 
 An inhibit mechanism is also in place in case the data writer is not able to sustain the rate of incoming data.
     
-The data writer accepts multiple configuration parameters. The most relevant are the directory_path (path where the output file is stored), max_file_size_bytes (maximum size in bytes of each output file) and filename_parameters.
+The data writer accepts multiple configuration parameters. The most relevant are the `directory_path` (path where the output file is stored), `max_file_size_bytes` (maximum size in bytes of each output file) and `filename_parameters`.
 
 
 ## Readout modules
