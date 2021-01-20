@@ -48,6 +48,10 @@ dbt-setup-runtime-environment
 ```
 
 ### Generating a new configuration
+After setting up the runtime environment `minidaqapp.fake_app_confgen` is reachable via `PYTHONPATH`, e.g.
+```
+python -m minidaqapp.fake_app_confgen -d /tmp/frames.bin -o my_output.hdf5 my_minidaq_config.json
+```
 
 The `-h/--help` flag is the quickest way to check what `minidaqapp.fake_app_confgen` options are available, when in doubt:
 ```
@@ -66,11 +70,9 @@ Options:
   -h, --help                      Show this message and exit.
 ```
 
-
-
-The new configuration can be tested following the instructions from the [Simple instructions for running the app
+The so-created configuration can be tested following the instructions from the [Simple instructions for running the app
 ](Simple-instructions-for-running-the-app)
-```daq_application -c stdin://./my_minidaq_config.json
+```daq_application -c stdin://./my_minidaq_config.json```
 
 ### Summary of changes to minidaqapp repositories
 1. `appfwk`: added `StartParams` and `EmptyParams` records.
