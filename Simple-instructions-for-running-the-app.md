@@ -1,7 +1,7 @@
 
 ### Preparing to run the application for the first time
 
-The minimal set of instructions:
+The minimal set of instructions for running the app using pre-built code:
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
 1. cd into your work area
 1. `dbt-setup-runtime-environment`
@@ -14,6 +14,16 @@ The minimal set of instructions:
    * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in ./ (or wherever directory you have configured for the data file writing) after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
+
+To take the next step of making changes to the code, these additional steps can be used:
+1. cd into your work area
+1. `cd sourcecode`
+1. clone the repository(ies) that you are interested in
+   * e.g. `git clone https://github.com/DUNE-DAQ/dfmodules.git`
+1. `cd ..`
+1. `dbt-setup-build_environment`
+1. `dbt-build.sh --install`
+1. use the steps above to setup the runtime environment, re-generate the configuration, and run the app
 
 
 &#x1F534; In release dunedaq-v2.2.0 stop/start is *not* supported yet.
