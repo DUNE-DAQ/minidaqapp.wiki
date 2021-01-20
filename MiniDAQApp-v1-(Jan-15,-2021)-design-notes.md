@@ -56,8 +56,10 @@ The data writer accepts multiple configuration parameters. The most relevant are
 
 
 ## Readout modules
+Details about the Readout specific software package can be found in the [repository](https://github.com/DUNE-DAQ/readout/wiki#functional-elements).
 
 ### `FakeCardSource`
+This module stands as software emulator of a readout card. In it's current state it acts as a fake FELIX card with a configurable amount of front-end links. The emulated front-end is a single WIB link, that can replay a memory buffer with a ratelimiter that is set to the same rate as a real link. Memory buffers are loaded from ProtoDUNE raw binay data files. The module is also updating a timestamp in the WIB frames, essentially creating a useful, fake data stream that relies on timestamp and WIB frame checks. Further FE emulators (TP, PD) will be implemented in the upcoming releases.
 
 ### `DataLinkHandler`
 
