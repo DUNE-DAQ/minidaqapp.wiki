@@ -65,15 +65,17 @@ After setting up the runtime environment `minidaqapp.fake_app_confgen` is reacha
 python -m minidaqapp.fake_app_confgen -d /tmp/frames.bin -o my_output.hdf5 my_minidaq_config.json
 ```
 ### Summary of changes to minidaqapp repositories
-- `appfwk`: added `StartParams` and `EmptyParams` records.
+1. `appfwk`: added `StartParams` and `EmptyParams` records.
             added `appfwk.utils` utility functions.
-- **FIXED** `dfmodules`: minor issue with empty string records. 
+2. **FIXED** `dfmodules`: minor issue with empty string records. 
    ```
    s.field("file_index_prefix", self.fnprefix, "", doc="Prefix for the file index part of the filename"),
    ```
    Issue reported to Brett and fixed.
-- `readout`: `DataLinkHandler`'s and `FakeCardReader`'s `Str` type was defined as a string matching the `string` pattern.
-- `minidaqapp`: added cli script and confgen module.
+3. `readout`: 
+   - `DataLinkHandler`'s and `FakeCardReader`'s `Str` type was defined as a string matching the `string` pattern.
+   - Dashes `-` converted to `_` in instance names,
+4. `minidaqapp`: added `fake_app_confgen` module.
 
 
 ### Additional information
