@@ -15,6 +15,8 @@ def generate(
     )
 ```
 
+A CLI is provide by the module to directly invoke the config generation from command line and specify the parameters as options (see below).
+
 ###  Setting up a work area for python-based configuration test
 
 Minimal cut & paste instructions for your convenience:
