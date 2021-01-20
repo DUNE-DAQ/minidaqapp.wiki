@@ -41,7 +41,7 @@ git clone https://github.com/DUNE-DAQ/dataformats.git -b v1.0.0
 git clone https://github.com/DUNE-DAQ/dfmessages.git -b v1.0.0
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b v1.1.1
 git clone https://github.com/DUNE-DAQ/trigemu.git -b v1.0.0
-git clone https://github.com/DUNE-DAQ/readout.git -b thea/python-confgen
+git clone https://github.com/DUNE-DAQ/readout.git -b v1.0.1
 git clone https://github.com/DUNE-DAQ/minidaqapp.git -b thea/python-confgen
 dbt-build.sh
 dbt-setup-runtime-environment
