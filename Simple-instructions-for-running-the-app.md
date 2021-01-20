@@ -1,3 +1,4 @@
+For reference, here is a presentation by Phil Rodrigues that describe the characteristics of the first version of the MiniDAQApp:  [https://indico.fnal.gov/event/47339/](https://indico.fnal.gov/event/47339/contributions/206365/attachments/139034/174369/minidaqapp-update-2021-01-20.pdf)
 
 ### Preparing to run the application for the first time
 
@@ -24,53 +25,6 @@ To take the next step of making changes to the code, these additional steps can 
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
 1. use the steps above to setup the runtime environment, re-generate the configuration, and run the app
-
-
-&#x1F534; In release dunedaq-v2.2.0 stop/start is *not* supported yet.
-
-
-1. create a new software area using the [instructions for dunedaq-v2.1.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.1.0) &#x1F538;FIXME&#x1F538; use v2.2.0
-
-
-1. add the following repositories to the /sourcecode area:
-<!--
-   * `git clone https://github.com/DUNE-DAQ/appfwk.git`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git`
-   * `cd daq-cmake ; git checkout c05559978dc ; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b v1.0.0`
--->
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v1.0.0`
-<!--
-1. add HighFive setup line to your .dunedaq_area file:
-    ```
-    3d2
-    <     "/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev" 
-    23d21
-    <     "highfive v2_2_2 e19:prof"
-    ```
-1. add the needed repositories to the sourcecode/CMakeLists.txt file:
-    ```
-    < set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "dataformats" "dfmessages" "readout" "trigemu" "dfmodules" "minidaqapp")
-    ```
--->
-1. cd into your work area
-1. `dbt-setup-build-environment`
-1. `dbt-build.sh --install`
-1. `dbt-setup-runtime-environment`
-
-
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
-1. generate your configuration: 
-   * `moo -M ./install/minidaqapp/share/schema/minidaqapp compile minidaq-app-fake-readout.jsonnet > minidaq-app-fake-readout.json`
-1. `daq_application -c stdin://./minidaq-app-fake-readout.json`
-   * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in ./ (or wherever directory you have configured for the data file writing) after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
-   * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
-   * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
-
 
 ### Suggestions for modifying the configuration
 
