@@ -99,3 +99,34 @@ The so-created configuration can be tested following the instructions from the [
   ```
   is needed to provide `moo` with the location of `schema` folders in dunedaq packages.
   `get_moo_model_path` is a convenience function that uses the `DUNEDAQ_SHARE_PATH` to create the path list expected by `moo`.
+- Importing schema in python requires 2 steps:
+  1. Loading the schema in moo
+     ```python
+     # Load configuration types
+     import moo.otypes
+     moo.otypes.load_types('appfwk-cmd-schema.jsonnet')
+     ```
+  2. and importing the moo-created python classes in the current scope
+     ```python
+     import dunedaq.appfwk.cmd as cmd # AddressedCmd, 
+     ```
+     The imported module namespace corresponds to the namespace defined in jsonnet
+     ```jsonnet
+     local s = moo.oschema.schema("dunedaq.appfwk.cmd");
+     ```
+- The records defined in the schema files are converted in python classes, e.g.
+  ```jsonnet
+    qspec: s.record("QueueSpec", [
+        s.field("kind", self.qkind,
+                doc="The kind (type) of queue"),
+        s.field("inst", self.inst,
+                doc="Instance name"),
+        s.field("capacity", self.capacity,
+                doc="The queue capacity"),
+    ], doc="Queue specification"),
+  ```
+  where the name of the class corresponds to the record name and _not_ the jsonnet variable (`qspec`, in the previous example)
+  ```python
+  qs = cmd.QueueSpec(inst="time_sync_q", kind='FollyMPMCQueue', capacity=100)
+  print(qs)
+  ```
