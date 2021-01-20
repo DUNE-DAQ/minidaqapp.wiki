@@ -130,6 +130,8 @@ The so-created configuration can be tested following the instructions from the [
   >>> qs = cmd.QueueSpec(inst="time_sync_q", kind='FollyMPMCQueue', capacity=100)
   >>> print(qs)
   <record QueueSpec, fields: {kind, inst, capacity}>
+  >>> print(qs.inst)
+  time_sync_q
   >>> print(qs.pod())
   {'kind': 'FollyMPMCQueue', 'inst': 'time_sync_q', 'capacity': 100}
   ```
