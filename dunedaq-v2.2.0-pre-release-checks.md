@@ -21,7 +21,7 @@ A CLI is provide by the module to directly invoke the config generation from com
 
 Minimal cut & paste instructions for your convenience:
 ```sh
-git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b develop
+git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v2.0.1
 git clone https://github.com/DUNE-DAQ/daq-release.git -b thea/prep-dunedaq-v2.2.0
 source daq-buildtools/dbt-setup-env.sh
 mkdir pywork
@@ -29,7 +29,7 @@ cd pywork
 dbt-create.sh -r ../daq-release/configs/ dunedaq-v2.2.0-prep
 dbt-setup-build-environment
 cd sourcecode/
-git clone https://github.com/DUNE-DAQ/daq-cmake -b develop
+git clone https://github.com/DUNE-DAQ/daq-cmake -b v1.2.2
 git clone https://github.com/DUNE-DAQ/cmdlib -b v1.0.2
 git clone https://github.com/DUNE-DAQ/appfwk.git -b thea/python-confgen
 git clone https://github.com/DUNE-DAQ/dataformats.git -b v1.0.0
