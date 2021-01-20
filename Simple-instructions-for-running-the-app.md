@@ -38,7 +38,7 @@ The same command that you used to generate a configuration can be used to modify
    * In the other terminal run: `python `which send-restcmd.py` --interactive --file ./my_minidaq_config.json`;
    * give the run control commands in the second terminal and start the run;
    * Ctrl-c the python application, change the trigger rate.
-   * run again: `python `which send-restcmd.py` --interactive --file ./my_minidaq_config.json`;
+   * run again: ```python `which send-restcmd.py` --interactive --file ./my_minidaq_config.json```;
    * send the *pause* and then the *resume* commands.
 
 ### Steps to enable and view ERS and TRACE debug messages 
