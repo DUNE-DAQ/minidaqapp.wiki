@@ -31,7 +31,7 @@ dbt-setup-build-environment
 cd sourcecode/
 git clone https://github.com/DUNE-DAQ/daq-cmake -b v1.2.2
 git clone https://github.com/DUNE-DAQ/cmdlib -b v1.0.2
-git clone https://github.com/DUNE-DAQ/appfwk.git -b thea/python-confgen
+git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.1.0
 git clone https://github.com/DUNE-DAQ/dataformats.git -b v1.0.0
 git clone https://github.com/DUNE-DAQ/dfmessages.git -b v1.0.0
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b v1.1.1
