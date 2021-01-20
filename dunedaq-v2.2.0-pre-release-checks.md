@@ -19,6 +19,11 @@ A CLI is provide by the module to directly invoke the config generation from com
 
 ###  Setting up a work area for python-based configuration test
 
+After setting up the runtime environment `minidaqapp.fake_app_confgen` is reachable via `PYTHONPATH`, e.g.
+
+```
+python -m minidaqapp.fake_app_confgen -d /tmp/frames.bin -o my_output.hdf5 my_minidaq_config.json
+```
 Minimal cut & paste instructions for your convenience:
 ```sh
 git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v2.0.1
@@ -44,8 +49,7 @@ dbt-setup-runtime-environment
 
 ### Generating a new configuration
 
-`minidaqapp-confgen.py` provides the commandline options to change the `minidaqapp.confgen.generate` config values.  
-The `-h/--help` flag is the quickest way to check the list of options when in doubt
+The `-h/--help` flag is the quickest way to check what `minidaqapp.fake_app_confgen` options are available, when in doubt:
 ```
 --(minidaqapp)--> python -m minidaqapp.fake_app_confgen --help
 Usage: fake_app_confgen.py [OPTIONS] [JSON_FILE]
@@ -62,11 +66,12 @@ Options:
   -h, --help                      Show this message and exit.
 ```
 
-After setting up the runtime environment `minidaqapp.fake_app_confgen` is reachable via `PYTHONPATH`, e.g.
 
-```
-python -m minidaqapp.fake_app_confgen -d /tmp/frames.bin -o my_output.hdf5 my_minidaq_config.json
-```
+
+The new configuration can be tested following the instructions from the [Simple instructions for running the app
+](Simple-instructions-for-running-the-app)
+```daq_application -c stdin://./my_minidaq_config.json
+
 ### Summary of changes to minidaqapp repositories
 1. `appfwk`: added `StartParams` and `EmptyParams` records.
             added `appfwk.utils` utility functions.
@@ -83,3 +88,4 @@ python -m minidaqapp.fake_app_confgen -d /tmp/frames.bin -o my_output.hdf5 my_mi
 
 ### Additional information
 - `minidaqapp.confgen` imports the queue and module specifications from schema files using `moo.otypes.load_types`. The search path for schema files is set as part of the runtime environment. It includes daq ups packages as local packages (from `build/<package_name>/schema/`). Therefore `dbt-build.sh` must be run before any local changes can be picked up. The same applies to python modules.
+- 
