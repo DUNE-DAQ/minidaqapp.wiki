@@ -26,9 +26,7 @@ To take the next step of making changes to the code, these additional steps can 
 1. `dbt-build.sh --install`
 1. use the steps above to setup the runtime environment, re-generate the configuration, and run the app
 
-### Suggestions for modifying the configuration
-
-The same command that you used to generate a configuration can be used to modify, e.g. the trigger rate.
+### Changing the trigger rate dynamically
 
 1. In order to generate a new configuration file you can issue this command:
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' -t <trigger_rate_hz> my_minidaq_config.json`
