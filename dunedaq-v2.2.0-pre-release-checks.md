@@ -1,10 +1,9 @@
 ## MiniDAQ app python-based configuration smoke test
 
 ### Context
-An example for python basis DAQ application configuration generation configuration is available in `minidaqapp`, in the `thea/python-confgen` branch.
-It consists of the `minidaqapp.confgen` module (`python/minidaqapp/confgen.py`) and the CLI script (`scripts/minidaqapp-confgen.py`) that invokes `the minidaqapp.confgen.generate` function.
+An python-based DAQ application configuration generation example is available in `minidaqapp`, in the `thea/python-confgen` branch.
 
-`minidaqapp.confgen.generate` exposes the same arguments of its jsonnet counterpart: 
+`minidaqapp.fake_app_confgen.generate` exposes the same arguments of its jsonnet counterpart: 
 ```
 def generate(
         NUMBER_OF_DATA_PRODUCERS=2,          
@@ -45,8 +44,8 @@ dbt-setup-runtime-environment
 `minidaqapp-confgen.py` provides the commandline options to change the `minidaqapp.confgen.generate` config values.  
 The `-h/--help` flag is the quickest way to check the list of options when in doubt
 ```
-> minidaqapp-confgen.py -h
-Usage: minidaqapp-confgen.py [OPTIONS] [JSON_FILE]
+--(minidaqapp)--> python -m minidaqapp.fake_app_confgen --help
+Usage: fake_app_confgen.py [OPTIONS] [JSON_FILE]
 
   JSON_FILE: Input raw data file. JSON_FILE: Output json configuration file.
 
@@ -60,10 +59,10 @@ Options:
   -h, --help                      Show this message and exit.
 ```
 
-After setting up the runtime environment `minidaqapp-confgen.py` is reachable via `PATH`, e.g.
+After setting up the runtime environment `minidaqapp.fake_app_confgen` is reachable via `PYTHONPATH`, e.g.
 
 ```
-minidaqapp-confgen.py my_minidaq_config.json
+python -m minidaqapp.fake_app_confgen -d /tmp/frames.bin -o my_output.hdf5 my_minidaq_config.json
 ```
 ### Summary of changes to minidaqapp repositories
 - `appfwk`: added `StartParams` and `EmptyParams` records.
