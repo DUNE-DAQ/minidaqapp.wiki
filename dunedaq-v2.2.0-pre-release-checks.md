@@ -135,3 +135,30 @@ The so-created configuration can be tested following the instructions from the [
   >>> print(qs.pod())
   {'kind': 'FollyMPMCQueue', 'inst': 'time_sync_q', 'capacity': 100}
   ```
+  Note that trying to assign a value of the wrong kind to a field will result in an error, at construction
+  ```python
+  >>> qs = cmd.QueueSpec(inst="time_sync_q", kind='FollyMPMCQueue', capacity="aaa")
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+    File "<record QueueSpec>", line 15, in __init__
+    File "/home/ale/devel/dd-2-2-0-py/pywork/dbt-pyvenv/src/moo/moo/otypes.py", line 144, in update
+      self._from_dict(kwds)
+    File "/home/ale/devel/dd-2-2-0-py/pywork/dbt-pyvenv/src/moo/moo/otypes.py", line 187, in _from_dict
+      self._value[fname] = item(fval)
+    File "<number QueueCapacity>", line 13, in __init__
+    File "/home/ale/devel/dd-2-2-0-py/pywork/dbt-pyvenv/src/moo/moo/otypes.py", line 483, in update
+      self._value = numpy.array(val, type)
+  ValueError: invalid literal for int() with base 10: 'aaa'
+  ```
+  or in a post-creation assignment
+  ```python
+  >>> qs.inst = 4
+  Traceback (most recent call last):
+    File "<stdin>", line 1, in <module>
+    File "<record QueueSpec>", line 45, in inst
+    File "<string InstName>", line 16, in __init__
+    File "/home/ale/devel/dd-2-2-0-py/pywork/dbt-pyvenv/src/moo/moo/otypes.py", line 361, in update
+      raise ValueError(f'illegal type for string {cname}: {type(val)}')
+  ValueError: illegal type for string InstName: <class 'int'>
+  ```
+  **WARNING**: In the current `moo` version this check applies to POD fields but not to record fields. In the latter case, assigning a variable of the wrong kind will not result in an error. This is a bug which needs fixing.
