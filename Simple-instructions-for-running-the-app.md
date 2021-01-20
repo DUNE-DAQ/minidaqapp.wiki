@@ -8,7 +8,7 @@ The minimal set of instructions for running the app using pre-built software:
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you create your configuration file in the next step)
 1. generate your configuration: 
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
-   * the full set of available options can be seen using `python -m minidaqapp.fake_app_confgen --help`
+   * (the full set of available options can be seen using `python -m minidaqapp.fake_app_confgen --help`)
 1. `daq_application -c stdin://./my_minidaq_config.json`
    * a sample command sequence would be: `init, conf, start, resume, stop, scrap`.  Use &lt;ctrl-c&gt; to exit the app.
    * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in ./ (or wherever directory you have configured for the data file writing) after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
@@ -21,7 +21,7 @@ To take the next step of making changes to the code, these additional steps can 
 1. clone the repository(ies) that you are interested in
    * e.g. `git clone https://github.com/DUNE-DAQ/dfmodules.git`
 1. `cd ..`
-1. `dbt-setup-build_environment`
+1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
 1. use the steps above to setup the runtime environment, re-generate the configuration, and run the app
 
