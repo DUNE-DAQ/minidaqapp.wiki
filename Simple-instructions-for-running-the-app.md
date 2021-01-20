@@ -1,7 +1,7 @@
 
 ### Preparing to run the application for the first time
 
-The minimal set of instructions for running the app using pre-built code:
+The minimal set of instructions for running the app using pre-built software:
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
 1. cd into your work area
 1. `dbt-setup-runtime-environment`
@@ -13,7 +13,7 @@ The minimal set of instructions for running the app using pre-built code:
    * a sample command sequence would be: `init, conf, start, resume, stop, scrap`.  Use &lt;ctrl-c&gt; to exit the app.
    * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in ./ (or wherever directory you have configured for the data file writing) after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
-   * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
+   * &#x1F538;Please Note&#x1F538; the default configuration will generate trigger records with 2 links each, at 1 Hz.  These parameters can be modified, however, by re-generating the configuration with suitable arguments to `python -m minidaqapp.fake_app_confgen`.
 
 To take the next step of making changes to the code, these additional steps can be used:
 1. cd into your work area
