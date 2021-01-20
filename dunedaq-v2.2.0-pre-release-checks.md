@@ -1,6 +1,6 @@
 ## MiniDAQ app python-based configuration smoke test
 
-### Context
+### Overview
 An python-based DAQ application configuration generation example is available in `minidaqapp`, in the `thea/python-confgen` branch.
 The `minidaqapp.fake_app_confgen` produces a fake minidaqapp configuration, where a number of parameters are configurable.
 The module implements the `generate` function that similar arguments as its jsonnet counterpart: 
