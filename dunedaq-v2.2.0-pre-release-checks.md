@@ -2,8 +2,8 @@
 
 ### Context
 An python-based DAQ application configuration generation example is available in `minidaqapp`, in the `thea/python-confgen` branch.
-
-`minidaqapp.fake_app_confgen.generate` exposes the same arguments of its jsonnet counterpart: 
+The `minidaqapp.fake_app_confgen` produces a fake minidaqapp configuration, where a number of parameters are configurable.
+The module implements the `generate` function that similar arguments as its jsonnet counterpart: 
 ```
 def generate(
         NUMBER_OF_DATA_PRODUCERS=2,          
@@ -14,6 +14,7 @@ def generate(
         OUTPUT_PATH=".",
     )
 ```
+
 ###  Setting up a work area for python-based configuration test
 
 Minimal cut & paste instructions for your convenience:
