@@ -15,7 +15,7 @@ def generate(
     )
 ```
 
-A CLI is provide by the module to directly invoke the config generation from command line and specify the parameters as options (see below).
+A CLI is provided by the module. It allows invoke the config generation from shell and specify the parameters as options (see below).
 
 ###  Setting up a work area for python-based configuration test
 
@@ -90,4 +90,12 @@ The so-created configuration can be tested following the instructions from the [
 
 ### Additional information
 - `minidaqapp.confgen` imports the queue and module specifications from schema files using `moo.otypes.load_types`. The search path for schema files is set as part of the runtime environment. It includes daq ups packages as local packages (from `build/<package_name>/schema/`). Therefore `dbt-build.sh` must be run before any local changes can be picked up. The same applies to python modules.
-- 
+- In `minidaqapp.fake_app_confgen` the pramble
+  ```python
+  # Set moo schema search path
+  from dunedaq.env import get_moo_model_path
+  import moo.io
+  moo.io.default_load_path = get_moo_model_path()
+  ```
+  is needed to provide `moo` with the location of `schema` folders in dunedaq packages.
+  `get_moo_model_path` is a convenience function that uses the `DUNEDAQ_SHARE_PATH` to create the path list expected by `moo`.
