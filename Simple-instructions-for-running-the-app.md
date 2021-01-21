@@ -8,8 +8,8 @@ source daq-buildtools/dbt-setup-env.sh
 NOTE: 
 All you want to know and more about setting up work areas is available here: [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
 ```mkdir work
-dbt-create.sh dunedaq-v2.2.0
 cd work
+dbt-create.sh dunedaq-v2.2.0
 dbt-setup-runtime-environment
 curl https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download -o frames.bin
 python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json
