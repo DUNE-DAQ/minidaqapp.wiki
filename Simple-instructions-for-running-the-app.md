@@ -1,5 +1,22 @@
 For reference, here is a presentation by Phil Rodrigues that describe the characteristics of the first version of the MiniDAQApp:  [https://indico.fnal.gov/event/47339/](https://indico.fnal.gov/event/47339/contributions/206365/attachments/139034/174369/minidaqapp-update-2021-01-20.pdf)
 
+### Quick-start instructions
+```
+git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v2.0.1 # Just once
+source daq-buildtools/dbt-setup.sh
+```
+NOTE: 
+Full instructions here [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
+```mkdir work
+dbt-create.sh dunedaq-v2.2.0
+cd work
+dbt-setup-runtime-environment
+curl https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download -o frames.bin
+python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json
+daq_application -c stdin://./my_minidaq_config.json
+```
+a sample command sequence would be: `init`, `conf`, `start`, `resume`, `stop`, `scrap`. Use `<ctrl-c>` to exit the app.
+
 ### Preparing to run the application for the first time
 
 The minimal set of instructions for running the app using pre-built software:
