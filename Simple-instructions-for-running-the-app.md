@@ -3,7 +3,7 @@ For reference, here is a presentation by Phil Rodrigues that describe the charac
 ### Quick-start instructions
 ```
 git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v2.0.1 # Just once
-source daq-buildtools/dbt-setup.sh
+source daq-buildtools/dbt-setup-env.sh
 ```
 NOTE: 
 All you want to know and more about setting up work areas is available here: [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
