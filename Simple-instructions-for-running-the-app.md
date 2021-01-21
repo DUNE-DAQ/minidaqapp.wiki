@@ -6,7 +6,7 @@ git clone https://github.com/DUNE-DAQ/daq-buildtools.git -b v2.0.1 # Just once
 source daq-buildtools/dbt-setup.sh
 ```
 NOTE: 
-Full instructions here [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
+An you want to know and more about setting up work areas is available here: [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
 ```mkdir work
 dbt-create.sh dunedaq-v2.2.0
 cd work
