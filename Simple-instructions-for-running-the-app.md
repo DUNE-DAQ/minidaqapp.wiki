@@ -6,7 +6,7 @@ The minimal set of instructions for running the app using pre-built software:
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0)
 1. cd into your work area
 1. `dbt-setup-runtime-environment`
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you create your configuration file in the next step)
+1. download and rename the raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else or with a different filename you'll need to specify that location and filename when you create your configuration file in the next step)
 1. generate your configuration: 
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
    * (the full set of available options can be seen using `python -m minidaqapp.fake_app_confgen --help`)
