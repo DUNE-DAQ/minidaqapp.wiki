@@ -89,3 +89,4 @@ The tool can be used to parse both TriggerRecordHeaders and FragmentHeaders. The
 To run the script:
 * For TriggerRecordHeaders:  `python3 $DFMODULES_FQ_DIR/dfmodules/bin/hdf5dump/hdf5_dump.py -TRH -f <filename>`
 * For FragmentHeaders:  `python3 $DFMODULES_FQ_DIR/dfmodules/bin/hdf5dump/hdf5_dump.py -H -f <filename>`
+* (To see the full list of available options:  `python3 $DFMODULES_FQ_DIR/dfmodules/bin/hdf5dump/hdf5_dump.py --help`)
