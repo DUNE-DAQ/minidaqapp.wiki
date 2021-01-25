@@ -62,6 +62,7 @@ Details about the Readout specific software package can be found in the [reposit
 This module stands as software emulator of a readout card. In it's current state it acts as a fake FELIX card with a configurable amount of front-end links. The emulated front-end is a single WIB link, that can replay a memory buffer with a ratelimiter that is set to the same rate as a real link. Memory buffers are loaded from ProtoDUNE raw binay data files. The module is also updating a timestamp in the WIB frames, essentially creating a useful, fake data stream that relies on timestamp and WIB frame checks. Further FE emulators (TP, PD) will be implemented in the upcoming releases.
 
 ### `DataLinkHandler`
+The "link" handler modules are responsible for providing a generic (not depending on specific front-end data type) implementation of the readout system's functional elements: raw processing pipeline, latency buffer, request handling and others. The design supports the easy change of FE specialized components. A full set of the features that are needed for the local data request domain, is included and implemented in the current version.  
 
 ## Miscellaneous modules
 
