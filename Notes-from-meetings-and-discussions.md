@@ -1,6 +1,6 @@
 ## 25-Jan-2021, Kurt's notes from DF scope discussion for dunedaq-v2.4.0
 
-The discussions used [these slides](https://github.com/DUNE-DAQ/minidaqapp/files/5870842/Thoughts.on.next.dunedaq.release.GLM.notes.with.DF.mods.pptx) to guide and document the discussion.
+We used [these slides](https://github.com/DUNE-DAQ/minidaqapp/files/5870842/Thoughts.on.next.dunedaq.release.GLM.notes.with.DF.mods.pptx) to guide and document the discussion.
 
 **Dataflow response to various proposed changes for dunedaq-v2.4.0**
 
