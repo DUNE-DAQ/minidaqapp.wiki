@@ -1,4 +1,42 @@
-## 21-Jan-2021
+## 25-Jan-2021, Kurt's notes from DF scope discussion of dunedaq-v2.4.0
+
+**Dataflow response to various proposed changes for dunedaq-v2.4.0**
+
+Consolidation
+* Yes:
+   * Coding style (already in progress); python configuration schema [week1]
+   * stop/start; scrap/conf [weeks1-2]
+   * Error handling [weeks1-2]
+* If time permits:
+   * interruptible waits
+
+Infrastructure (appfwk and CCM)
+* Qualified Yes - assumes availability on 01-Mar:
+   * logging, opmon, runcontrol
+
+Application code development
+* Yes:
+   * Disk writing operational improvements (disable, avoiding overwrites) [weeks1-2]
+   * Inhibit improvements (actually, the scheme will likely change) [week2]
+   * File size and duration limits [weeks2-3]
+   * File metadata for FTS [week4]
+* If time permits:
+   * IPM and serialization [weeks1-TBD]
+   * Alternative data merging for high-rate, small-size fragments
+   * API documentation, unit testing, test-driven bug fixing
+
+appfwk
+* To be considered
+   * style guide updates (will likely affect interface) [weeks1-2]
+   * error handling infrastructure changes [weeks1-2]
+   * changes related to stop/start and scrap/conf [weeks1-2]
+
+**Topics to ask other Working Groups about**
+
+* Support for Doxygen documentation
+* Plans for documentation that spans multiple repos, or sits outside of a single repo
+* Ability to have multiple source code libraries per repo
+
 
 
 
