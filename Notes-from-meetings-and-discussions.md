@@ -6,7 +6,7 @@ The discussions used [these slides](https://github.com/DUNE-DAQ/minidaqapp/files
 
 Consolidation
 * Yes:
-   * Coding style (already in progress); python configuration schema [week1]
+   * Coding style (already in progress); python configuration schema [week0]
    * stop/start; scrap/conf [weeks1-2]
    * Error handling [weeks1-2]
 * If time permits:
