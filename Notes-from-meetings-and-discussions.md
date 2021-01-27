@@ -31,7 +31,7 @@ appfwk
 * To be considered
    * style guide updates (will likely affect interface) [weeks1-2]
    * error handling infrastructure changes [weeks1-2]
-   * changes related to stop/start and scrap/conf [weeks1-2]
+   * changes related to stop/start and scrap/conf [we do not expect any changes to appfwk to be needed]
 
 **Topics to ask other Working Groups about**
 
