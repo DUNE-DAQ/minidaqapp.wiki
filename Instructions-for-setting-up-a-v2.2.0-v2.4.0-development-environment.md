@@ -23,7 +23,7 @@
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
    * we can also use a different configuration that uses fake data sources
-      * `python -m dfmodules.testapp_noreadout_confgen -d /scratch/biery/data/frames.bin -o '.' ./testapp_noreadout_config.json`
+      * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application -c stdin://./testapp_noreadout_config.json`
 
 <!-- 
