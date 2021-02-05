@@ -1,6 +1,6 @@
 ### Steps as of 05-Feb-2021
 
-1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (source daq-buildtools/dbt-setup.sh, then `dbt-create.sh dunedaq-v2.2.0`)
+1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly, `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>` `dbt-create.sh dunedaq-v2.2.0`)
 1. add the following repositories to the /sourcecode area:
    * `git clone https://github.com/DUNE-DAQ/appfwk.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
@@ -12,7 +12,6 @@
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` (optional)
-
 1. `setup_build_environment`
 1. `build_daq_software.sh --install`
 1. `setup_runtime_environment`
