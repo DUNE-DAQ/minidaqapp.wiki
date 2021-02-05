@@ -16,9 +16,8 @@
 1. `build_daq_software.sh --install`
 1. `setup_runtime_environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
-1. generate your configuration: `moo -M ./install/minidaqapp/share/schema/minidaqapp compile minidaq-app-fake-readout.jsonnet > minidaq-app-fake-readout.json`
-1. `daq_application -c stdin://./minidaq-app-fake-readout.json`
-   * &#x1F538;Please Note&#x1F538; that you will need to delete the HDF5 file that is created in ./ (or wherever directory you have configured for the data file writing) after every time that you run this command since the current DataWriter does not allow existing files to be over-written.
+1. `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
+1. `daq_application -c stdin://./my_minidaq_config.json`
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
 
