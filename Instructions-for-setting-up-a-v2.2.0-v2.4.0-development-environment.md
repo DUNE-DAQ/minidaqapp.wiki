@@ -12,7 +12,7 @@
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` (optional)
+   * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `cd ..`
 1. `setup_build_environment`
 1. `build_daq_software.sh --install`
