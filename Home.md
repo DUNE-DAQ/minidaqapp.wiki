@@ -14,6 +14,6 @@ To help people understand/remember where the various pieces of the MiniDAQApp ar
 
 ### Developer Notes
 * [[Simple instructions for running the app|Simple instructions for running the app]] (v1.0)
-* [[Instructions for setting up a v2.2.0-v2.4.0 development environment]]
+* [[Instructions for setting up a v2.2.0 -to- v2.4.0 development environment]]
 * [[Notes from meetings and discussions|Notes from meetings and discussions]]
 * [[Reminders about tests that we want to run|Reminders about tests that we want to run]]
