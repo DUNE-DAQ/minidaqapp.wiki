@@ -8,7 +8,7 @@
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`  # or feature/Issue21_DataWritingFriendliness
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
