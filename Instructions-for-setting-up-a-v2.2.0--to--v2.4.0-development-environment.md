@@ -1,4 +1,4 @@
-### Steps as of 05-Feb-2021
+### Steps as of 16-Feb-2021
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
 1. add the following repositories to the /sourcecode area:
@@ -9,11 +9,23 @@
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
+   * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `cd ..`
+1. Update `dbt-settings`:
+    1. Uncomment `products` and `products_dev` lines
+    1. Replace zmq line with `"zmq v4_3_1c e19:prof"`
+    1. Add line `"cppzmq v4_3_0 e19:prof"`
+    1. Add line `"msgpack_c v3_3_0 e19:prof"`
+1. Update `sourcecode/dbt-build-order.cmake` to:
+```cmake
+set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "networkqueue" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
+```
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
