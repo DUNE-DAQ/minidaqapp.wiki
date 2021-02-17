@@ -10,7 +10,7 @@
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/logging.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/logging.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
