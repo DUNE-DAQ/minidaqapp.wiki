@@ -3,6 +3,7 @@
 1. Changes that are local to a small number of repositories, and *aren't* waiting on anything
 
    1. local _dfmodules_ changes (output file size limit, two-process job files)
+   1. local _readout_ changes
    1. moving the raw data decoders to the correct repo
    1. adding a message that will be used to provide information from the Timing System HW
 
@@ -23,6 +24,7 @@
 1. Changes that are fairly global and need to be coordinated
 
    1. The change to the inhibit scheme (moving to tokens)
+      * dfmessages, then trigemu, then dfmodules
    1. Style Guide change - remove the "m_" prefix from struct field names
    1. Timestamp changes
       1. convert the readout window times to absolute values (detector time)
@@ -32,10 +34,14 @@
 
 ***
 
-Should we write up a reminder of how we plan to handle problems in our do_work() methods?
+Questions:
+
+* Do we need to talk about Start command parameters?
+* Should we write up a reminder of how we plan to handle problems in our do_work() methods?
 
 ***
 
 Ideas for the future?
 
+* how to deliver network parameters (e.g. hosts and ports) to daq apps
 * long-window readout as a step on the path to streaming debug data?
