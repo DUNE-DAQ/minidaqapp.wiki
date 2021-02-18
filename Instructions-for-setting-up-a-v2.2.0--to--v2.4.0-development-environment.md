@@ -54,6 +54,8 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daq
 
 `git clone https://github.com/DUNE-DAQ/appfwk.git -b glm/opmon`
 
+`git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
+
 `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
 
 `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
