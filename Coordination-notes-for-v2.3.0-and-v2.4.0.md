@@ -9,7 +9,8 @@
 
 1. Changes that are local to a small number of repositories, and *are* waiting on something
 
-   1. 
+   1. The change to the inhibit scheme (moving to tokens) [waiting on a review of the changes]
+      * dfmessages, then trigemu, then dfmodules
 
 1. Changes that are fairly global, don't need to be coordinated, and *aren't* waiting on anything
 
@@ -23,8 +24,6 @@
 
 1. Changes that are fairly global and need to be coordinated
 
-   1. The change to the inhibit scheme (moving to tokens)
-      * dfmessages, then trigemu, then dfmodules
    1. Style Guide change - remove the "m_" prefix from struct field names
    1. Timestamp changes
       1. convert the readout window times to absolute values (detector time)
