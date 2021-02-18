@@ -46,39 +46,24 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daq
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
 1. add the following repositories to the /sourcecode area:
-
-`cd sourcecode`
-
-`git clone https://github.com/DUNE-DAQ/daq-cmake.git -b thea/moo-experimental`
-
-`git clone https://github.com/DUNE-DAQ/cmdlib.git -b thea/moo-vingon`
-
-`git clone https://github.com/DUNE-DAQ/opmonlib.git -b glm/added_thread`
-
-`git clone https://github.com/DUNE-DAQ/appfwk.git -b glm/opmon`
-
-`git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
-
-`git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
-
-`git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-
-`git clone https://github.com/DUNE-DAQ/dfmodules.git -b glm/opmon`
-
-`git clone https://github.com/DUNE-DAQ/logging.git -b develop` # (optional)
-
-`git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
-
-`git clone https://github.com/DUNE-DAQ/readout.git -b glm/opmon`
-
-`git clone https://github.com/DUNE-DAQ/ipm.git -b glm/opmon`
-
-`git clone https://github.com/DUNE-DAQ/networkqueue.git -b glm/opmon`
-
-`git clone https://github.com/DUNE-DAQ/trigemu.git -b glm/opmon`
-
-`cd ..`
-
+```
+cd sourcecode
+git clone https://github.com/DUNE-DAQ/daq-cmake.git -b thea/moo-experimental
+git clone https://github.com/DUNE-DAQ/cmdlib.git -b thea/moo-vingon
+git clone https://github.com/DUNE-DAQ/opmonlib.git -b glm/added_thread
+git clone https://github.com/DUNE-DAQ/appfwk.git -b glm/opmon
+git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+git clone https://github.com/DUNE-DAQ/dfmodules.git -b glm/opmon
+git clone https://github.com/DUNE-DAQ/logging.git -b develop
+git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+git clone https://github.com/DUNE-DAQ/readout.git -b glm/opmon
+git clone https://github.com/DUNE-DAQ/ipm.git -b glm/opmon
+git clone https://github.com/DUNE-DAQ/networkqueue.git -b glm/opmon
+git clone https://github.com/DUNE-DAQ/trigemu.git -b glm/opmon
+cd ..
+```
 1. Update `dbt-settings`:
     1. Uncomment `products` and `products_dev` lines
     1. Replace zmq line with `"zmq v4_3_1c e19:prof"`
