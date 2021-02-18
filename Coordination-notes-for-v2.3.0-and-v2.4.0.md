@@ -30,5 +30,12 @@
    1. Integration tests of real FELIX electronics without Timing System HW
    1. Integration tests of real FELIX electronics with Timing System HW
 
+***
 
-Should we write up a reminder of how to handle problems in our do_work() methods?
+Should we write up a reminder of how we plan to handle problems in our do_work() methods?
+
+***
+
+Ideas for the future?
+
+* long-window readout as a step on the path to streaming debug data?
