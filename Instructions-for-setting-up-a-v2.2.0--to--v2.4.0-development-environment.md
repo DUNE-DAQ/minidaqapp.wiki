@@ -39,6 +39,61 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daq
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application -c stdin://./testapp_noreadout_config.json`
 
+
+### Steps as of 17-Feb-2021 to experiment with opmon, new moo generation, enhanced appfwk
+1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
+1. add the following repositories to the /sourcecode area:
+
+`cd sourcecode`
+
+`git clone https://github.com/DUNE-DAQ/daq-cmake.git -b thea/moo-experimental`
+
+`git clone https://github.com/DUNE-DAQ/cmdlib.git -b thea/moo-vingon`
+
+`git clone https://github.com/DUNE-DAQ/opmonlib.git -b glm/added_thread`
+
+`git clone https://github.com/DUNE-DAQ/appfwk.git -b glm/opmon`
+
+`git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
+
+`git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
+
+`git clone https://github.com/DUNE-DAQ/dfmodules.git -b glm/opmon`
+
+`git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+
+`git clone https://github.com/DUNE-DAQ/logging.git -b develop` # (optional)
+
+`git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
+
+`git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
+
+`git clone https://github.com/DUNE-DAQ/readout.git -b glm/opmon`
+
+`git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
+
+`git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
+
+`git clone https://github.com/DUNE-DAQ/trigemu.git -b glm/opmon`
+
+`cd ..`
+
+1. Update `dbt-settings`:
+    1. Uncomment `products` and `products_dev` lines
+    1. Replace zmq line with `"zmq v4_3_1c e19:prof"`
+    1. Add line `"cppzmq v4_3_0 e19:prof"`
+    1. Add line `"msgpack_c v3_3_0 e19:prof"`
+1. Update `sourcecode/dbt-build-order.cmake` to:
+```cmake
+set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "networkqueue" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
+```
+1. `dbt-setup-build-environment`
+1. `dbt-build.sh --install`
+1. `dbt-setup-runtime-environment`
+1. Continue as usual....
+
+
+
 <!-- 
 
 1. If you wish to change rate in the course of a run, this is best done using the REST command interface for command distribution. To do this you should have built the restcmd package, together with the rest of the software.
