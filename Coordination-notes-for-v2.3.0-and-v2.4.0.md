@@ -1,10 +1,14 @@
 18-Feb-2021, KAB: notes on developments that need to be coordinated as we approach the dunedaq-v2.3.0 and v2.4.0 releases.
 
-1. Changes that are local to a small number of repositories
+1. Changes that are local to a small number of repositories, and *aren't* waiting on anything
 
    1. local _dfmodules_ changes (output file size limit, two-process job files)
    1. moving the raw data decoders to the correct repo
    1. adding a message that will be used to provide information from the Timing System HW
+
+1. Changes that are local to a small number of repositories, and *are* waiting on something
+
+   1. 
 
 1. Changes that are fairly global, don't need to be coordinated, and *aren't* waiting on anything
 
@@ -25,3 +29,6 @@
       1. adding an "offset" field so that trigger_time, readout_window_start, and readout_window_end can be converted to reasonable wall clock times in test environments
    1. Integration tests of real FELIX electronics without Timing System HW
    1. Integration tests of real FELIX electronics with Timing System HW
+
+
+Should we write up a reminder of how to handle problems in our do_work() methods?
