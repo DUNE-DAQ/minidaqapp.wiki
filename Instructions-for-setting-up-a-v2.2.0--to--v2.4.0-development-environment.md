@@ -41,6 +41,9 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daq
 
 
 ### Steps as of 17-Feb-2021 to experiment with opmon, new moo generation, enhanced appfwk
+
+*Note:* This is VERY EXPERIMENTAL.
+
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
 1. add the following repositories to the /sourcecode area:
 
@@ -68,9 +71,9 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daq
 
 `git clone https://github.com/DUNE-DAQ/readout.git -b glm/opmon`
 
-`git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+`git clone https://github.com/DUNE-DAQ/ipm.git -b glm/opmon`
 
-`git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
+`git clone https://github.com/DUNE-DAQ/networkqueue.git -b glm/opmon`
 
 `git clone https://github.com/DUNE-DAQ/trigemu.git -b glm/opmon`
 
