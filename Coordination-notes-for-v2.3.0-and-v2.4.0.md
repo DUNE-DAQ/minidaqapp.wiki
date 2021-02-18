@@ -2,7 +2,9 @@
 
 1. Changes that are local to a small number of repositories
 
+   1. local _dfmodules_ changes (output file size limit, two-process job files)
    1. moving the raw data decoders to the correct repo
+   1. adding a message that will be used to provide information from the Timing System HW
 
 1. Changes that are fairly global, don't need to be coordinated, and *aren't* waiting on anything
 
@@ -12,10 +14,14 @@
 
    1. converting to the use of the _logging_ package [waiting on `TLOG() << ers::Issue` investigation)
    1. adding the use of the operational monitoring (_opmon_) package [waiting on _daq-cmake_ change and _opmon_ availability]
+   1. starting to use Run Control tools from the CCM WG [waiting on those tools to become available]
 
 1. Changes that are fairly global and need to be coordinated
 
+   1. The change to the inhibit scheme (moving to tokens)
    1. Style Guide change - remove the "m_" prefix from struct field names
    1. Timestamp changes
       1. convert the readout window times to absolute values (detector time)
       1. adding an "offset" field so that trigger_time, readout_window_start, and readout_window_end can be converted to reasonable wall clock times in test environments
+   1. Integration tests of real FELIX electronics without Timing System HW
+   1. Integration tests of real FELIX electronics with Timing System HW
