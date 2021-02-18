@@ -68,6 +68,10 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daq
 
 `git clone https://github.com/DUNE-DAQ/readout.git -b glm/opmon`
 
+`git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+
+`git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
+
 `git clone https://github.com/DUNE-DAQ/trigemu.git -b glm/opmon`
 
 `cd ..`
