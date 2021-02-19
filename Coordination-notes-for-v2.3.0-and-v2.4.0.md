@@ -27,11 +27,11 @@ For v2.4., the timing modules will be able to do operations on a Timing partitio
 
 1. Changes that are fairly global and need to be coordinated
 
-   1. Style Guide change - remove the "m_" prefix from struct field names
+   1. Style Guide change - remove the "m_" prefix from struct field names [Eric has candidate changes on branches]
    1. Timestamp changes
       1. convert the readout window times to absolute values (detector time)
          * proposal for names:  readout_window_begin, readout_window_end
-      1. adding an "offset" field so that trigger_time, readout_window_start, and readout_window_end can be converted to reasonable wall clock times in test environments
+      1. adding an "offset" field so that trigger_time, readout_window_begin, and readout_window_end can be converted to reasonable wall clock times in test environments
    1. Addition of a map from Fragment type to HDF5 Group 'detector' name
    1. Integration tests of real FELIX electronics without Timing System HW
    1. Integration tests of real FELIX electronics with Timing System HW
