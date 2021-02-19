@@ -2,7 +2,7 @@
 
 1. Changes that are local to a small number of repositories, and *aren't* waiting on anything
 
-   1. local _dfmodules_ changes (output file size limit, two-process job files)
+   1. local _dfmodules_ changes
    1. local _readout_ changes
    1. moving the raw data decoders to the correct repo
    1. adding a message that will be used to provide information from the Timing System HW
@@ -11,8 +11,8 @@ For v2.4., the timing modules will be able to do operations on a Timing partitio
 
 1. Changes that are local to a small number of repositories, and *are* waiting on something
 
-   1. The change to the inhibit scheme (moving to tokens) [waiting on a review of the changes]
-      * dfmessages, then trigemu, then dfmodules
+   1. The change to the inhibit scheme (moving to tokens) [waiting on additional discussion of the model that should be used]
+      * when the time comes, the merges should be done in the following order:  dfmessages, then trigemu, then dfmodules
    1. The outstanding issues with external library provisioning for _flxlibs_ and _timing_ [waiting for the issues to be resilved between UDAQ and build tools folks]
 
 1. Changes that are fairly global, don't need to be coordinated, and *aren't* waiting on anything
@@ -30,7 +30,9 @@ For v2.4., the timing modules will be able to do operations on a Timing partitio
    1. Style Guide change - remove the "m_" prefix from struct field names
    1. Timestamp changes
       1. convert the readout window times to absolute values (detector time)
+         * proposal for names:  readout_window_begin, readout_window_end
       1. adding an "offset" field so that trigger_time, readout_window_start, and readout_window_end can be converted to reasonable wall clock times in test environments
+   1. Addition of a map from Fragment type to HDF5 Group 'detector' name
    1. Integration tests of real FELIX electronics without Timing System HW
    1. Integration tests of real FELIX electronics with Timing System HW
 
