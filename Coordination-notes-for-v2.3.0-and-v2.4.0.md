@@ -6,11 +6,14 @@
    1. local _readout_ changes
    1. moving the raw data decoders to the correct repo
    1. adding a message that will be used to provide information from the Timing System HW
+      * Roland comment:  "This was never the goal for the Timing System software for the v.2.4 release. 
+For v2.4., the timing modules will be able to do operations on a Timing partition. (Init/conf/start/stop, working on a backward compatible fashion. E.g.: actual hardware in ProtoDUNE.)"
 
 1. Changes that are local to a small number of repositories, and *are* waiting on something
 
    1. The change to the inhibit scheme (moving to tokens) [waiting on a review of the changes]
       * dfmessages, then trigemu, then dfmodules
+   1. The outstanding issues with external library provisioning for _flxlibs_ and _timing_ [waiting for the issues to be resilved between UDAQ and build tools folks]
 
 1. Changes that are fairly global, don't need to be coordinated, and *aren't* waiting on anything
 
