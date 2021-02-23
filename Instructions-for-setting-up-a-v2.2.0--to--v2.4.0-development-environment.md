@@ -42,7 +42,7 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daq
 
 ### Steps as of 17-Feb-2021 to experiment with opmon, new moo generation, enhanced appfwk
 
-*Note:* This is VERY EXPERIMENTAL.
+*Note:* This is VERY EXPERIMENTAL.  (23-Feb, KAB: I've tried to update these instructions to account for the _networkqueues_ --> _nwqueueadapters_ renaming, but I haven't tested that the updates instructions work.)
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
 1. add the following repositories to the /sourcecode area:
@@ -60,7 +60,7 @@ git clone https://github.com/DUNE-DAQ/logging.git -b develop
 git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
 git clone https://github.com/DUNE-DAQ/readout.git -b glm/opmon
 git clone https://github.com/DUNE-DAQ/ipm.git -b glm/opmon
-git clone https://github.com/DUNE-DAQ/networkqueue.git -b glm/opmon
+git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b glm/opmon
 git clone https://github.com/DUNE-DAQ/trigemu.git -b glm/opmon
 cd ..
 ```
@@ -71,7 +71,7 @@ cd ..
     1. Add line `"msgpack_c v3_3_0 e19:prof"`
 1. Update `sourcecode/dbt-build-order.cmake` to:
 ```cmake
-set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "networkqueue" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
+set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
 ```
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
