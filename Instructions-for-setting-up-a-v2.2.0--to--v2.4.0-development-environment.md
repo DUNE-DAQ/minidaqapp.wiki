@@ -7,12 +7,14 @@
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b e925d75`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
+   * `cd dfmessages ; git checkout e925d75 ; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/networkqueue.git -b 585e606`
+   * `git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
+   * `cd networkqueue ; git checkout 585e606 ; cd ..`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
