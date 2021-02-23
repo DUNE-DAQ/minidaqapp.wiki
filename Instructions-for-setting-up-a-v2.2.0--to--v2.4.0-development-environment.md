@@ -1,4 +1,4 @@
-### Steps as of 17-Feb-2021
+### Steps as of 23-Feb-2021
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
 1. add the following repositories to the /sourcecode area:
@@ -7,12 +7,12 @@
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b e925d75`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/networkqueue.git -b 585e606`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
