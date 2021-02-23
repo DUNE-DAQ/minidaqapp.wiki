@@ -8,13 +8,11 @@
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-   * `cd dfmessages ; git checkout e925d75 ; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/networkqueue.git -b develop`
-   * `cd networkqueue ; git checkout 585e606 ; cd ..`
+   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
@@ -27,7 +25,7 @@
     1. Add line `"msgpack_c v3_3_0 e19:prof"`
 1. Update `sourcecode/dbt-build-order.cmake` to:
 ```cmake
-set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "networkqueue" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
+set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
 ```
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
