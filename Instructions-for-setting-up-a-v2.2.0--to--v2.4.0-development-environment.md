@@ -1,7 +1,7 @@
 ### Steps as of 23-Feb-2021
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
-   * &#x1F534;Please Note&#x1F534; that you should update your existing daq-buildtools software to tag v2.1.0
+   * &#x1F53A;Please Note&#x1F53A; that you should update your existing daq-buildtools software to tag v2.1.0
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/ers.git -b dune/master`
@@ -11,7 +11,7 @@
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b glm/opmon`
-   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/ipm.git -b glm/opmon`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
