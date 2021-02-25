@@ -1,6 +1,6 @@
 ### Steps as of 25-Feb-2021
 
-&#x1F53A;Note&#x1F53A; that there is a script available that takes care of steps 2-5.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir).  To run it, please **source** it (e.g. `source <filename>`) and do this from the top level of your new software area (i.e. `MyTopDir`).
+&#x1F53A;Note&#x1F53A; that there is now a script available that takes care of steps 2-5.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir).  To run it, please **source** it (e.g. `source <filename>`) and do this from the top level of your new software area (i.e. `MyTopDir`).
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to branch thea/plugins_in_ldpath.
@@ -30,7 +30,7 @@
     1. Add line `"msgpack_c v3_3_0 e19:prof"`
 1. Update `sourcecode/dbt-build-order.cmake` to:
 ```
-set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
+set(build_order "daq-cmake" "ers" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
 ```
 5. Update the version of `moo` in your environment
     1. `dbt-setup-build-environment`
