@@ -37,7 +37,7 @@ set(build_order "daq-cmake" "ers" "logging" "cmdlib" "restcmd" "opmonlib" "appfw
     1. `pip uninstall moo && pip install https://github.com/brettviren/moo/archive/0.5.5.tar.gz`
         * This will prompt you to confirm that you really want to do this, so you need to reply "y"...
 1. `dbt-setup-build-environment`
-1. `dbt-build.sh`
+1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
 1. `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
