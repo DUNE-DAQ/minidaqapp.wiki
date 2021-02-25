@@ -1,4 +1,4 @@
-### Steps as of 24-Feb-2021
+### Steps as of 25-Feb-2021
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.1.0
@@ -16,7 +16,7 @@
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b kab/opmon`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b eflumerf/opmon`
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop`
-   * `#git clone https://github.com/DUNE-DAQ/readout.git -b glm/daq-cmake`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b glm/daq-cmake`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b eflumerf/opmon`
