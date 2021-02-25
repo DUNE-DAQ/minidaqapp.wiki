@@ -41,12 +41,12 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "li
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
 1. `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
-1. `daq_application -c stdin://./my_minidaq_config.json`
+1. `daq_application --name mdapp_test -c stdin://./my_minidaq_config.json`
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
    * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
    * we can also use a different configuration that uses fake data sources
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
-      * `daq_application -c stdin://./testapp_noreadout_config.json`
+      * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
 
 
 ### Steps as of 17-Feb-2021 to experiment with opmon, new moo generation, enhanced appfwk
