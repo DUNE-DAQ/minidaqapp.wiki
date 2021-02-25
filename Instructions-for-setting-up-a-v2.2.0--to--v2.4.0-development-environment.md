@@ -34,7 +34,6 @@ set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "li
 ```
 5. Update the version of `moo` in your environment
     1. `dbt-setup-build-environment`
-    1. `cd ${DBT_ROOT}`
     1. `pip uninstall moo && pip install https://github.com/brettviren/moo/archive/0.5.5.tar.gz`
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
