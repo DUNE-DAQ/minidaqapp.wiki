@@ -1,5 +1,7 @@
 ### Steps as of 25-Feb-2021
 
+&#x1F53A;Note&#x1F53A; that there is a script available that takes care of steps 2-5.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh).  After downloading it, remember to `chmod +x <filename>`.  It should be run directly, not sourced.  And, your current working directory should be the top level of a new software area (i.e. `MyTopDir`) when you run it.
+
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to branch thea/plugins_in_ldpath.
 1. add the following repositories to the /sourcecode area:
@@ -27,9 +29,13 @@
     1. Add line `"cppzmq v4_3_0 e19:prof"`
     1. Add line `"msgpack_c v3_3_0 e19:prof"`
 1. Update `sourcecode/dbt-build-order.cmake` to:
-```cmake
+```
 set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
 ```
+5. Update the version of `moo` in your environment
+    1. `dbt-setup-build-environment`
+    1. `cd ${DBT_ROOT}`
+    1. `pip uninstall moo && pip install https://github.com/brettviren/moo/archive/0.5.5.tar.gz`
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
