@@ -9,7 +9,7 @@
    * `git clone https://github.com/DUNE-DAQ/ers.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/appfwk.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.3.1`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b kab/ers_issue`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
