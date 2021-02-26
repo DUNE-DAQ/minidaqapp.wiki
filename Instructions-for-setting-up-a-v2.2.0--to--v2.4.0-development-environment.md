@@ -18,7 +18,7 @@
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b kab/opmon`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b glm/logging`
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b glm/daq-cmake`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b kab/ers_issue`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b eflumerf/opmon`
