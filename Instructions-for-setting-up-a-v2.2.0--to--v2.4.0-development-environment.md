@@ -9,9 +9,9 @@
    * `git clone https://github.com/DUNE-DAQ/ers.git -b dune/master`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/appfwk.git -b thea/ers_update`
-   * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b thea/ers_update`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b kab/ers_issue`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/opmon`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b glm/logging`
@@ -20,7 +20,7 @@
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b glm/daq-cmake`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
-   * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/serialization.git -b kab/ers_issue`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b eflumerf/opmon`
    * `cd ..`
 1. Update `dbt-settings`:
