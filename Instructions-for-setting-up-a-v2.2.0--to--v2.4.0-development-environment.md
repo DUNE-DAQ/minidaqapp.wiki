@@ -14,14 +14,14 @@
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b kab/ers_issue`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/opmon`
-   * `git clone https://github.com/DUNE-DAQ/ipm.git -b glm/logging`
+   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b kab/opmon`
-   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b glm/logging`
+   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
-   * `git clone https://github.com/DUNE-DAQ/serialization.git -b kab/ers_issue`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b eflumerf/opmon`
+   * `git clone https://github.com/DUNE-DAQ/serialization.git -b philiprodrigues/new-daq-cmake`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `cd ..`
 1. Update `dbt-settings`:
     1. Uncomment `products` and `products_dev` lines
