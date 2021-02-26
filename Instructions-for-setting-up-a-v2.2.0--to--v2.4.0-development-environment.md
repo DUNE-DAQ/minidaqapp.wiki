@@ -6,12 +6,11 @@
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.1.1.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
-   * `git clone https://github.com/DUNE-DAQ/ers.git -b dune/master`
-   * `git clone https://github.com/DUNE-DAQ/logging.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/ers.git -b v1.1.0`
+   * `git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/appfwk.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop`
-   * `cd daq-cmake; git checkout v1.3.1; cd ..`
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.3.1`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b kab/ers_issue`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/opmon`
