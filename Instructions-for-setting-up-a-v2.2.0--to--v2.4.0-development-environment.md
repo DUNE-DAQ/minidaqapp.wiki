@@ -6,22 +6,25 @@
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.1.1.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.3.1`
    * `git clone https://github.com/DUNE-DAQ/ers.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/appfwk.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b v1.1.0`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.3.1`
+   * `git clone https://github.com/DUNE-DAQ/rcif.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/appfwk.git -b glm/rcif`
+   * `git clone https://github.com/DUNE-DAQ/listrev.git -b glm/induced_fixes` #(optional)
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b glm/rcif`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/rcif`
+
    * `cd ..`
 1. Update `dbt-settings`:
     1. Uncomment `products` and `products_dev` lines
@@ -30,7 +33,7 @@
     1. Add line `"msgpack_c v3_3_0 e19:prof"`
 1. Update `sourcecode/dbt-build-order.cmake` to:
 ```
-set(build_order "daq-cmake" "ers" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
+set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
 ```
 5. Update the version of `moo` in your environment
     1. `dbt-setup-build-environment`
@@ -48,46 +51,8 @@ set(build_order "daq-cmake" "ers" "logging" "cmdlib" "restcmd" "opmonlib" "appfw
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
 
-
-### Steps as of 17-Feb-2021 to experiment with opmon, new moo generation, enhanced appfwk
-
-*Note:* This is VERY EXPERIMENTAL.  (23-Feb, KAB: I've tried to update these instructions to account for the _networkqueues_ --> _nwqueueadapters_ renaming, but I haven't tested that the updates instructions work.)
-
-1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
-1. add the following repositories to the /sourcecode area:
-```
-cd sourcecode
-git clone https://github.com/DUNE-DAQ/daq-cmake.git -b thea/moo-experimental
-git clone https://github.com/DUNE-DAQ/cmdlib.git -b thea/moo-vingon
-git clone https://github.com/DUNE-DAQ/opmonlib.git -b glm/added_thread
-git clone https://github.com/DUNE-DAQ/appfwk.git -b glm/opmon
-git clone https://github.com/DUNE-DAQ/serialization.git -b develop
-git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
-git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
-git clone https://github.com/DUNE-DAQ/dfmodules.git -b glm/opmon
-git clone https://github.com/DUNE-DAQ/logging.git -b develop
-git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-git clone https://github.com/DUNE-DAQ/readout.git -b glm/opmon
-git clone https://github.com/DUNE-DAQ/ipm.git -b glm/opmon
-git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b glm/opmon
-git clone https://github.com/DUNE-DAQ/trigemu.git -b glm/opmon
-cd ..
-```
-1. Update `dbt-settings`:
-    1. Uncomment `products` and `products_dev` lines
-    1. Replace zmq line with `"zmq v4_3_1c e19:prof"`
-    1. Add line `"cppzmq v4_3_0 e19:prof"`
-    1. Add line `"msgpack_c v3_3_0 e19:prof"`
-1. Update `sourcecode/dbt-build-order.cmake` to:
-```cmake
-set(build_order "daq-cmake" "logging" "cmdlib" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "trigemu" "minidaqapp")
-```
-1. `dbt-setup-build-environment`
-1. `dbt-build.sh --install`
-1. `dbt-setup-runtime-environment`
-1. Continue as usual....
-
-
+### Configuring OPMON
+For now the configuration of OPMON is managed through environment variables: DUNEDAQ_OPMON_INTERVAL sets the interval in seconds between calling get_info (0 means disabled!), DUNEDAQ_OPMON_LEVEL allows to set the level for get_info. Note that get_info is called on the DAQ modules only in states CONFIGURED/RUNNING.
 
 <!-- 
 
