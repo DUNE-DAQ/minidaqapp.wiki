@@ -1,6 +1,11 @@
 ### Steps as of 25-Feb-2021
 
-&#x1F53A;Note&#x1F53A; that there is now a script available that takes care of steps 2-5.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir).  To run it, please **source** it (e.g. `source <filename>`) and do this from the top level of your new software area (i.e. `MyTopDir`).
+&#x1F53A;Note&#x1F53A; that there is now a script available that takes care of steps 2-5.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir).  
+
+
+&#x1F53A;Note:&#x1F53A; For now the configuration of OPMON is managed through environment variables: DUNEDAQ_OPMON_INTERVAL sets the interval in seconds between calling get_info (0 means disabled!), DUNEDAQ_OPMON_LEVEL allows to set the level for get_info. Note that get_info is called on the DAQ modules only in states CONFIGURED/RUNNING.
+
+To run it, please **source** it (e.g. `source <filename>`) and do this from the top level of your new software area (i.e. `MyTopDir`).
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.1.1.
@@ -50,9 +55,6 @@ set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib"
    * we can also use a different configuration that uses fake data sources
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
-
-### Configuring OPMON
-For now the configuration of OPMON is managed through environment variables: DUNEDAQ_OPMON_INTERVAL sets the interval in seconds between calling get_info (0 means disabled!), DUNEDAQ_OPMON_LEVEL allows to set the level for get_info. Note that get_info is called on the DAQ modules only in states CONFIGURED/RUNNING.
 
 <!-- 
 
