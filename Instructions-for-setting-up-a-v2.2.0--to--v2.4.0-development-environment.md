@@ -1,4 +1,4 @@
-### Steps as of 28-Feb-2021
+### Steps as of 01-Mar-2021
 
 &#x1F53A;Note&#x1F53A; that there is now a script available that takes care of steps 2-5.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir). 
 
@@ -17,8 +17,8 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/rcif.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/appfwk.git -b glm/rcif`
-   * `git clone https://github.com/DUNE-DAQ/listrev.git -b glm/induced_fixes` #(optional)
+   * `git clone https://github.com/DUNE-DAQ/appfwk.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/listrev.git -b develop` #(optional)
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/rcif`
