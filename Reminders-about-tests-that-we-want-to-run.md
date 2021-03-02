@@ -1,5 +1,22 @@
 ## Tests required for dunedaq-v2.4.0
-* Generate 
+### Minidaqapp
+* Generate a configuration using the python module minidaqapp.fake_app_confgen (default params) and test the following:
+1. Application runs through all states and supports also stop/start scrap/conf;
+1. The tests of dunedaq-v2.2.0 pass successfully.
+
+* Generate a configuration for 2 applications (trigger emulator + rest of minidaqapp), still with fake data generation, and test the following:
+1. Application runs through all states and supports also stop/start scrap/conf;
+1. The tests of dunedaq-v2.2.0 pass successfully.
+
+* Generate a configuration using python module minidaqapp/daq_app_confgen (_it's for now in branch gym/flxconfig and needs updating!_) and test the following:
+1. Application runs through all states and supports also stop/start scrap/conf;
+1. The tests of dunedaq-v2.2.0 pass successfully.
+
+* Generate a configuration for 2 applications (trigger emulator + rest of minidaqapp) with real FLX and test the following:
+1. Application runs through all states and supports also stop/start scrap/conf;
+1. The tests of dunedaq-v2.2.0 pass successfully.
+
+* Generate a configuration using python module timing.app_confgen (_doesn't exist yet!_) and test all commands
 
 ## Tests required for dunedaq-v2.3.0
 
