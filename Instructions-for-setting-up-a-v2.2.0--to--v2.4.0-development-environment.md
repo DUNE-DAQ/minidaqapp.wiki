@@ -18,7 +18,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b v1.1.1`
    * `git clone https://github.com/DUNE-DAQ/rcif.git -b v1.0.1`
    * `git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.2.0`
-   * `git clone https://github.com/DUNE-DAQ/listrev.git -b develop` #(optional)
+   * `git clone https://github.com/DUNE-DAQ/listrev.git -b v2.1.1` #(optional)
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/confgen_changes`
