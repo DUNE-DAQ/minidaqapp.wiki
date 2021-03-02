@@ -22,7 +22,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/listrev.git -b develop` #(optional)
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/rcif`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop`
