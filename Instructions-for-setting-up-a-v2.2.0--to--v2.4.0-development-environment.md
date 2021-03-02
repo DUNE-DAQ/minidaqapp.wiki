@@ -15,24 +15,21 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b de6227b`
    * `git clone https://github.com/DUNE-DAQ/ers.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/rcif.git -b develop`
-   * `cd rcif; git checkout 84009a8; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/appfwk.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b v1.1.1`
+   * `git clone https://github.com/DUNE-DAQ/rcif.git -b v1.0.1`
+   * `git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.2.0`
    * `git clone https://github.com/DUNE-DAQ/listrev.git -b develop` #(optional)
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/rcif`
-   * `cd minidaqapp; git checkout 545042f4; cd ..`
-
    * `cd ..`
 1. Update `dbt-settings`:
     1. Uncomment `products` and `products_dev` lines
