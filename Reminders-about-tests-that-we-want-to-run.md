@@ -1,4 +1,15 @@
-## Tests required for first version of MiniDAQApp
+## Tests required for dunedaq-v2.4.0
+* Generate 
+
+## Tests required for dunedaq-v2.3.0
+
+* Generate a configuration using the python listrev.app_confgen module using default settings and changing command line options.
+* Start the daq_application and run it through all commands using the stdin command facility.
+* Start the daq_application and run it through all commands using the rest command facility.
+* Send invalid commands (wrong names and correct commands but in the wrong state) and check that the application behaves as expected.
+* Change DUNEDAQ_ERS debug levels and DUNEDAQ_OPMON variables and validate the applications behaviour.
+
+## Tests required for first version of MiniDAQApp (dunedaq-v2.2.0)
 
 * Configure the TriggerDecisionEmulator to generate TriggerDecisions that have request windows that are far off the actual time being processed by the Readout components and verify that the system gracefully reports that data is missing in the output to disk.  (Phil will do this.)
 
