@@ -31,6 +31,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/rcif`
+   * `cd minidaqapp; git checkout 545042f4; cd ..`
 
    * `cd ..`
 1. Update `dbt-settings`:
