@@ -12,7 +12,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.1.1.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.3.1`
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b de6227b`
    * `git clone https://github.com/DUNE-DAQ/ers.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b develop`
