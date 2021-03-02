@@ -9,7 +9,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
 
 
 1. create a new software area using the [instructions for dunedaq-v2.2.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.2.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.2.0`  )
-   * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.1.1.
+   * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.2.2.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b de6227b`
