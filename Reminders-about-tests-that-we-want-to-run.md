@@ -4,11 +4,12 @@
 1. Application runs through all states and supports also stop/start scrap/conf;
 1. The tests of dunedaq-v2.2.0 pass successfully.
 
-* Generate a configuration for 2 applications (trigger emulator + rest of minidaqapp), still with fake data generation, and test the following:
+* Generate a configuration using python module minidaqapp/daq_app_confgen (_it's for now in branch gym/flxconfig and needs updating!_) and test the following:
 1. Application runs through all states and supports also stop/start scrap/conf;
 1. The tests of dunedaq-v2.2.0 pass successfully.
 
-* Generate a configuration using python module minidaqapp/daq_app_confgen (_it's for now in branch gym/flxconfig and needs updating!_) and test the following:
+### Minidaqapp++
+* Generate a configuration for 2 applications (trigger emulator + rest of minidaqapp), still with fake data generation, and test the following:
 1. Application runs through all states and supports also stop/start scrap/conf;
 1. The tests of dunedaq-v2.2.0 pass successfully.
 
