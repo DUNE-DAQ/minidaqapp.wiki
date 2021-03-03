@@ -78,6 +78,7 @@ set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib"
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
    * `cd ..`
 1. Update `dbt-settings`:
+    1. Uncomment lines of `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` and `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev`;
     1. Add line `"felix v1_1_1 e19:prof"`
 1. Update `sourcecode/dbt-build-order.cmake` to:
 ```
