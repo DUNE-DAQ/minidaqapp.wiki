@@ -21,15 +21,15 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/listrev.git -b v2.1.1` #(optional)
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/confgen_changes`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/schema-rename`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/rcif`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
    * `cd ..`
 1. Update `dbt-settings`:
     1. Uncomment `products` and `products_dev` lines
