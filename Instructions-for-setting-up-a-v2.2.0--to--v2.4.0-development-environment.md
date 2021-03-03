@@ -58,6 +58,37 @@ set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib"
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
 
+
+### Draft instructions for setting up a v2.3.0 software area for v2.4.0 development
+
+1. create a new software area using the [instructions for dunedaq-v2.3.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.3.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.3.0`  )
+   * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.2.1.
+1. add the following repositories to the /sourcecode area:
+   * `cd sourcecode`
+   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
+   * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
+   * `cd ..`
+1. Update `dbt-settings`:
+    1. Add line `"felix v1_1_1 e19:prof"`
+1. Update `sourcecode/dbt-build-order.cmake` to:
+```
+set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "flxlibs" "trigemu" "minidaqapp")
+```
+1. `dbt-setup-build-environment`
+1. `dbt-build.sh --install`
+1. `dbt-setup-runtime-environment`
+1. continue as described above...
+
+
 <!-- 
 
 1. If you wish to change rate in the course of a run, this is best done using the REST command interface for command distribution. To do this you should have built the restcmd package, together with the rest of the software.
