@@ -1,4 +1,4 @@
-### Steps as of 02-Mar-2021
+### Steps as of 03-Mar-2021
 
 &#x1F53A;Note&#x1F53A; that there is now a script available that takes care of steps 2-5.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir). 
 
@@ -12,7 +12,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.1.1.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
-   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b de6227b`
+   * `git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.3.1`
    * `git clone https://github.com/DUNE-DAQ/ers.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/cmdlib.git -b v1.1.1`
@@ -22,13 +22,13 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b kab/confgen_changes`
-   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/ipm.git -b philiprodrigues/schema-rename`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.0.0`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b philiprodrigues/schema-rename`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/rcif`
    * `cd ..`
 1. Update `dbt-settings`:
