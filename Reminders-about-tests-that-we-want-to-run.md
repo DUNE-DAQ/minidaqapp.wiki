@@ -25,7 +25,8 @@
 * Start the daq_application and run it through all commands using the stdin command facility. :heavy_check_mark:(Florian)
 * Start the daq_application and run it through all commands using the rest command facility. :heavy_check_mark:(Florian)
 * Send invalid commands (wrong names and correct commands but in the wrong state) and check that the application behaves as expected. ❗  
-   * *Bug identified by Florian (March 3rd):* if the command "hello" is sent before "init" the application complains (as expected the first command must be init) but then remains busy and doesn't accept any other command anymore. 
+   * *Bug reported by Florian (March 3rd):* if the command "hello" is sent before "init" the application complains (as expected the first command must be init) but then remains busy and doesn't accept any other command anymore. 
+   * 🐰 Fixed in appfwk -> glm/155_bug_fix: since this bug does not affect normal working, a new tag will be applied for dunedaq-v2.4.0.
 * Change DUNEDAQ_ERS debug levels and DUNEDAQ_OPMON variables and validate the applications behaviour.:heavy_check_mark:(Florian)
 
 ## Tests required for first version of MiniDAQApp (dunedaq-v2.2.0)
