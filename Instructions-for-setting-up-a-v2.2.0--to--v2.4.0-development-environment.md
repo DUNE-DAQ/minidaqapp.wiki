@@ -37,7 +37,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
     1. Replace zmq line with `"zmq v4_3_1c e19:prof"`
     1. Add line `"cppzmq v4_3_0 e19:prof"`
     1. Add line `"msgpack_c v3_3_0 e19:prof"`
-    1. Add line `"felix v1_1_1 e19:prof"`
+    1. Add line `"felix v1_1_0 e19:prof"`
 1. Update `sourcecode/dbt-build-order.cmake` to:
 ```
 set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib" "appfwk" "listrev" "daqdemos" "ipm" "serialization" "nwqueueadapters" "dataformats" "dfmessages" "dfmodules" "readout" "flxlibs" "trigemu" "minidaqapp")
