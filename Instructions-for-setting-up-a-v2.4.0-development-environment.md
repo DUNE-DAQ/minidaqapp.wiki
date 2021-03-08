@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.3.0 software area for v2.4.0 development
-07-Mar-2021
+08-Mar-2021
 
 &#x1F53A;Note&#x1F53A; that there is a script available that takes care of steps 2-4.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir). 
 
@@ -11,17 +11,17 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.2.1.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.0.0`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b v2.0.0`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.0.0`
    * `git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/ipm.git -b v2.0.0`
+   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
-   * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/serialization.git -b v1.1.0`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.0.0`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v1.4.0`
    * `cd ..`
 1. Update `dbt-settings`:
     1. Uncomment lines of `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` and `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev`;
