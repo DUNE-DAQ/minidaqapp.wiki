@@ -1,4 +1,5 @@
-### Instructions for setting up a v2.3.0 software area for v2.4.0 development, as of 07-Mar-2021
+### Instructions for setting up a v2.3.0 software area for v2.4.0 development
+07-Mar-2021
 
 &#x1F53A;Note&#x1F53A; that there is a script available that takes care of steps 2-4.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir). 
 
