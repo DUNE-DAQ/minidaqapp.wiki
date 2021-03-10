@@ -21,7 +21,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.0.0`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v1.4.0`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b glm/multi_app`
    * `cd ..`
 1. Update `dbt-settings`:
     1. Uncomment lines of `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` and `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev`;
@@ -42,6 +42,7 @@ set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib"
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
 
+1. :new: You can generate 2 configuration files to run separately the trigger from the readout/df application. To do so use the following python module: `python -m minidaqapp.rudf_trg --help`
 
 <!--
 1. add the following repositories to the /sourcecode area:
