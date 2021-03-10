@@ -42,7 +42,15 @@ set(build_order "daq-cmake" "ers" "logging" "cmdlib" "rcif" "restcmd" "opmonlib"
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
 
-1. :new: You can generate 2 configuration files to run separately the trigger from the readout/df application. To do so use the following python module: `python -m minidaqapp.rudf_trg --help`
+1. :new: You can generate 2 configuration files to run separately the trigger from the readout/df application.
+    1. Pick the machines you want to run the DF process and the trigemu process on, and find their IP addresses.                                                                                                                                       
+    1. Run `python rudf_trg.py --host-ip-df $IP_ADDRESS_OF_DF_HOST --host-ip-trigemu $IP_ADDRESS_OF_TRIGEMU_HOST` which will produce                                                                                                                   
+       `minidaqapp-ruemu_df.json` and  `minidaqapp-trgemu.json`                                                                                                                                                                                           
+    1. On the DF process host, run the DF configuration, eg with `daq_application --name df -c stdin://minidaqapp-ruemu_df.json`                                                                                                                       
+    1. On the trigemu process host, run the trigemu configuration, eg with `daq_application --name trigemu -c stdin://minidaqapp-trgemu.json`                                                                                                          
+    1. Send `init` to the DF process and then to the trigemu process. Repeat with `conf` and `start`.                                                                                                                                                  
+    1. Send `resume` to the trigemu process to start triggers flowing                                                                                                                                                                                  
+    1. Send `stop` to both processes when done
 
 <!--
 1. add the following repositories to the /sourcecode area:
