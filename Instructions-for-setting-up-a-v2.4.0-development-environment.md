@@ -9,7 +9,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
 
 1. create a new software area using the `instructions for dunedaq-v2.4.0` (needs link) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`  )
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.3.0.
-1. add the following repositories to the /sourcecode area:
+1. add the following repositories to the /sourcecode area: (actually, these are optional since the correct versions should be picked up from the base release)
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.0.0`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b v2.0.0`
@@ -33,7 +33,6 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * we can also use a different configuration that uses fake data sources
       * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
       * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
-
 1. :new: You can generate 2 configuration files to run separately the trigger from the readout/df application.
     1. Pick the machines you want to run the DF process and the trigemu process on, and find their IP addresses.                                                                                                                                       
     1. Run `python -m minidaqapp.rudf_trg --host-ip-df $IP_ADDRESS_OF_DF_HOST --host-ip-trigemu $IP_ADDRESS_OF_TRIGEMU_HOST` which will produce                                                                                                                   
