@@ -7,7 +7,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
 
 &#x1F53A;Note:&#x1F53A; For now the configuration of OPMON is managed through environment variables: DUNEDAQ_OPMON_INTERVAL sets the interval in seconds between calling get_info (0 means disabled!), DUNEDAQ_OPMON_LEVEL allows to set the level for get_info. Note that get_info is called on the DAQ modules only in states CONFIGURED/RUNNING.
 
-1. create a new software area using the [instructions for dunedaq-v2.4.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.4.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.4.0`  )
+1. create a new software area using the `instructions for dunedaq-v2.4.0` (needs link) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`  )
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.3.0.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
