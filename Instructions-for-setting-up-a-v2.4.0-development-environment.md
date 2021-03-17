@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.3.0 software area for v2.4.0 development
-15-Mar-2021
+17-Mar-2021
 
 &#x1F53A;Note&#x1F53A; that there is a script available that takes care of steps 2-4.  That script is [here](https://raw.githubusercontent.com/DUNE-DAQ/minidaqapp/feature/SampleSetupScript/scripts/setup_mdapp_env_for_2.4.sh) (it's in the _minidaqapp_ repo, on the _feature/SampleSetupScript_ branch, in the _scripts_ subdir). 
 
@@ -7,8 +7,8 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
 
 &#x1F53A;Note:&#x1F53A; For now the configuration of OPMON is managed through environment variables: DUNEDAQ_OPMON_INTERVAL sets the interval in seconds between calling get_info (0 means disabled!), DUNEDAQ_OPMON_LEVEL allows to set the level for get_info. Note that get_info is called on the DAQ modules only in states CONFIGURED/RUNNING.
 
-1. create a new software area using the [instructions for dunedaq-v2.3.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.3.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.3.0`  )
-   * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.2.1.
+1. create a new software area using the [instructions for dunedaq-v2.3.0](https://github.com/DUNE-DAQ/appfwk/wiki/Compiling-and-running-under-v2.4.0) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `cd <work_dir>`, `dbt-create.sh dunedaq-v2.4.0`  )
+   * &#x1F53A;Please Note&#x1F53A; that you should update the version of your existing daq-buildtools cloned area to tag v2.3.0.
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.0.0`
@@ -21,7 +21,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.1.0`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.0`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.1`
    * `cd ..`
 1. Update `dbt-settings`:
     1. Uncomment lines of `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products` and `#/cvmfs/dune.opensciencegrid.org/dunedaq/DUNE/products_dev`;
