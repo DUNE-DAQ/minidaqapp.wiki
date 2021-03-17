@@ -18,7 +18,6 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b v2.0.1`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.2.0`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b v1.2.0`
-   * `git clone https://github.com/DUNE-DAQ/restcmd.git -b develop` # (optional)
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.1.0`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.1`
