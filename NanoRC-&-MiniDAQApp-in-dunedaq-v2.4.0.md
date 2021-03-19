@@ -1,4 +1,6 @@
-Using `daq-buildtools` `v2.3.0`:
+## Prerequisites
+* `daq-buildtools` `v2.3.0`:
+* Ability to passwordless ssh to the localhost or other hosts in the cluster, typically using a local ssh key with no password.
 
 Create a v2.4 work area as usual and load the runtime environment
 ```shell=bash
@@ -53,6 +55,9 @@ git clone https://github.com/DUNE-DAQ/nanorc.git
 pip install -r nanorc/requirements.txt
 ```
 
+**NOTE** at np04 use:
+`pip install -r nanorc/requirements.txt --trusted-host=pypi.python.org --trusted-host=pypi.org --trusted-host=files.pythonhosted.org`
+
 Get `frames.bin` from CERNBOX
 
 ```shell=bash
@@ -71,8 +76,10 @@ nanorc/nanorc.py mda_fake
 │ Use it wisely!                                                │
 └───────────────────────────────────────────────────────────────┘
 shonky rc>
-
 ```
 
 The rest is follows as usual: `boot`, `init`, `conf`...
-`help` is available for each command
+`help` is available for each command.
+
+**NOTE**:
+* At `np04` the default proxy may interfere with the nanorc. It is recommended to disable it before starting the application.
