@@ -15,7 +15,7 @@ dbt-setup-runtime-environment
 Generate a nanorc minidaqapp configuration with the `minidaqapp.nano_mda` module
 
 ```shell=bash
-python -m minidaqapp.nano_mda mda_fake
+python -m minidaqapp.nanorc.mdapp_gen mda_fake
 ```
 
 Options available with `-h/--help`, as usual:
