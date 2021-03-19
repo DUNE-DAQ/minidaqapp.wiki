@@ -56,7 +56,9 @@ pip install -r nanorc/requirements.txt
 ```
 
 **NOTE** at np04 use:
-`pip install -r nanorc/requirements.txt --trusted-host=pypi.python.org --trusted-host=pypi.org --trusted-host=files.pythonhosted.org`
+```shell=bash
+pip install -r nanorc/requirements.txt --trusted-host=pypi.python.org --trusted-host=pypi.org --trusted-host=files.pythonhosted.org
+```
 
 Get `frames.bin` from CERNBOX
 
