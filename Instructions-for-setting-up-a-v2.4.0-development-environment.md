@@ -134,12 +134,13 @@ To run the script:
 We introduced some metrics to understand the issue and the origin of obsolete fragments in the trigger receiver. They are:
  * `total_fragments` : Number of total fragments in the module buffers (books)
  * `trigger_decisions` : Number of trigger decisions in the module buffers that are awaiting for the corresponding triggers
- * `trigger_fragments` : Number of trigger ID with at least an associated fragment in the books
+ * `populated_trigger_iss` : Number of trigger ID with at least an associated fragment in the books
  * `old_fragments` : Number of fragments that are too old with respect to the current time. "Too old" is configurable. To be precise the current time is the TS of the latest trigger decision received by the module. 
+ * `old_trigger_ids` : Number of Trigger IDs with a fragment that falls under the "old_fragments" category. 
 
 How the 2 middle metrics are with respect to one another is useful to understand what is happening. 
-* `trigger_decisions` = `trigger_fragments` : this is the normal operating condition. When the system is far from stressed, they usually are both 0. Still, it does not necessary means all is right. In this condition if `old_fragments` is not 0, it can mean that some fragments are missing and therefore a trigger record cannot be created. 
-* `trigger_decisions` > `trigger_fragments` : when this condition persists, we might have some issue with the fragment generator: some requests are late to be processed by the fragment generator
-* `trigger_decisions` < `trigger_fragments` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
+* `trigger_decisions` = `populated_trigger_ids` : this is the normal operating condition. When the system is far from stressed, they usually are both 0. Still, it does not necessary means all is right. In this condition if `old_fragments` is not 0, it can mean that some fragments are missing and therefore a trigger record cannot be created. 
+* `trigger_decisions` > `populated_trigger_ids` : when this condition persists, we might have some issue with the fragment generator: some requests are late to be processed by the fragment generator
+* `trigger_decisions` < `populated_trigger_ids` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
 
 
