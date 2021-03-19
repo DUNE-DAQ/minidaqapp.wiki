@@ -20,7 +20,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/readout.git -b v1.2.0`
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b v1.1.0`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.1.0`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.1`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.2`
    * `cd ..`
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
