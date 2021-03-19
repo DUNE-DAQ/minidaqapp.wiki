@@ -23,7 +23,7 @@ To run it, please **source** it (e.g. `source <filename>`) and do this from the 
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.2`
    * `cd ..`
 1. `dbt-setup-build-environment`
-1. `dbt-build.sh --install` (this step is optional unless you checkout the packages into `sourcecode` directory, other than using pre-installed versions on cvmfs) 
+1. `dbt-build.sh --install` (this step is optional unless you checked out packages into `sourcecode` directory) 
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
 1. `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
