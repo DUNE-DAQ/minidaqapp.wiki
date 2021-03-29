@@ -7,7 +7,7 @@ Create a v2.4 work area as usual and load the runtime environment
 source daq-buildtools/dbt-setup-env.sh
 dbt-create.sh dunedaq-v2.4.0 nanorc_test
 cd nanorc_test/sourcecode
-git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.4.0
+git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.2
 dbt-setup-build-environment
 cd ..
 dbt-build.sh
@@ -51,7 +51,7 @@ Options:
 clone the nanorc repo in `nanotest` and install the extra pip packages in the venv
 
 ```shell=bash
-git clone https://github.com/DUNE-DAQ/nanorc.git
+git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.0.0
 pip install -r nanorc/requirements.txt
 ```
 
