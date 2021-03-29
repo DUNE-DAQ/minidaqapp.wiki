@@ -7,7 +7,7 @@ Create a v2.4 work area as usual and load the runtime environment
 source daq-buildtools/dbt-setup-env.sh
 dbt-create.sh dunedaq-v2.4.0 nanorc_test
 cd nanorc_test/sourcecode
-git clone https://github.com/DUNE-DAQ/minidaqapp.git -b thea/nanorc_mda
+git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.4.0
 dbt-setup-build-environment
 cd ..
 dbt-build.sh
