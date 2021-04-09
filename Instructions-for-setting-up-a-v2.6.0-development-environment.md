@@ -25,8 +25,8 @@
       * `cd minidaqapp; git checkout eflumerf/3proc_configgen; cd ..`
    * `cd ..`
 1. `git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1`
-1. `pip install -r nanorc/requirements.txt`
 1. `dbt-setup-build-environment`
+1. `pip install -r nanorc/requirements.txt`
 1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
