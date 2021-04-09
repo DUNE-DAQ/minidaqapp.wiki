@@ -1,20 +1,20 @@
 ### Instructions for setting up a v2.6.0 software area
-09-Apr-2021
+09-Apr-2021 - Work in progress...
 
-1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`  )
+1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
 1. add the following repositories to the /sourcecode area:
    * `cd sourcecode`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.0.0`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b v2.0.0`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.0.2`
-   * `git clone https://github.com/DUNE-DAQ/flxlibs.git -b v1.0.0`
-   * `git clone https://github.com/DUNE-DAQ/ipm.git -b v2.0.1`
-   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.2.0`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b v1.2.0`
-   * `git clone https://github.com/DUNE-DAQ/serialization.git -b v1.1.0`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.1.0`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v2.1.2`
+   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
    * `cd ..`
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
