@@ -13,8 +13,8 @@
       * `cd dfmodules; git checkout c8b48ec3; cd ..`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
       * `cd ipm; git checkout 2e37e4c4; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
-      * `cd nwqueueadapters; git checkout 626db13c; cd ..`
+   * #`git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
+      * #`cd nwqueueadapters; git checkout 626db13c; cd ..`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
       * `cd readout; git checkout d270d650; cd ..`
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
@@ -24,6 +24,8 @@
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
       * `cd minidaqapp; git checkout eflumerf/3proc_configgen; cd ..`
    * `cd ..`
+1. `git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1`
+1. `pip install -r nanorc/requirements.txt`
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
