@@ -13,8 +13,10 @@ To help people understand/remember where the various pieces of the MiniDAQApp ar
 * [_trigemu_](https://github.com/DUNE-DAQ/trigemu) - has the code for the Trigger Decision Emulator
 
 ### Developer Notes
-* [[Simple instructions for running the app|Simple instructions for running the app]] (v1.0)
-* [[Instructions for setting up a v2.4.0 development environment]]
-* [[Coordination notes for v2.3.0 and v2.4.0]]
-* [[Notes from meetings and discussions|Notes from meetings and discussions]]
+* [[Instructions for setting up a v2.6.0 development environment]]
 * [[Reminders about tests that we want to run|Reminders about tests that we want to run]]
+* [[Notes from meetings and discussions|Notes from meetings and discussions]]
+* Likely obsolete:
+   * [[Instructions for setting up a v2.4.0 development environment]]
+   * [[Coordination notes for v2.3.0 and v2.4.0]]
+   * [[Simple instructions for running the app|Simple instructions for running the app]] (v1.0)
