@@ -6,18 +6,23 @@
 1. add the following repositories to the /sourcecode area (the commit hashes and tags that are specified for several repositories provide a little bit of stability compared to the bleeding-edge model of using the HEAD of `develop` branches):
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
-   * `cd dataformats; git checkout 096f0b7a; cd ..`
+      * `cd dataformats; git checkout 096f0b7a; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-   * `cd dfmessages; git checkout 57dae5cb; cd ..`
+      * `cd dfmessages; git checkout 57dae5cb; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
-   * `cd dfmodules; git checkout c8b48ec3; cd ..`
+      * `cd dfmodules; git checkout c8b48ec3; cd ..`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
+      * `cd ipm; git checkout 2e37e4c4; cd ..`
    * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
+      * `cd nwqueueadapters; git checkout 626db13c; cd ..`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
+      * `cd readout; git checkout d270d650; cd ..`
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
+      * `cd serialization; git checkout 8021b03d; cd ..`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
-   * `cd trigemu; git checkout 3223b865; cd ..`
+      * `cd trigemu; git checkout 3223b865; cd ..`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
+      * `cd minidaqapp; git checkout eflumerf/3proc_configgen; cd ..`
    * `cd ..`
 1. `dbt-setup-build-environment`
 1. `dbt-build.sh --install`
