@@ -32,32 +32,23 @@
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d $HOME/scratch/frames.bin -o . -s 10 mdapp_3proc`
+   * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
-   * e.g. `nanorc mdapp_3proc boot init conf start 4011200 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
-   * or, you can simply invoke `./nanorc/nanorc.py` itself and input the commands individually
-
-
+   * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 4011200 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
+   * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
+1. Other nanorc-based configurations are available:
+   1. two-processes
+      * `python -m minidaqapp.nanorc.mdapp_gen <options> mdapp_2proc`
+      * `./nanorc/nanorc.py mdapp_2proc ...`
+   1. multiple processes
+      * `python -m minidaqapp.nanorc.mdapp_multiproc_gen <options> mdapp_Nproc`
+      * `./nanorc/nanorc.py mdapp_Nproc ...`
+1. There is also a configuration available for use with the stdin command facility
+   * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
+   * `daq_application --name mdapp_test -c stdin://./my_minidaq_config.json`
 
 ***
 
-
-
-1. `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
-1. `daq_application --name mdapp_test -c stdin://./my_minidaq_config.json`
-   * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
-   * &#x1F538;Please Note&#x1F538; this configuration should generate trigger records with 2 links each, at 1 Hz.
-   * we can also use a different configuration that uses fake data sources
-      * `python -m dfmodules.testapp_noreadout_confgen -d ./frames.bin -o '.' ./testapp_noreadout_config.json`
-      * `daq_application --name mdapp_test -c stdin://./testapp_noreadout_config.json`
-1. :new: You can generate 2 configuration files to run separately the trigger from the readout/df application.
-    1. Pick the machines you want to run the DF process and the trigemu process on, and find their IP addresses.                                                                                                                                       
-    1. Run `python -m minidaqapp.rudf_trg --host-ip-df $IP_ADDRESS_OF_DF_HOST --host-ip-trigemu $IP_ADDRESS_OF_TRIGEMU_HOST` which will produce                                                                                                                   
-       `minidaqapp-ruemu_df.json` and  `minidaqapp-trgemu.json`                                                                                                                                                                                           
-    1. On the DF process host, run the DF configuration, eg with `daq_application --name df -c stdin://minidaqapp-ruemu_df.json`                                                                                                                       
-    1. On the trigemu process host, run the trigemu configuration, eg with `daq_application --name trigemu -c stdin://minidaqapp-trgemu.json`                                                                                                          
-    1. Send `init` to the DF process and then to the trigemu process. Repeat with `conf` and `start`.                                                                                                                                                  
-    1. Send `resume` to the trigemu process to start triggers flowing                                                                                                                                                                                  
-    1. Send `stop` to both processes when done
 
 
 ### Steps to enable and view TRACE debug messages 
