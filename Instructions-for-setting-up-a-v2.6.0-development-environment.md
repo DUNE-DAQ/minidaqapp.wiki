@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-09-Apr-2021 - Work in progress...
+12-Apr-2021 - Work in progress, only part of this has been updated...
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -7,8 +7,8 @@
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
       * `cd dataformats; git checkout 096f0b7a; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-      * `cd dfmessages; git checkout 57dae5cb; cd ..`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b eflumerf/FixDataRequestSerialization`
+      * `cd dfmessages; git checkout 98b201dd; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
       * `cd dfmodules; git checkout c8b48ec3; cd ..`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
@@ -30,6 +30,13 @@
 1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
+
+
+
+***
+
+
+
 1. `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
 1. `daq_application --name mdapp_test -c stdin://./my_minidaq_config.json`
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
