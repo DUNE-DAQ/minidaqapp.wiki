@@ -29,7 +29,12 @@
 1. `pip install -r nanorc/requirements.txt`
 1. `dbt-build.sh --install`
 1. `dbt-setup-runtime-environment`
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to modify the json file accordingly).
+1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
+1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d $HOME/scratch/frames.bin -o . -s 10 mdapp_3proc`
+1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
+   * e.g. `nanorc mdapp_3proc boot init conf start 4011200 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
+   * or, you can simply invoke `./nanorc/nanorc.py` itself and input the commands individually
 
 
 
