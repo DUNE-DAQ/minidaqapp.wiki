@@ -3,7 +3,7 @@
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
-1. add the following repositories to the /sourcecode area (the commit hashes and tags that are specified for several repositories provide a little bit of stability compared to the bleeding-edge model of using the HEAD of `develop` branches):
+1. add the following repositories to the /sourcecode area (the commit hashes and tags that are provided for many of the repositories provide a little bit of stability compared to the bleeding-edge model of using the HEAD of `develop` branches, but of course, you can choose what level of stability you want):
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
       * `cd dataformats; git checkout 096f0b7a; cd ..`
