@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-12-Apr-2021 - Work in progress, only part of this has been updated...
+13-Apr-2021 - Work in progress, only the first part of this has been updated...
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -7,8 +7,8 @@
    * `cd sourcecode`
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
       * `cd dataformats; git checkout 096f0b7a; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b eflumerf/FixDataRequestSerialization`
-      * `cd dfmessages; git checkout 98b201dd; cd ..`
+   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
+      * `cd dfmessages; git checkout 13171062; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
       * `cd dfmodules; git checkout c8b48ec3; cd ..`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
