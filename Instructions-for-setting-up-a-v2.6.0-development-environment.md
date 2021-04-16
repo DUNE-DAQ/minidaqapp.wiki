@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-16-Apr-2021 - Work in progress, only the first part of this has been updated...
+16-Apr-2021 - Work in progress, the cookbook steps have been verified to work...
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -32,10 +32,10 @@
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d $HOME/scratch/frames.bin -o . -s 10 mdapp_3proc`
-   * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 4011200 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
+   * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
 1. Other nanorc-based configurations are available:
    1. two-processes
       * `python -m minidaqapp.nanorc.mdapp_gen <options> mdapp_2proc`
@@ -46,13 +46,29 @@
 1. There is also a configuration available for use with the stdin command facility
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
    * `daq_application --name mdapp_test -c stdin://./my_minidaq_config.json`
+      * commands are `init, conf, start, resume, pause, stop, scrap`; `<ctrl-d>` to exit
 
-***
+### Instructions for using the `hdf5_dump.py` script
+This script can be used to print out information from the HDF5 raw data files.  To invoke it use
+* `python3 <path>/hdf5_dump.py -f <filename> -p both`
 
+where
+* `<path>` is one of
+   * `$DBT_AREA_ROOT/sourcecode/dfmodules/scripts/hdf5dump` (if you have the _dfmodules_ repo checked out in your software area), or
+   * `$DFMODULES_FQ_DIR/dfmodules/bin/hdf5dump` (otherwise)
 
+To see the list of available command-line options to the script use
+   * `python3 <path>/hdf5_dump.py -h`
 
 ### Steps to enable and view TRACE debug messages 
 
+_Returning soon..._
+
+### Description of available metrics
+
+_Returning soon..._
+
+<!--
 Here are suggested steps for enabling TRACE debug statements:
 * `export TRACE_FILE=<MyTopDir>/log/<MyUserName>_dunedaq.trace`
    * for example, `export TRACE_FILE=/afs/cern.ch/work/b/biery/public/dunedaq/current/log/biery_dunedaq.trace`
@@ -75,12 +91,6 @@ A couple of additional notes:
    * `toffMg <level>` disables the specified level for *all* TRACE names
    * `tlvlM -n <TRACE name> <mask>` enables all of the levels specified in the bitmask
 
-### Instructions to use the `hdf5_dump.py` tool
-The tool can be used to parse both TriggerRecordHeaders and FragmentHeaders. There is also a sample HDF5 output file in the `dfmodules/scripts` repository.
-To run the script:
-* For TriggerRecordHeaders:  `python3 hdf5_dump.py -f sample.hdf5 -TRH`
-* For FragmentHeaders:  `python3 hdf5_dump.py -f sample.hdf5 -H`
-
 ### Description of metrics that might be useful for debugging
 We introduced some metrics to understand the issue and the origin of obsolete fragments in the trigger receiver. They are:
  * `total_fragments` : Number of total fragments in the module buffers (books)
@@ -93,3 +103,4 @@ How the 2 middle metrics are with respect to one another is useful to understand
 * `trigger_decisions` = `populated_trigger_ids` : this is the normal operating condition. When the system is far from stressed, they usually are both 0. Still, it does not necessary means all is right. In this condition if `old_fragments` is not 0, it can mean that some fragments are missing and therefore a trigger record cannot be created. 
 * `trigger_decisions` > `populated_trigger_ids` : when this condition persists, we might have some issue with the fragment generator: some requests are late to be processed by the fragment generator
 * `trigger_decisions` < `populated_trigger_ids` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
+-->
