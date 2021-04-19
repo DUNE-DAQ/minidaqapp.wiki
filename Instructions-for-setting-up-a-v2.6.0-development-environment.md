@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-16-Apr-2021 - Work in progress (the following steps have been verified to work)
+19-Apr-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -8,7 +8,7 @@
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
       * `cd dataformats; git checkout fa4fdc4e; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-      * `cd dfmessages; git checkout 13171062; cd ..`
+      * `cd dfmessages; git checkout f93ac301; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
       * `cd dfmodules; git checkout 8e33eaf4; cd ..`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
@@ -18,11 +18,10 @@
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
       * `cd readout; git checkout eb31de60; cd ..`
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
-      * `cd serialization; git checkout 8021b03d; cd ..`
+      * `cd serialization; git checkout 8d48d3b8; cd ..`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
       * `cd trigemu; git checkout 3223b865; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop`
-      * `cd minidaqapp; git checkout eflumerf/3proc_configgen; cd ..`
+   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen`
    * `cd ..`
 1. `git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1`
 1. `dbt-setup-build-environment`
