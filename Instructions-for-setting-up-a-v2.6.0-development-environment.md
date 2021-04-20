@@ -1,32 +1,66 @@
 ### Instructions for setting up a v2.6.0 software area
-19-Apr-2021 - Work in progress (the following steps have been verified to work)
+20-Apr-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
-1. add the following repositories to the /sourcecode area (the commit hashes and tags that are provided for many of the repositories provide a little bit of stability compared to the bleeding-edge model of using the HEAD of `develop` branches, but of course, you can choose what level of stability you want):
-   * `cd sourcecode`
-   * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
-      * `cd dataformats; git checkout fa4fdc4e; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-      * `cd dfmessages; git checkout 33c2dd34; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
-      * `cd dfmodules; git checkout 9bf1cdbd; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
-      * `cd ipm; git checkout 638d0926; cd ..`
-   * #`git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
-      * #`cd nwqueueadapters; git checkout 0aa57075; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
-      * `cd readout; git checkout eb31de60; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
-      * `cd serialization; git checkout 8021b03d; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
-      * `cd trigemu; git checkout ac34ed37; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen`
-   * `cd ..`
-1. `git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1`
-1. `dbt-setup-build-environment`
-1. `pip install -r nanorc/requirements.txt`
-1. `dbt-build.sh --install`
+1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.
+   1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted)
+        ```
+        # change directory to the "sourcecode" subdir, if possible and needed
+        if [[ -d "sourcecode" ]]; then
+            cd sourcecode
+        fi
+        # double-check that we're in the correct subdir
+        current_subdir=`echo ${PWD} | xargs basename`
+        if [[ "$current_subdir" != "sourcecode" ]]; then
+            echo ""
+            echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
+        else
+            # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            #git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b develop
+            git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen
+            cd ..
+        fi
+        ```
+    1. check out specific commits (has directory checking; can all be copy/pasted)
+        ```
+        # change directory to the "sourcecode" subdir, if possible and needed
+        if [[ -d "sourcecode" ]]; then
+            cd sourcecode
+        fi
+        # double-check that we're in the correct subdir
+        current_subdir=`echo ${PWD} | xargs basename`
+        if [[ "$current_subdir" != "sourcecode" ]]; then
+            echo ""
+            echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
+        else
+            # finally, do the desired checkouts
+            cd dataformats; git checkout fa4fdc4e; cd ..
+            cd dfmessages; git checkout 33c2dd34; cd ..
+            cd dfmodules; git checkout 9bf1cdbd; cd ..
+            cd ipm; git checkout 638d0926; cd ..
+            #cd nwqueueadapters; git checkout 0aa57075; cd ..
+            cd readout; git checkout eb31de60; cd ..
+            cd serialization; git checkout 8021b03d; cd ..
+            cd trigemu; git checkout ac34ed37; cd ..
+            #cd minidaqapp; git checkout 123456; cd ..
+            cd ..
+        fi
+        ```
+1. clone a copy of the _nanorc_ repository
+    ```
+    git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1
+    dbt-setup-build-environment
+    pip install -r nanorc/requirements.txt
+    ```
+1. `dbt-build.sh` (build the software)
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
@@ -50,7 +84,7 @@
    * `cd <work_dir>`
    * `source <path>/daq-buildtools/dbt-setup-env.sh`
    * `dbt-setup-build-environment`
-   * `dbt-build.sh --install` (if you've changed the code and need to re-build)
+   * `dbt-build.sh` (if you've changed the code and need to re-build)
    * `dbt-setup-runtime-environment`
 
 ### Instructions for using the `hdf5_dump.py` script
