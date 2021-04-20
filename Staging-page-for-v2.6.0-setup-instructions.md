@@ -29,7 +29,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd ..
         fi
         ```
-    1. check out specific commits (with some extra directory checking; this can all be copy/pasted)
+    1. check out specific commits (with directory checking; this can all be copy/pasted)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
@@ -39,7 +39,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         current_subdir=`echo ${PWD} | xargs basename`
         if [[ "$current_subdir" != "sourcecode" ]]; then
             echo ""
-            echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
+            echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
             cd dataformats; git checkout fa4fdc4e; cd ..
