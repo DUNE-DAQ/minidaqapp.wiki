@@ -8,17 +8,17 @@
    * `git clone https://github.com/DUNE-DAQ/dataformats.git -b develop`
       * `cd dataformats; git checkout fa4fdc4e; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
-      * `cd dfmessages; git checkout f93ac301; cd ..`
+      * `cd dfmessages; git checkout 33c2dd34; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
       * `cd dfmodules; git checkout 9bf1cdbd; cd ..`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
       * `cd ipm; git checkout 638d0926; cd ..`
-   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
-      * `cd nwqueueadapters; git checkout 0aa57075; cd ..`
+   * #`git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
+      * #`cd nwqueueadapters; git checkout 0aa57075; cd ..`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
       * `cd readout; git checkout eb31de60; cd ..`
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
-      * `cd serialization; git checkout 8d48d3b8; cd ..`
+      * `cd serialization; git checkout 8021b03d; cd ..`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
       * `cd trigemu; git checkout ac34ed37; cd ..`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen`
@@ -32,7 +32,7 @@
 1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d $HOME/scratch/frames.bin -o . -s 10 mdapp_3proc`
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
-   * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 4011200 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
+   * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
 1. Other nanorc-based configurations are available:
