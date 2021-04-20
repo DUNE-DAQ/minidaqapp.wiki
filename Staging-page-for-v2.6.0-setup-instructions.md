@@ -4,7 +4,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.
-   1. clone the repositories (with some extra directory checking; this can all be copy/pasted)
+   1. clone the repositories (has some extra directory checking; can all be copy/pasted)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
@@ -29,7 +29,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd ..
         fi
         ```
-    1. check out specific commits (with directory checking; this can all be copy/pasted)
+    1. check out specific commits (has directory checking; can all be copy/pasted)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
