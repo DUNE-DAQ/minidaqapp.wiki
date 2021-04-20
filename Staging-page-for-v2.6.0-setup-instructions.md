@@ -6,17 +6,26 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.
    1. clone the repositories
         ```
-        cd sourcecode
-        git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
-        git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
-        git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-        git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-        #git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
-        git clone https://github.com/DUNE-DAQ/readout.git -b develop
-        git clone https://github.com/DUNE-DAQ/serialization.git -b develop
-        git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
-        git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen
-        cd ..
+        # change directories to the "sourcecode" subdir, if possible and needed
+        if [[ -d "sourcecode" ]]; then
+            cd sourcecode
+        fi
+        # double-check that we're in the correct subdir
+        if [[ "$current_subdir" != "sourcecode" ]]; then
+            echo ""
+            echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
+        else
+            git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            #git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b develop
+            git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen
+            cd ..
+        fi
         ```
     1. check out specific commits
         ```
