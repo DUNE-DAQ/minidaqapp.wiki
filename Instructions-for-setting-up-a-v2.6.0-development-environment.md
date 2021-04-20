@@ -30,7 +30,7 @@
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d $HOME/scratch/frames.bin -o . -s 10 mdapp_3proc`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d ./frames.bin -o . -s 10 mdapp_3proc`
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
@@ -46,6 +46,12 @@
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
    * `daq_application --name mdapp_test -c stdin://./my_minidaq_config.json`
       * commands are `init, conf, start, resume, pause, stop, scrap`; `<ctrl-d>` to exit
+1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
+   * `cd <work_dir>`
+   * `source <path>/daq-buildtools/dbt-setup-env.sh`
+   * `dbt-setup-build-environment`
+   * `dbt-build.sh --install` (if you've changed the code and need to re-build)
+   * `dbt-setup-runtime-environment`
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
