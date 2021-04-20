@@ -60,7 +60,7 @@
     dbt-setup-build-environment
     pip install -r nanorc/requirements.txt
     ```
-1. `dbt-build.sh` (build the software)
+1. `dbt-build.sh` # (build the software)
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
