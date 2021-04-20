@@ -6,11 +6,12 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.
    1. clone the repositories
         ```
-        # change directories to the "sourcecode" subdir, if possible and needed
+        # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
             cd sourcecode
         fi
         # double-check that we're in the correct subdir
+        current_subdir=`echo ${PWD} | xargs basename`
         if [[ "$current_subdir" != "sourcecode" ]]; then
             echo ""
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
