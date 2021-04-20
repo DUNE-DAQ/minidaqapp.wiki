@@ -26,7 +26,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. `git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1`
 1. `dbt-setup-build-environment`
 1. `pip install -r nanorc/requirements.txt`
-1. `dbt-build.sh --install`
+1. `dbt-build.sh`
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
@@ -50,7 +50,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    * `cd <work_dir>`
    * `source <path>/daq-buildtools/dbt-setup-env.sh`
    * `dbt-setup-build-environment`
-   * `dbt-build.sh --install` (if you've changed the code and need to re-build)
+   * `dbt-build.sh` (if you've changed the code and need to re-build)
    * `dbt-setup-runtime-environment`
 
 ### Instructions for using the `hdf5_dump.py` script
