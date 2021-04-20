@@ -10,17 +10,17 @@
    * `git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop`
       * `cd dfmessages; git checkout f93ac301; cd ..`
    * `git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop`
-      * `cd dfmodules; git checkout 8e33eaf4; cd ..`
+      * `cd dfmodules; git checkout 9bf1cdbd; cd ..`
    * `git clone https://github.com/DUNE-DAQ/ipm.git -b develop`
-      * `cd ipm; git checkout 2e37e4c4; cd ..`
-   * #`git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
-      * #`cd nwqueueadapters; git checkout 626db13c; cd ..`
+      * `cd ipm; git checkout 638d0926; cd ..`
+   * `git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop`
+      * `cd nwqueueadapters; git checkout 0aa57075; cd ..`
    * `git clone https://github.com/DUNE-DAQ/readout.git -b develop`
       * `cd readout; git checkout eb31de60; cd ..`
    * `git clone https://github.com/DUNE-DAQ/serialization.git -b develop`
       * `cd serialization; git checkout 8d48d3b8; cd ..`
    * `git clone https://github.com/DUNE-DAQ/trigemu.git -b develop`
-      * `cd trigemu; git checkout 3223b865; cd ..`
+      * `cd trigemu; git checkout ac34ed37; cd ..`
    * `git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen`
    * `cd ..`
 1. `git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1`
