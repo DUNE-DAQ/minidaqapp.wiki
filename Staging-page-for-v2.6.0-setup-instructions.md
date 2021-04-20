@@ -20,7 +20,9 @@ git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen
 cd ..
 ```
 
-    1. check out specific commits
+2. continued...
+
+    2. check out specific commits
 
 ```
 cd sourcecode
