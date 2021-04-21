@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-20-Apr-2021 - Work in progress (the following steps have been verified to work)
+21-Apr-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -21,7 +21,7 @@
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-            #git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
             git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
@@ -46,11 +46,11 @@
             cd dfmessages; git checkout 33c2dd34; cd ..
             cd dfmodules; git checkout 9bf1cdbd; cd ..
             cd ipm; git checkout 638d0926; cd ..
-            #cd nwqueueadapters; git checkout 0aa57075; cd ..
+            cd nwqueueadapters; git checkout 4c42fbb8; cd ..
             cd readout; git checkout eb31de60; cd ..
             cd serialization; git checkout 8021b03d; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
-            #cd minidaqapp; git checkout 123456; cd ..
+            cd minidaqapp; git checkout 746cfdd5; cd ..
             cd ..
         fi
         ```
