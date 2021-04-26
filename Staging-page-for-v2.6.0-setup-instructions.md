@@ -63,8 +63,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. `dbt-build.sh` # (build the software)
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
-1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d ./frames.bin -o . -s 10 mdapp_3proc`
+1. `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-run localhost -d ./frames.bin -o . -s 10 mdapp_3proc`
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
@@ -73,8 +73,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    1. two-processes
       * `python -m minidaqapp.nanorc.mdapp_gen <options> mdapp_2proc`
       * `./nanorc/nanorc.py mdapp_2proc ...`
-   1. multiple processes
-      * `python -m minidaqapp.nanorc.mdapp_multiproc_gen <options> mdapp_Nproc`
+   1. multiple readout processes
+      * `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost --host-ru localhost [...] <options> mdapp_Nproc`
       * `./nanorc/nanorc.py mdapp_Nproc ...`
 1. There is also a configuration available for use with the stdin command facility
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
