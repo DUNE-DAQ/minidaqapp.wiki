@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-21-Apr-2021 - Work in progress (the following steps have been verified to work)
+26-Apr-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -25,7 +25,7 @@
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
             git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b eflumerf/3proc_configgen
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
         ```
@@ -42,15 +42,15 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dataformats; git checkout fa4fdc4e; cd ..
-            cd dfmessages; git checkout 33c2dd34; cd ..
+            cd dataformats; git checkout 86225a9a; cd ..
+            cd dfmessages; git checkout f93ac301; cd ..
             cd dfmodules; git checkout 9bf1cdbd; cd ..
             cd ipm; git checkout 638d0926; cd ..
             cd nwqueueadapters; git checkout 4c42fbb8; cd ..
-            cd readout; git checkout 51d49fd; cd ..
-            cd serialization; git checkout 8021b03d; cd ..
+            cd readout; git checkout 7228179c; cd ..
+            cd serialization; git checkout 8d48d3b8; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
-            cd minidaqapp; git checkout 746cfdd5; cd ..
+            cd minidaqapp; git checkout d7fd9da5; cd ..
             cd ..
         fi
         ```
@@ -63,8 +63,8 @@
 1. `dbt-build.sh` # (build the software)
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
-1. `python -m minidaqapp.nanorc.mdapp_3proc_gen <options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.nanorc.mdapp_3proc_gen -d ./frames.bin -o . -s 10 mdapp_3proc`
+1. `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_3proc`
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
@@ -73,8 +73,8 @@
    1. two-processes
       * `python -m minidaqapp.nanorc.mdapp_gen <options> mdapp_2proc`
       * `./nanorc/nanorc.py mdapp_2proc ...`
-   1. multiple processes
-      * `python -m minidaqapp.nanorc.mdapp_multiproc_gen <options> mdapp_Nproc`
+   1. multiple readout processes
+      * `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
       * `./nanorc/nanorc.py mdapp_Nproc ...`
 1. There is also a configuration available for use with the stdin command facility
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
