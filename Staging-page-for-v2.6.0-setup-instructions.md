@@ -42,7 +42,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dataformats; git checkout fa4fdc4e; cd ..
+            cd dataformats; git checkout 86225a9a; cd ..
             cd dfmessages; git checkout f93ac301; cd ..
             cd dfmodules; git checkout 9bf1cdbd; cd ..
             cd ipm; git checkout 638d0926; cd ..
@@ -74,7 +74,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
       * `python -m minidaqapp.nanorc.mdapp_gen <options> mdapp_2proc`
       * `./nanorc/nanorc.py mdapp_2proc ...`
    1. multiple readout processes
-      * `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost --host-ru localhost [...] <options> mdapp_Nproc`
+      * `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
       * `./nanorc/nanorc.py mdapp_Nproc ...`
 1. There is also a configuration available for use with the stdin command facility
    * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
