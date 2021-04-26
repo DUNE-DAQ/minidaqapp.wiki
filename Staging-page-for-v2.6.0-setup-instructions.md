@@ -64,7 +64,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-run localhost -d ./frames.bin -o . -s 10 mdapp_3proc`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_multiproc_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_3proc`
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
