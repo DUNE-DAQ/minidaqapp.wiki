@@ -17,6 +17,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
@@ -42,6 +43,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
+            cd appfwk; git checkout 099c93f7; cd ..
             cd dataformats; git checkout a9589486; cd ..
             cd dfmessages; git checkout f93ac301; cd ..
             cd dfmodules; git checkout 9bf1cdbd; cd ..
@@ -99,11 +101,11 @@ where
 To see the list of available command-line options to the script use
    * `python3 <path>/hdf5_dump.py -h`
 
-### Steps to enable and view TRACE debug messages 
-
-_Returning soon..._
-
 ### Description of available metrics
+
+When running with _nanorc_, metrics reports appear in the `info_*.json` files that are produced (e.g. `info_dataflow_<portno>.json`).
+
+### Steps to enable and view TRACE debug messages 
 
 _Returning soon..._
 
