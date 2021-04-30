@@ -51,7 +51,7 @@
             cd dfmodules; git checkout d1acb40b; cd ..
             cd ipm; git checkout 43bd848a; cd ..
             cd nwqueueadapters; git checkout 4c42fbb8; cd ..
-            cd readout; git checkout ad2c0f3a; cd ..
+            cd readout; git checkout 75acbe78; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
             cd minidaqapp; git checkout 29aa9eea; cd ..
