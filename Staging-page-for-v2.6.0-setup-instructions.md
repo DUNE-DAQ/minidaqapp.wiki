@@ -1,7 +1,7 @@
 ### **DRAFT** - Instructions for setting up a v2.6.0 software area
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.6.0 development environment]] for the official instructions.
 
-&#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 8 and 10.ii.
+&#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 9 and 11.ii.
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -70,7 +70,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
     dbt-setup-build-environment
     pip install -r nanorc/requirements.txt
     ```
-1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger packages to the build order)
+1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "timinglibs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger repos to the build order)
+1. `sed -i 's/"timing" "timinglibs"/"timing" "timinglibs"/' sourcecode/dbt-build-order.cmake` # (finish the change to move the timinglibs repo earlier in the build order)
 1. `dbt-build.sh` # (build the software)
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
