@@ -54,7 +54,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd readout; git checkout 690c6f00; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
-            cd minidaqapp; git checkout ef628a71; cd ..
+            cd minidaqapp; git checkout ee81085e; cd ..
             cd ..
         fi
         ```
