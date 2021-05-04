@@ -49,12 +49,12 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd dataformats; git checkout 1349b5a6; cd ..
             cd dfmessages; git checkout e9407760; cd ..
             cd dfmodules; git checkout d1acb40b; cd ..
-            cd ipm; git checkout 43bd848a; cd ..
-            cd nwqueueadapters; git checkout 4c42fbb8; cd ..
-            cd readout; git checkout ad2c0f3a; cd ..
+            cd ipm; git checkout 1bf0f5c3; cd ..
+            cd nwqueueadapters; git checkout d4a122d8; cd ..
+            cd readout; git checkout 690c6f00; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
-            cd minidaqapp; git checkout 29aa9eea; cd ..
+            cd minidaqapp; git checkout ef628a71; cd ..
             cd ..
         fi
         ```
