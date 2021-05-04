@@ -1,7 +1,9 @@
 ### Instructions for setting up a v2.6.0 software area
-30-Apr-2021 - Work in progress (the following steps have been verified to work)
+04-May-2021 - Work in progress (the following steps have been verified to work)
 
-&#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 7 and 9.ii.
+&#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 9 and 11.ii.
+
+&#x1F53A;Also, Please Note&#x1F53A; that on 04-May, several repositories were added to these instructions, and steps 4 and 5 were added to include them in the build order.  (The commands in steps 3-7 should still be able to be copied from this page and pasted into your shell window...)
 
 1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
    * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
@@ -27,6 +29,9 @@
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b master
             git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
@@ -47,14 +52,17 @@
             # finally, do the desired checkouts
             cd appfwk; git checkout 099c93f7; cd ..
             cd dataformats; git checkout 1349b5a6; cd ..
-            cd dfmessages; git checkout f93ac301; cd ..
+            cd dfmessages; git checkout e9407760; cd ..
             cd dfmodules; git checkout d1acb40b; cd ..
-            cd ipm; git checkout 43bd848a; cd ..
-            cd nwqueueadapters; git checkout 4c42fbb8; cd ..
-            cd readout; git checkout ad2c0f3a; cd ..
+            cd ipm; git checkout 1bf0f5c3; cd ..
+            cd nwqueueadapters; git checkout d4a122d8; cd ..
+            cd readout; git checkout 690c6f00; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
+            cd timinglibs; git checkout 77e0a5d3; cd ..
+            cd trigger; git checkout a59e1742; cd ..
+            cd triggeralgs; git checkout ec1463b0; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
-            cd minidaqapp; git checkout 29aa9eea; cd ..
+            cd minidaqapp; git checkout ee81085e; cd ..
             cd ..
         fi
         ```
@@ -64,6 +72,8 @@
     dbt-setup-build-environment
     pip install -r nanorc/requirements.txt
     ```
+1. `sed -i 's/"timing" "timinglibs"//' sourcecode/dbt-build-order.cmake` # (prepare for the move of the timinglibs repo earlier in the build order)
+1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "timing" "timinglibs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger repos to the build order)
 1. `dbt-build.sh` # (build the software)
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
