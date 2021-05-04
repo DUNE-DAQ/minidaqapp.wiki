@@ -70,8 +70,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
     dbt-setup-build-environment
     pip install -r nanorc/requirements.txt
     ```
-1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "timinglibs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger repos to the build order)
-1. `sed -i 's/"timing" "timinglibs"/"timing" "timinglibs"/' sourcecode/dbt-build-order.cmake` # (finish the change to move the timinglibs repo earlier in the build order)
+1. `sed -i 's/"timing" "timinglibs"//' sourcecode/dbt-build-order.cmake` # (prepare for the move of the timinglibs repo earlier in the build order)
+1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "timing" "timinglibs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger repos to the build order)
 1. `dbt-build.sh` # (build the software)
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
