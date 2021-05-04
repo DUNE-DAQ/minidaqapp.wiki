@@ -47,7 +47,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             # finally, do the desired checkouts
             cd appfwk; git checkout 099c93f7; cd ..
             cd dataformats; git checkout 1349b5a6; cd ..
-            cd dfmessages; git checkout f93ac301; cd ..
+            cd dfmessages; git checkout e9407760; cd ..
             cd dfmodules; git checkout d1acb40b; cd ..
             cd ipm; git checkout 43bd848a; cd ..
             cd nwqueueadapters; git checkout 4c42fbb8; cd ..
