@@ -27,6 +27,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b master
             git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
@@ -53,6 +56,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd nwqueueadapters; git checkout d4a122d8; cd ..
             cd readout; git checkout 690c6f00; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
+            cd timinglibs; git checkout 77e0a5d3; cd ..
+            cd trigger; git checkout a59e1742; cd ..
+            cd triggeralgs; git checkout ec1463b0; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
             cd minidaqapp; git checkout ee81085e; cd ..
             cd ..
