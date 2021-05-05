@@ -57,6 +57,7 @@ pip install -r nanorc/requirements.txt
 
 **NOTE** at np04 use:
 ```shell=bash
+source ~np04daq/bin/web_proxy.sh
 pip install -r nanorc/requirements.txt --trusted-host=pypi.python.org --trusted-host=pypi.org --trusted-host=files.pythonhosted.org
 ```
 
@@ -84,4 +85,8 @@ The rest is follows as usual: `boot`, `init`, `conf`...
 `help` is available for each command.
 
 **NOTE**:
-* At `np04` the default proxy may interfere with the nanorc. It is recommended to disable it before starting the application.
+* At `np04` the default proxy may interfere with the nanorc. It is recommended to disable it before starting the application. e.g.
+  ```bash
+  unset HTTP_PROXY
+  unset HTTPS_PROXY
+  ```
