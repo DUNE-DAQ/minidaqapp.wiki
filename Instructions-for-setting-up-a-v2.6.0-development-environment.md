@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-06-May-2021 - Work in progress (the following steps have been verified to work)
+07-May-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 9 and 11.ii.
 
@@ -52,11 +52,11 @@
             # finally, do the desired checkouts
             cd appfwk; git checkout 27886238; cd ..
             cd dataformats; git checkout d0f62361; cd ..
-            cd dfmessages; git checkout e9407760; cd ..
+            cd dfmessages; git checkout d794abc1; cd ..
             cd dfmodules; git checkout b7516d4f; cd ..
             cd ipm; git checkout 1bf0f5c3; cd ..
             cd nwqueueadapters; git checkout d4a122d8; cd ..
-            cd readout; git checkout 96c8d5d6; cd ..
+            cd readout; git checkout 2af08e98; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd timinglibs; git checkout 77e0a5d3; cd ..
             cd trigger; git checkout a59e1742; cd ..
