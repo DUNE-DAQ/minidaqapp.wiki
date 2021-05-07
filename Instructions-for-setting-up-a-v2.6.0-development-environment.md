@@ -72,6 +72,8 @@
     dbt-setup-build-environment
     pip install -r nanorc/requirements.txt
     ```
+    <details for np04> In `np04` machines, we have to setup a proxy or the installation of nanorc fails. Before inalling nanorc via pip just call `export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128`. If you want to run nanorc in the same window, the proxy has to be disabled. 
+    </details for np04>
 1. `sed -i 's/"timing" "timinglibs"//' sourcecode/dbt-build-order.cmake` # (prepare for the move of the timinglibs repo earlier in the build order)
 1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "timing" "timinglibs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger repos to the build order)
 1. `dbt-build.sh` # (build the software)
