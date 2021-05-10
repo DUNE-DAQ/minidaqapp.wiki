@@ -58,8 +58,8 @@
             cd nwqueueadapters; git checkout d4a122d8; cd ..
             cd readout; git checkout ef2a464e; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
-            cd timinglibs; git checkout 77e0a5d3; cd ..
-            cd trigger; git checkout a59e1742; cd ..
+            cd timinglibs; git checkout 6b881bdd; cd ..
+            cd trigger; git checkout 3e554319; cd ..
             cd triggeralgs; git checkout ec1463b0; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
             cd minidaqapp; git checkout 28272009; cd ..
