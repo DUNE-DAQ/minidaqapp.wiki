@@ -80,10 +80,10 @@
 1. `dbt-setup-runtime-environment`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_3proc`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
 1. `./nanorc/nanorc/py <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
-   * e.g. `./nanorc/nanorc.py mdapp_3proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
-   * or, you can simply invoke `./nanorc/nanorc.py mdapp_3proc` itself and input the commands individually
+   * e.g. `./nanorc/nanorc.py mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
+   * or, you can simply invoke `./nanorc/nanorc.py mdapp_4proc` itself and input the commands individually
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
 1. Other nanorc-based configurations are available:
    1. two-processes
