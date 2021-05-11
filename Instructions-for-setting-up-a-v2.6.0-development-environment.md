@@ -123,6 +123,17 @@ When running with _nanorc_, metrics reports appear in the `info_*.json` files th
 
 _Returning soon..._
 
+### Temporary notes on testing the GeoID changes from multiple repositories
+
+Here are the branches that I know about:
+* dataformats eflumerf/GeoIDUpdatesV2
+* dfmessages eflumerf/GeoIDUpdates
+* dfmodules mroda/GeoIDv2
+* minidaqapp mroda/GeoIDv2
+* readout eflumerf/GeoIDUpdates
+* trigemu eflumerf/GeoIDUpdates
+* trigger eflumerf/GeoIDUpdates
+
 <!--
 Here are suggested steps for enabling TRACE debug statements:
 * `export TRACE_FILE=<MyTopDir>/log/<MyUserName>_dunedaq.trace`
