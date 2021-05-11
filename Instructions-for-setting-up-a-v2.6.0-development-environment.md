@@ -22,7 +22,7 @@
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
-            git clone https://github.com/DUNE-DAQ/dataformats.git -b roland-sipos/pdsframe
+            git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
@@ -51,7 +51,7 @@
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout 27886238; cd ..
-            cd dataformats; git checkout 6bbe381f; cd ..
+            cd dataformats; git checkout e53a1ce3; cd ..
             cd dfmessages; git checkout d794abc1; cd ..
             cd dfmodules; git checkout 250e49e6; cd ..
             cd ipm; git checkout 1bf0f5c3; cd ..
@@ -62,7 +62,7 @@
             cd trigger; git checkout 3e554319; cd ..
             cd triggeralgs; git checkout ec1463b0; cd ..
             cd trigemu; git checkout ac34ed37; cd ..
-            cd minidaqapp; git checkout 28272009; cd ..
+            cd minidaqapp; git checkout 17107991; cd ..
             cd ..
         fi
         ```
