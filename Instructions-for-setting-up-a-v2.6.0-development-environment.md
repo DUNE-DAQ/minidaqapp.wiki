@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-10-May-2021 - Work in progress (the following steps have been verified to work)
+11-May-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 9 and 11.ii.
 
