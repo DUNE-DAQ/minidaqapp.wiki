@@ -132,7 +132,7 @@ Here are the branches that I know about:
 * minidaqapp mroda/GeoIDv2
 * readout eflumerf/GeoIDUpdates
 * trigemu eflumerf/GeoIDUpdates
-* trigger eflumerf/GeoIDUpdates
+* trigger eflumerf:eflumerf/GeoIDUpdates
 
 <!--
 Here are suggested steps for enabling TRACE debug statements:
