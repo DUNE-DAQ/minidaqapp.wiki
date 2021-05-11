@@ -53,10 +53,10 @@
             cd appfwk; git checkout 27886238; cd ..
             cd dataformats; git checkout 6bbe381f; cd ..
             cd dfmessages; git checkout d794abc1; cd ..
-            cd dfmodules; git checkout b7516d4f; cd ..
+            cd dfmodules; git checkout 250e49e6; cd ..
             cd ipm; git checkout 1bf0f5c3; cd ..
             cd nwqueueadapters; git checkout d4a122d8; cd ..
-            cd readout; git checkout ef2a464e; cd ..
+            cd readout; git checkout e9fb51d5; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd timinglibs; git checkout 6b881bdd; cd ..
             cd trigger; git checkout 3e554319; cd ..
