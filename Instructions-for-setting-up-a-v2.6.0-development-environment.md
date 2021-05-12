@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-11-May-2021 - Work in progress (the following steps have been verified to work)
+12-May-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 9 and 11.ii.
 
@@ -51,18 +51,18 @@
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout 27886238; cd ..
-            cd dataformats; git checkout e53a1ce3; cd ..
-            cd dfmessages; git checkout d794abc1; cd ..
-            cd dfmodules; git checkout 250e49e6; cd ..
+            cd dataformats; git checkout cd9c732e; cd ..
+            cd dfmessages; git checkout 8f70b7a9; cd ..
+            cd dfmodules; git checkout f4e5ff89; cd ..
             cd ipm; git checkout 1bf0f5c3; cd ..
             cd nwqueueadapters; git checkout d4a122d8; cd ..
-            cd readout; git checkout e9fb51d5; cd ..
+            cd readout; git checkout a9cb7784; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd timinglibs; git checkout 6b881bdd; cd ..
-            cd trigger; git checkout 3e554319; cd ..
+            cd trigger; git checkout 97b9b69e; cd ..
             cd triggeralgs; git checkout ec1463b0; cd ..
-            cd trigemu; git checkout ac34ed37; cd ..
-            cd minidaqapp; git checkout 17107991; cd ..
+            cd trigemu; git checkout 3a2daebf; cd ..
+            cd minidaqapp; git checkout 9a8c98f7; cd ..
             cd ..
         fi
         ```
@@ -122,17 +122,6 @@ When running with _nanorc_, metrics reports appear in the `info_*.json` files th
 ### Steps to enable and view TRACE debug messages 
 
 _Returning soon..._
-
-### Temporary notes on testing the GeoID changes from multiple repositories
-
-Here are the branches that I know about:
-* dataformats eflumerf/GeoIDUpdatesV2
-* dfmessages eflumerf/GeoIDUpdates
-* dfmodules mroda/GeoIDv2
-* minidaqapp mroda/GeoIDv2
-* readout eflumerf/GeoIDUpdates
-* trigemu eflumerf/GeoIDUpdates
-* trigger eflumerf:eflumerf/GeoIDUpdates
 
 <!--
 Here are suggested steps for enabling TRACE debug statements:
