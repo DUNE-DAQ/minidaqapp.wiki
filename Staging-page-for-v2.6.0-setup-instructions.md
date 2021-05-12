@@ -47,8 +47,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout 27886238; cd ..
-            cd dataformats; git checkout e53a1ce3; cd ..
-            cd dfmessages; git checkout d794abc1; cd ..
+            cd dataformats; git checkout cd9c732e; cd ..
+            cd dfmessages; git checkout 8f70b7a9; cd ..
             cd dfmodules; git checkout 250e49e6; cd ..
             cd ipm; git checkout 1bf0f5c3; cd ..
             cd nwqueueadapters; git checkout d4a122d8; cd ..
@@ -121,8 +121,6 @@ _Returning soon..._
 ### Temporary notes on testing the GeoID changes from multiple repositories
 
 Here are the branches that I know about:
-* dataformats eflumerf/GeoIDUpdatesV2
-* dfmessages eflumerf/GeoIDUpdates
 * dfmodules mroda/GeoIDv2
 * minidaqapp mroda/GeoIDv2
 * readout eflumerf/GeoIDUpdates
