@@ -49,7 +49,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd appfwk; git checkout 27886238; cd ..
             cd dataformats; git checkout cd9c732e; cd ..
             cd dfmessages; git checkout 8f70b7a9; cd ..
-            cd dfmodules; git checkout 250e49e6; cd ..
+            cd dfmodules; git checkout f4e5ff89; cd ..
             cd ipm; git checkout 1bf0f5c3; cd ..
             cd nwqueueadapters; git checkout d4a122d8; cd ..
             cd readout; git checkout a9cb7784; cd ..
@@ -57,7 +57,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd timinglibs; git checkout 6b881bdd; cd ..
             cd triggeralgs; git checkout ec1463b0; cd ..
             cd trigemu; git checkout 3a2daebf; cd ..
-            cd minidaqapp; git checkout 17107991; cd ..
+            cd minidaqapp; git checkout 9a8c98f7; cd ..
             cd ..
         fi
         ```
@@ -117,12 +117,6 @@ When running with _nanorc_, metrics reports appear in the `info_*.json` files th
 ### Steps to enable and view TRACE debug messages 
 
 _Returning soon..._
-
-### Temporary notes on testing the GeoID changes from multiple repositories
-
-Here are the branches that I know about:
-* dfmodules mroda/GeoIDv2
-* minidaqapp mroda/GeoIDv2
 
 <!--
 Here are suggested steps for enabling TRACE debug statements:
