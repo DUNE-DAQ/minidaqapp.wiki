@@ -52,11 +52,11 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd dfmodules; git checkout 250e49e6; cd ..
             cd ipm; git checkout 1bf0f5c3; cd ..
             cd nwqueueadapters; git checkout d4a122d8; cd ..
-            cd readout; git checkout e9fb51d5; cd ..
+            cd readout; git checkout a9cb7784; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd timinglibs; git checkout 6b881bdd; cd ..
             cd triggeralgs; git checkout ec1463b0; cd ..
-            cd trigemu; git checkout ac34ed37; cd ..
+            cd trigemu; git checkout 3a2daebf; cd ..
             cd minidaqapp; git checkout 17107991; cd ..
             cd ..
         fi
@@ -123,9 +123,6 @@ _Returning soon..._
 Here are the branches that I know about:
 * dfmodules mroda/GeoIDv2
 * minidaqapp mroda/GeoIDv2
-* readout eflumerf/GeoIDUpdates
-* trigemu eflumerf/GeoIDUpdates
-* trigger eflumerf:eflumerf/GeoIDUpdates
 
 <!--
 Here are suggested steps for enabling TRACE debug statements:
