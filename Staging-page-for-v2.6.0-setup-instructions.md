@@ -55,6 +55,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd readout; git checkout a9cb7784; cd ..
             cd serialization; git checkout 8d48d3b8; cd ..
             cd timinglibs; git checkout 6b881bdd; cd ..
+            cd trigger; git checkout 97b9b69e; cd ..
             cd triggeralgs; git checkout ec1463b0; cd ..
             cd trigemu; git checkout 3a2daebf; cd ..
             cd minidaqapp; git checkout 9a8c98f7; cd ..
