@@ -1,6 +1,8 @@
 ### Instructions for setting up a v2.6.0 software area
 12-May-2021 - Work in progress (the following steps have been verified to work)
 
+For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI).
+
 &#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 9 and 11.ii.
 
 &#x1F53A;Also, Please Note&#x1F53A; that on 04-May, several repositories were added to these instructions, and steps 4 and 5 were added to include them in the build order.  (The commands in steps 3-7 should still be able to be copied from this page and pasted into your shell window...)
