@@ -53,7 +53,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd appfwk; git checkout 27886238; cd ..
+            cd appfwk; git checkout ebb400c6; cd ..
             cd dataformats; git checkout cd10a616; cd ..
             cd dfmessages; git checkout 4d75b3d1; cd ..
             cd dfmodules; git checkout f4e5ff89; cd ..
