@@ -29,6 +29,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/rcif.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
@@ -58,6 +59,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd dfmodules; git checkout f4e5ff89; cd ..
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
+            cd rcif; git checkout 934d31cf; cd ..
             cd readout; git checkout 40a63e2f; cd ..
             cd serialization; git checkout 22f69b76; cd ..
             cd timinglibs; git checkout  4643fca9; cd ..
