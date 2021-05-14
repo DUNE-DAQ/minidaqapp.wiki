@@ -54,7 +54,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout ebb400c6; cd ..
-            cd dataformats; git checkout cd10a616; cd ..
+            cd dataformats; git checkout d7ff7258; cd ..
             cd dfmessages; git checkout 4d75b3d1; cd ..
             cd dfmodules; git checkout f4e5ff89; cd ..
             cd ipm; git checkout 17d99a23; cd ..
@@ -63,7 +63,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd readout; git checkout 40a63e2f; cd ..
             cd serialization; git checkout 22f69b76; cd ..
             cd timinglibs; git checkout  4643fca9; cd ..
-            cd trigger; git checkout dfb0cb8a; cd ..
+            cd trigger; git checkout d1a3f94b; cd ..
             cd triggeralgs; git checkout aaead253; cd ..
             cd trigemu; git checkout e2a0df29; cd ..
             cd minidaqapp; git checkout ee78f002; cd ..
