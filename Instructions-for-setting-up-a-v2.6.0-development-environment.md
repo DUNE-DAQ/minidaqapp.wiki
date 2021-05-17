@@ -53,13 +53,13 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd appfwk; git checkout 69ccacb3; cd ..
+            cd appfwk; git checkout ebb400c6; cd ..
             cd dataformats; git checkout d7ff7258; cd ..
             cd dfmessages; git checkout 4d75b3d1; cd ..
             cd dfmodules; git checkout 156f921c; cd ..
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
-            cd rcif; git checkout 7bc08f4f; cd ..
+            cd rcif; git checkout 934d31cf; cd ..
             cd readout; git checkout 40a63e2f; cd ..
             cd serialization; git checkout 22f69b76; cd ..
             cd timinglibs; git checkout fe1aab52; cd ..
