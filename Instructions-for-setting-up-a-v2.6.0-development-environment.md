@@ -119,6 +119,12 @@ where
 To see the list of available command-line options to the script use
    * `python3 <path>/hdf5_dump.py -h`
 
+
+### Dumping the binary content of a certain block from HDF5 file
+```bash
+h5dump-shared -d TriggerRecord00001/TPC/APA000/Link00 -bLE -o old.bin swtest_run000500_0000_eflumerf_20210512T133557.hdf5 
+```
+
 ### Description of available metrics
 
 When running with _nanorc_, metrics reports appear in the `info_*.json` files that are produced (e.g. `info_dataflow_<portno>.json`).
