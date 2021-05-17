@@ -54,13 +54,13 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout ebb400c6; cd ..
-            cd dataformats; git checkout d7ff7258; cd ..
-            cd dfmessages; git checkout 4d75b3d1; cd ..
-            cd dfmodules; git checkout 156f921c; cd ..
+            cd dataformats; git checkout 4591fe84; cd ..
+            cd dfmessages; git checkout ce10c0a1; cd ..
+            cd dfmodules; git checkout 26d9b358; cd ..
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
             cd rcif; git checkout 934d31cf; cd ..
-            cd readout; git checkout 40a63e2f; cd ..
+            cd readout; git checkout ae5e2623; cd ..
             cd serialization; git checkout 22f69b76; cd ..
             cd timinglibs; git checkout 734baeaf; cd ..
             cd trigger; git checkout e2c59c53; cd ..
