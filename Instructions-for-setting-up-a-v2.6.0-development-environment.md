@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-14-May-2021 - Work in progress (the following steps have been verified to work)
+16-May-2021 - Work in progress (the following steps have been verified to work)
 
 For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI). And, here are links to testing pages from previous releases: [v2.4.0 spreadsheet](https://docs.google.com/spreadsheets/d/1MyG_ZpHe1fNnICCN-7uIvo7mY9mTH9diT4Roh0HYJnY/edit#gid=0), [v2.2.0 and v2.4.0 Wiki page](https://github.com/DUNE-DAQ/minidaqapp/wiki/Reminders-about-tests-that-we-want-to-run)
 
@@ -53,16 +53,16 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd appfwk; git checkout ebb400c6; cd ..
+            cd appfwk; git checkout 69ccacb3; cd ..
             cd dataformats; git checkout d7ff7258; cd ..
             cd dfmessages; git checkout 4d75b3d1; cd ..
-            cd dfmodules; git checkout f4e5ff89; cd ..
+            cd dfmodules; git checkout 156f921c; cd ..
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
-            cd rcif; git checkout 934d31cf; cd ..
+            cd rcif; git checkout 7bc08f4f; cd ..
             cd readout; git checkout 40a63e2f; cd ..
             cd serialization; git checkout 22f69b76; cd ..
-            cd timinglibs; git checkout  4643fca9; cd ..
+            cd timinglibs; git checkout fe1aab52; cd ..
             cd trigger; git checkout d1a3f94b; cd ..
             cd triggeralgs; git checkout aaead253; cd ..
             cd trigemu; git checkout e2a0df29; cd ..
