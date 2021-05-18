@@ -25,6 +25,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             git clone https://github.com/DUNE-DAQ/rcif.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b master
@@ -55,6 +56,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd rcif; git checkout 934d31cf; cd ..
             cd readout; git checkout ae5e2623; cd ..
             cd serialization; git checkout 22f69b76; cd ..
+            cd timing; git checkout 2cc7e023; cd ..
             cd timinglibs; git checkout 734baeaf; cd ..
             cd trigger; git checkout e2c59c53; cd ..
             cd triggeralgs; git checkout aaead253; cd ..
