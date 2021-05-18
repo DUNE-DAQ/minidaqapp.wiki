@@ -122,7 +122,11 @@ To see the list of available command-line options to the script use
 
 ### Dumping the binary content of a certain block from HDF5 file
 To do that, there is a dedicated script that creates a binary file: `h5dump-shared`.
-It requires as an input the key of the block we need to dump (option `-d`). 
+It requires as an input:
+ * the path of the block we need to dump - `-d`
+ * The output binary file name - `-o`
+ * the HDF5 file to be dumped 
+ 
 An example is:
 ```bash
 h5dump-shared -d TriggerRecord00001/TPC/APA000/Link00 -bLE -o old.bin swtest_run000500_0000_eflumerf_20210512T133557.hdf5 
