@@ -1,8 +1,7 @@
 ### **DRAFT** - Instructions for setting up a v2.6.0 software area
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.6.0 development environment]] for the official instructions.
 
-1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
-   * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
+1. create a new software area using the [instructions for dunedaq-v2.5.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`, `setup_dbt dunedaq-v2.5.0`, `dbt-create.sh dunedaq-v2.5.0 <work_dir>`, `cd <work_dir>`)
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
@@ -67,7 +66,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. clone a copy of the _nanorc_ repository
     ```
     git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1
-    dbt-setup-build-environment
+    dbt-workarea-env
     pip install -r nanorc/requirements.txt
     ```
     <details for np04> In `np04` machines, we have to setup a proxy or the installation of nanorc fails. Before inalling nanorc via pip just call `export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128`. If you want to run nanorc in the same window, the proxy has to be disabled. 
@@ -75,7 +74,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. `sed -i 's/"timing" "timinglibs"//' sourcecode/dbt-build-order.cmake` # (prepare for the move of the timinglibs repo earlier in the build order)
 1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "timing" "timinglibs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger repos to the build order)
 1. `dbt-build.sh` # (build the software)
-1. `dbt-setup-runtime-environment`
+1. `dbt-workarea-env --refresh`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
