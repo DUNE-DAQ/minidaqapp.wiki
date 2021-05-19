@@ -1,14 +1,11 @@
 ### Instructions for setting up a v2.6.0 software area
-17-May-2021 - Work in progress (the following steps have been verified to work)
+18-May-2021 - Work in progress (the following steps have been verified to work)
 
 For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI). And, here are links to testing pages from previous releases: [v2.4.0 spreadsheet](https://docs.google.com/spreadsheets/d/1MyG_ZpHe1fNnICCN-7uIvo7mY9mTH9diT4Roh0HYJnY/edit#gid=0), [v2.2.0 and v2.4.0 Wiki page](https://github.com/DUNE-DAQ/minidaqapp/wiki/Reminders-about-tests-that-we-want-to-run)
 
-&#x1F53A;Please Note&#x1F53A; that on 30-Apr, the `nanorc/mdapp_multiproc_gen.py` script was renamed to `nanorc/mdapp_multiru_gen.py`.  This affects the commands that you run in steps 9 and 11.ii.
+&#x1F53A;Please Note&#x1F53A; that late on 18-May, these instructions were updated to be based on release 2.5.0.  This affect a number of things, but most noticeably the hints in Step 1.  Please take time to read through them.
 
-&#x1F53A;Also, Please Note&#x1F53A; that on 04-May, several repositories were added to these instructions, and steps 4 and 5 were added to include them in the build order.  (The commands in steps 3-7 should still be able to be copied from this page and pasted into your shell window...)
-
-1. create a new software area using the [instructions for dunedaq-v2.4.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source daq-buildtools/dbt-setup-env.sh`, `dbt-create.sh dunedaq-v2.4.0 <work_dir>`, `cd <work_dir>`)
-   * &#x1F53A;Please Note&#x1F53A; that you should update the version of any existing daq-buildtools cloned area to tag dunedaq-v2.4.0
+1. create a new software area using the [instructions for dunedaq-v2.5.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools/Compiling-and-running/) (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`, `setup_dbt dunedaq-v2.5.0`, `dbt-create.sh dunedaq-v2.5.0 <work_dir>`, `cd <work_dir>`)
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
@@ -27,11 +24,13 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/rcif.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b master
@@ -57,31 +56,31 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd dataformats; git checkout 4591fe84; cd ..
             cd dfmessages; git checkout ce10c0a1; cd ..
             cd dfmodules; git checkout 26d9b358; cd ..
+            cd flxlibs; git checkout 53e346fd; cd ..
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
             cd rcif; git checkout 934d31cf; cd ..
             cd readout; git checkout ae5e2623; cd ..
             cd serialization; git checkout 22f69b76; cd ..
+            cd timing; git checkout 2cc7e023; cd ..
             cd timinglibs; git checkout 734baeaf; cd ..
             cd trigger; git checkout e2c59c53; cd ..
             cd triggeralgs; git checkout aaead253; cd ..
             cd trigemu; git checkout e2a0df29; cd ..
-            cd minidaqapp; git checkout ee78f002; cd ..
+            cd minidaqapp; git checkout a70be4f4; cd ..
             cd ..
         fi
         ```
 1. clone a copy of the _nanorc_ repository
     ```
     git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1
-    dbt-setup-build-environment
+    dbt-workarea-env
     pip install -r nanorc/requirements.txt
     ```
     <details for np04> In `np04` machines, we have to setup a proxy or the installation of nanorc fails. Before inalling nanorc via pip just call `export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128`. If you want to run nanorc in the same window, the proxy has to be disabled. 
     </details for np04>
-1. `sed -i 's/"timing" "timinglibs"//' sourcecode/dbt-build-order.cmake` # (prepare for the move of the timinglibs repo earlier in the build order)
-1. `sed -i 's/"trigemu" "influxopmon"/"trigemu" "triggeralgs" "timing" "timinglibs" "trigger" "influxopmon"/' sourcecode/dbt-build-order.cmake` # (add the triggeralgs and trigger repos to the build order)
 1. `dbt-build.sh` # (build the software)
-1. `dbt-setup-runtime-environment`
+1. `dbt-workarea-env --refresh`
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
@@ -102,10 +101,11 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
       * commands are `init, conf, start, resume, pause, stop, scrap`; `<ctrl-d>` to exit
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
-   * `source <path>/daq-buildtools/dbt-setup-env.sh`
-   * `dbt-setup-build-environment`
-   * `dbt-build.sh` (if you've changed the code and need to re-build)
-   * `dbt-setup-runtime-environment`
+   * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
+   * `setup_dbt dunedaq-v2.5.0`
+   * `dbt-workarea-env`
+   * `dbt-build.sh --install`
+   * `dbt-workarea-env --refresh`
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
