@@ -20,6 +20,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/rcif.git -b develop
@@ -51,6 +52,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd dataformats; git checkout 4591fe84; cd ..
             cd dfmessages; git checkout ce10c0a1; cd ..
             cd dfmodules; git checkout 26d9b358; cd ..
+            cd flxlibs; git checkout 53e346fd; cd ..
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
             cd rcif; git checkout 934d31cf; cd ..
