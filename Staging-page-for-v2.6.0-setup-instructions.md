@@ -63,7 +63,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd trigger; git checkout e2c59c53; cd ..
             cd triggeralgs; git checkout aaead253; cd ..
             cd trigemu; git checkout e2a0df29; cd ..
-            cd minidaqapp; git checkout ee78f002; cd ..
+            cd minidaqapp; git checkout a70be4f4; cd ..
             cd ..
         fi
         ```
