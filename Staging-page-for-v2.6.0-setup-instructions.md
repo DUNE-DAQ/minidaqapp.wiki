@@ -97,10 +97,11 @@ Warning: this page does not contain the official instructions.  Instead, it is a
       * commands are `init, conf, start, resume, pause, stop, scrap`; `<ctrl-d>` to exit
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
-   * `source <path>/daq-buildtools/dbt-setup-env.sh`
-   * `dbt-setup-build-environment`
-   * `dbt-build.sh` (if you've changed the code and need to re-build)
-   * `dbt-setup-runtime-environment`
+   * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
+   * `setup_dbt dunedaq-v2.5.0`
+   * `dbt-workarea-env`
+   * `dbt-build.sh --install`
+   * `dbt-workarea-env --refresh`
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
