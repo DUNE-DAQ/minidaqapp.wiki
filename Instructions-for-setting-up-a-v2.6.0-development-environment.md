@@ -57,7 +57,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
             cd readout; git checkout ae5e2623; cd ..
-            cd serialization; git checkout 22f69b76; cd ..
+            cd serialization; git checkout b3550d17; cd ..
             cd timing; git checkout 2cc7e023; cd ..
             cd timinglibs; git checkout 734baeaf; cd ..
             cd trigger; git checkout e2c59c53; cd ..
