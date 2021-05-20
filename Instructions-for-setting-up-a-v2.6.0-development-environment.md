@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-18-May-2021 - Work in progress (the following steps have been verified to work)
+20-May-2021 - Work in progress (the following steps have been verified to work)
 
 For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI). And, here are links to testing pages from previous releases: [v2.4.0 spreadsheet](https://docs.google.com/spreadsheets/d/1MyG_ZpHe1fNnICCN-7uIvo7mY9mTH9diT4Roh0HYJnY/edit#gid=0), [v2.2.0 and v2.4.0 Wiki page](https://github.com/DUNE-DAQ/minidaqapp/wiki/Reminders-about-tests-that-we-want-to-run)
 
@@ -20,14 +20,12 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
-            git clone https://github.com/DUNE-DAQ/rcif.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
@@ -52,14 +50,12 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd appfwk; git checkout ebb400c6; cd ..
             cd dataformats; git checkout 4591fe84; cd ..
             cd dfmessages; git checkout ce10c0a1; cd ..
             cd dfmodules; git checkout 26d9b358; cd ..
             cd flxlibs; git checkout 53e346fd; cd ..
             cd ipm; git checkout 17d99a23; cd ..
             cd nwqueueadapters; git checkout d13f14aa; cd ..
-            cd rcif; git checkout 934d31cf; cd ..
             cd readout; git checkout ae5e2623; cd ..
             cd serialization; git checkout 22f69b76; cd ..
             cd timing; git checkout 2cc7e023; cd ..
