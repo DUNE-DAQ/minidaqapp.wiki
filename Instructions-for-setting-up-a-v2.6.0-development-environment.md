@@ -52,7 +52,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             # finally, do the desired checkouts
             cd dataformats; git checkout 4591fe84; cd ..
             cd dfmessages; git checkout ce10c0a1; cd ..
-            cd dfmodules; git checkout 26d9b358; cd ..
+            cd dfmodules; git checkout f9013cd7; cd ..
             cd flxlibs; git checkout 53e346fd; cd ..
             cd ipm; git checkout v2.1.0; cd ..
             cd nwqueueadapters; git checkout v1.3.0; cd ..
