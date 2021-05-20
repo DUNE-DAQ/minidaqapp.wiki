@@ -54,16 +54,10 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd dfmessages; git checkout ce10c0a1; cd ..
             cd dfmodules; git checkout f9013cd7; cd ..
             cd flxlibs; git checkout 53e346fd; cd ..
-            cd ipm; git checkout v2.1.0; cd ..
-            cd nwqueueadapters; git checkout v1.3.0; cd ..
             cd readout; git checkout ae5e2623; cd ..
-            cd serialization; git checkout v1.2.1; cd ..
             cd timing; git checkout 2cc7e023; cd ..
             cd timinglibs; git checkout 734baeaf; cd ..
-            cd trigger; git checkout v1.0.0; cd ..
-            cd triggeralgs; git checkout v0.2.1; cd ..
-            cd trigemu; git checkout v2.2.0; cd ..
-            cd minidaqapp; git checkout a70be4f4; cd ..
+            cd minidaqapp; git checkout a7f238a3; cd ..
             cd ..
         fi
         ```
