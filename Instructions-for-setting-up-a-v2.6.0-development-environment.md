@@ -5,7 +5,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
 
 &#x1F53A;Please Note&#x1F53A; that late on 18-May, these instructions were updated to be based on release 2.5.0.  This affect a number of things, but most noticeably the hints in Step 1.  Please take time to read through them.
 
-1. create a new software area using the &lt;instructions for dunedaq-v2.5.0&gt; (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`, `setup_dbt dunedaq-v2.5.0`, `dbt-create.sh dunedaq-v2.5.0 <work_dir>`, `cd <work_dir>`)
+1. create a new software area using the [instructions for dunedaq-v2.5.0(https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`, `setup_dbt dunedaq-v2.5.0`, `dbt-create.sh dunedaq-v2.5.0 <work_dir>`, `cd <work_dir>`)
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
@@ -24,15 +24,15 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.0
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.0
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
-            git clone https://github.com/DUNE-DAQ/serialization.git -b develop
+            git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.1
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b master
-            git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.0
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.1
+            git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.2.0
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -54,15 +54,15 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd dfmessages; git checkout ce10c0a1; cd ..
             cd dfmodules; git checkout 26d9b358; cd ..
             cd flxlibs; git checkout 53e346fd; cd ..
-            cd ipm; git checkout 17d99a23; cd ..
-            cd nwqueueadapters; git checkout d13f14aa; cd ..
+            cd ipm; git checkout v2.1.0; cd ..
+            cd nwqueueadapters; git checkout v1.3.0; cd ..
             cd readout; git checkout ae5e2623; cd ..
-            cd serialization; git checkout b3550d17; cd ..
+            cd serialization; git checkout v1.2.1; cd ..
             cd timing; git checkout 2cc7e023; cd ..
             cd timinglibs; git checkout 734baeaf; cd ..
-            cd trigger; git checkout e2c59c53; cd ..
-            cd triggeralgs; git checkout aaead253; cd ..
-            cd trigemu; git checkout e2a0df29; cd ..
+            cd trigger; git checkout v1.0.0; cd ..
+            cd triggeralgs; git checkout v0.2.1; cd ..
+            cd trigemu; git checkout v2.2.0; cd ..
             cd minidaqapp; git checkout a70be4f4; cd ..
             cd ..
         fi
