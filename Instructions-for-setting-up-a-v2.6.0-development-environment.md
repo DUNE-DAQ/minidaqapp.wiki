@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-21-May-2021 - Work in progress (the following steps have been verified to work)
+22-May-2021 - Work in progress (the following steps have been verified to work)
 
 For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI). And, here are links to testing pages from previous releases: [v2.4.0 spreadsheet](https://docs.google.com/spreadsheets/d/1MyG_ZpHe1fNnICCN-7uIvo7mY9mTH9diT4Roh0HYJnY/edit#gid=0), [v2.2.0 and v2.4.0 Wiki page](https://github.com/DUNE-DAQ/minidaqapp/wiki/Reminders-about-tests-that-we-want-to-run)
 
@@ -25,7 +25,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.0
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.1
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
@@ -52,13 +52,14 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             # finally, do the desired checkouts
             cd dataformats; git checkout 9e9d50ea; cd ..
             cd dfmessages; git checkout 4bdac092; cd ..
-            cd dfmodules; git checkout f9013cd7; cd ..
+            cd dfmodules; git checkout c0f9f13a; cd ..
             cd flxlibs; git checkout 53e346fd; cd ..
             cd ipm; git checkout f96117b6; cd ..
+            cd nwqueueadapters; git checkout 855e87ab; cd ..
             cd readout; git checkout ae5e2623; cd ..
-            cd timing; git checkout 2cc7e023; cd ..
-            cd timinglibs; git checkout 734baeaf; cd ..
-            cd minidaqapp; git checkout a7f238a3; cd ..
+            cd timing; git checkout 7aae9fec; cd ..
+            cd timinglibs; git checkout 1a2c9875; cd ..
+            cd minidaqapp; git checkout 063c36f4; cd ..
             cd ..
         fi
         ```
