@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-22-May-2021 - Work in progress (the following steps have been verified to work)
+24-May-2021 - Work in progress (the following steps have been verified to work)
 
 For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI). And, here is a link to an initial test result spreadsheet: [v2.6.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=0).
 
@@ -30,15 +30,15 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.1
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.1
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
-            git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.1
+            git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.0
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.1
-            git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.2.0
+            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.1
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
+            git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -56,15 +56,14 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dataformats; git checkout 9e9d50ea; cd ..
+            cd dataformats; git checkout d9f9bdfa; cd ..
             cd dfmessages; git checkout 4bdac092; cd ..
-            cd dfmodules; git checkout c0f9f13a; cd ..
+            cd dfmodules; git checkout 0da3f8cb; cd ..
             cd flxlibs; git checkout 53e346fd; cd ..
-            cd ipm; git checkout f96117b6; cd ..
-            cd nwqueueadapters; git checkout 855e87ab; cd ..
             cd readout; git checkout ae5e2623; cd ..
-            cd timing; git checkout 7aae9fec; cd ..
-            cd timinglibs; git checkout 1a2c9875; cd ..
+            cd timing; git checkout fb1bc8d1; cd ..
+            cd timinglibs; git checkout 5c272d7b; cd ..
+            cd trigemu; git checkout abb3d651; cd ..
             cd minidaqapp; git checkout 063c36f4; cd ..
             cd ..
         fi
