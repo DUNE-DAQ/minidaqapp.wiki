@@ -86,7 +86,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_4proc` itself and input the commands individually
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
 1. Other nanorc-based configurations are available:
-   1. two-processes
+   1. two-processes &#x1F53A;Currently broken, please don't use&#x1F53A;
       * `python -m minidaqapp.nanorc.mdapp_gen <options> mdapp_2proc`
       * `./nanorc/nanorc.py mdapp_2proc ...`
    1. multiple readout processes
