@@ -48,11 +48,11 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             # finally, do the desired checkouts
             cd dataformats; git checkout d9f9bdfa; cd ..
             cd dfmessages; git checkout 4bdac092; cd ..
-            cd dfmodules; git checkout c0f9f13a; cd ..
+            cd dfmodules; git checkout 0da3f8cb; cd ..
             cd flxlibs; git checkout 53e346fd; cd ..
             cd readout; git checkout ae5e2623; cd ..
             cd timing; git checkout fb1bc8d1; cd ..
-            cd timinglibs; git checkout 1a2c9875; cd ..
+            cd timinglibs; git checkout 5c272d7b; cd ..
             cd trigemu; git checkout abb3d651; cd ..
             cd minidaqapp; git checkout 063c36f4; cd ..
             cd ..
