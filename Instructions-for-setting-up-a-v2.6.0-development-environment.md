@@ -37,9 +37,9 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.1
+            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.2
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
-            git clone https://github.com/DUNE-DAQ/trigemu.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -64,7 +64,6 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd readout; git checkout ae5e2623; cd ..
             cd timing; git checkout dede44df; cd ..
             cd timinglibs; git checkout 5c272d7b; cd ..
-            cd trigemu; git checkout abb3d651; cd ..
             cd minidaqapp; git checkout 063c36f4; cd ..
             cd ..
         fi
