@@ -65,8 +65,8 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd dfmodules; git checkout abc84af0; cd ..
             cd flxlibs; git checkout e155c019; cd ..
             cd readout; git checkout ae5e2623; cd ..
-            cd timing; git checkout dede44df; cd ..
-            cd timinglibs; git checkout 5c272d7b; cd ..
+            cd timing; git checkout 8577c53a; cd ..
+            cd timinglibs; git checkout cbcd87ae; cd ..
             cd minidaqapp; git checkout 063c36f4; cd ..
             cd ..
         fi
@@ -88,17 +88,10 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
    * e.g. `./nanorc/nanorc.py mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `./nanorc/nanorc.py mdapp_4proc` itself and input the commands individually
    * &#x1F538;Please Note&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
-1. Other nanorc-based configurations are available:
-   1. two-processes &#x1F53A;Currently broken, please don't use&#x1F53A;
-      * `python -m minidaqapp.nanorc.mdapp_gen <options> mdapp_2proc`
-      * `./nanorc/nanorc.py mdapp_2proc ...`
+1. You can generate a configuration with multiple readout processes by adding "--host-run" command-line options:
    1. multiple readout processes
       * `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
       * `./nanorc/nanorc.py mdapp_Nproc ...`
-1. There is also a configuration available for use with the stdin command facility
-   * `python -m minidaqapp.fake_app_confgen -d ./frames.bin -o '.' my_minidaq_config.json`
-   * `daq_application --name mdapp_test -c stdin://./my_minidaq_config.json`
-      * commands are `init, conf, start, resume, pause, stop, scrap`; `<ctrl-d>` to exit
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
    * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
