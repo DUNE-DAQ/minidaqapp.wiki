@@ -26,13 +26,16 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.3.0
             git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.4.0
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.1
+            git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.2
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.1
+            git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.2.1
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
