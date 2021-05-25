@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-24-May-2021 - Work in progress (the following steps have been verified to work)
+25-May-2021 - Work in progress (the following steps have been verified to work)
 
 For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI). And, here is a link to an initial test result spreadsheet: [v2.6.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=0).
 
@@ -57,13 +57,12 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd daq-cmake; git checkout v1.4.0; cd ..
             cd dataformats; git checkout d9f9bdfa; cd ..
             cd dfmessages; git checkout 4bdac092; cd ..
             cd dfmodules; git checkout abc84af0; cd ..
             cd flxlibs; git checkout e155c019; cd ..
             cd readout; git checkout ae5e2623; cd ..
-            cd timing; git checkout fb1bc8d1; cd ..
+            cd timing; git checkout dede44df; cd ..
             cd timinglibs; git checkout 5c272d7b; cd ..
             cd trigemu; git checkout abb3d651; cd ..
             cd minidaqapp; git checkout 063c36f4; cd ..
