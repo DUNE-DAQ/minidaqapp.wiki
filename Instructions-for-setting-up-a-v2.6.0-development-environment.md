@@ -1,5 +1,7 @@
 ### Instructions for setting up a v2.6.0 software area
-25-May-2021 - Work in progress (the following steps have been verified to work)
+26-May-2021 - Work in progress (the following steps have been verified to work)
+
+&#x1F53A;Please Note&#x1F53A; that on 26-May, these instructions are undergoing changes to keep up with the latest commits in various packages.  For example, they currently contain feature branches in the _trigger_ and _minidaqapp_ repos to get the latest changes for different front-end readout types.
 
 For reference, repo tags for the v2.6.0 release are being collected [here](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI). And, here is a link to an initial test result spreadsheet: [v2.6.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=0).
 
@@ -8,8 +10,6 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
 [v2.4.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1MyG_ZpHe1fNnICCN-7uIvo7mY9mTH9diT4Roh0HYJnY/edit#gid=0), [v2.2.0 and v2.4.0 Wiki page](https://github.com/DUNE-DAQ/minidaqapp/wiki/Reminders-about-tests-that-we-want-to-run)
 
 </details>
-
-&#x1F53A;Please Note&#x1F53A; that late on 18-May, these instructions were updated to be based on release 2.5.0.  This affects a number of things, but most noticeably the hints in Step 1.  Please take time to read through them.
 
 1. create a new software area using the [instructions for dunedaq-v2.5.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`, `setup_dbt dunedaq-v2.5.0`, `dbt-create.sh dunedaq-v2.5.0 <work_dir>`, `cd <work_dir>`)
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.  &#x1F538;Note&#x1F538; that as of 24-May, some packages have started to commit v2.8.0-related changes to their _develop_ branch, so the use of the commit hashes in step 2.ii is recommended.
@@ -40,10 +40,10 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.2
+            git clone https://github.com/DUNE-DAQ/trigger.git -b floriangroetschla/configurable_geoid
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
             git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b floriangroetschla/frontend_types
             cd ..
         fi
         ```
@@ -63,11 +63,11 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd dataformats; git checkout d9f9bdfa; cd ..
             cd dfmessages; git checkout 4bdac092; cd ..
             cd dfmodules; git checkout abc84af0; cd ..
-            cd flxlibs; git checkout e155c019; cd ..
-            cd readout; git checkout ae5e2623; cd ..
-            cd timing; git checkout 8577c53a; cd ..
-            cd timinglibs; git checkout cbcd87ae; cd ..
-            cd minidaqapp; git checkout 063c36f4; cd ..
+            cd flxlibs; git checkout 6611670f; cd ..
+            cd readout; git checkout 7bd21f41; cd ..
+            cd timing; git checkout 0b38b827; cd ..
+            cd timinglibs; git checkout 34e07612; cd ..
+            cd minidaqapp; git checkout 84adabaf; cd ..
             cd ..
         fi
         ```
