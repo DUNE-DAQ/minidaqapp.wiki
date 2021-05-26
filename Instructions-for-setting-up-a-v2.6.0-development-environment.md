@@ -62,9 +62,9 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             # finally, do the desired checkouts
             cd dataformats; git checkout d9f9bdfa; cd ..
             cd dfmessages; git checkout 4bdac092; cd ..
-            cd dfmodules; git checkout abc84af0; cd ..
+            cd dfmodules; git checkout 5aa89aab; cd ..
             cd flxlibs; git checkout 6611670f; cd ..
-            cd readout; git checkout 7bd21f41; cd ..
+            cd readout; git checkout 5f21f6af; cd ..
             cd timing; git checkout 0b38b827; cd ..
             cd timinglibs; git checkout 34e07612; cd ..
             cd minidaqapp; git checkout 84adabaf; cd ..
