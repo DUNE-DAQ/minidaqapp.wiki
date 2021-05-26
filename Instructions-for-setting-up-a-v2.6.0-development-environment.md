@@ -80,7 +80,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
     <details for np04> In `np04` machines, we have to setup a proxy or the installation of nanorc fails. Before inalling nanorc via pip just call `export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128`. If you want to run nanorc in the same window, the proxy has to be disabled. 
     </details for np04>
 1. `dbt-build.sh` # (build the software)
-1. `dbt-workarea-env --refresh`
+1. `dbt-workarea-env --refresh` **Note: this is not supposed to be required - Alessandro**.
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
@@ -97,8 +97,8 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
    * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
    * `setup_dbt dunedaq-v2.5.0`
    * `dbt-workarea-env`
-   * `dbt-build.sh --install`
-   * `dbt-workarea-env --refresh`
+   * `dbt-build.sh --install` **Note: --install is superflous - Alessandro**.
+   * `dbt-workarea-env --refresh` **Note: this is not supposed to be required - Alessandro**.
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
