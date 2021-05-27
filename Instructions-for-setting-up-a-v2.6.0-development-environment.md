@@ -43,7 +43,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/trigger.git -b floriangroetschla/configurable_geoid
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
             git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b floriangroetschla/frontend_types
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
         ```
@@ -66,7 +66,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd readout; git checkout 63cbf29f6; cd ..
             cd timing; git checkout c3ca6074; cd ..
             cd timinglibs; git checkout 06485b01; cd ..
-            cd minidaqapp; git checkout 3f7280fd; cd ..
+            cd minidaqapp; git checkout 9e2bee51; cd ..
             cd ..
         fi
         ```
