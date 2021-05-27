@@ -11,7 +11,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
 
 </details>
 
-1. create a new software area using the [instructions for dunedaq-v2.5.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`, `setup_dbt dunedaq-v2.5.0`, `dbt-create.sh dunedaq-v2.5.0 <work_dir>`, `cd <work_dir>`)
+1. create a new software area using the [instructions for dunedaq-v2.5.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.5.0`; `dbt-create.sh dunedaq-v2.5.0 <work_dir>`; `cd <work_dir>`)
 1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.  &#x1F538;Note&#x1F538; that as of 24-May, some packages have started to commit v2.8.0-related changes to their _develop_ branch, so the use of the commit hashes in step 2.ii is recommended.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
