@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-26-May-2021 - Work in progress (the following steps have been verified to work)
+27-May-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that on 26-May, these instructions are undergoing changes to keep up with the latest commits in various packages.  For example, they currently contain feature branches in the _trigger_ and _minidaqapp_ repos to get the latest changes for different front-end readout types.
 
@@ -32,7 +32,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.1
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.2
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.1
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.2.1
@@ -64,6 +64,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd dfmessages; git checkout 4bdac092; cd ..
             cd dfmodules; git checkout 5aa89aab; cd ..
             cd flxlibs; git checkout 6611670f; cd ..
+            cd ipm; git checkout b9d92512; cd ..
             cd readout; git checkout 5f21f6af; cd ..
             cd timing; git checkout 2ecc4cff; cd ..
             cd timinglibs; git checkout e7db7899; cd ..
