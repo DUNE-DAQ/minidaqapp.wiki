@@ -66,8 +66,8 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd flxlibs; git checkout 6611670f; cd ..
             cd ipm; git checkout b9d92512; cd ..
             cd readout; git checkout 5f21f6af; cd ..
-            cd timing; git checkout 2ecc4cff; cd ..
-            cd timinglibs; git checkout e7db7899; cd ..
+            cd timing; git checkout 4b537f84; cd ..
+            cd timinglibs; git checkout ad0cda6a; cd ..
             cd minidaqapp; git checkout 84adabaf; cd ..
             cd ..
         fi
