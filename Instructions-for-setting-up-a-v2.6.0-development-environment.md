@@ -66,7 +66,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd readout; git checkout 63cbf29f6; cd ..
             cd timing; git checkout c3ca6074; cd ..
             cd timinglibs; git checkout 06485b01; cd ..
-            cd minidaqapp; git checkout 9e2bee51; cd ..
+            cd minidaqapp; git checkout 388c172c; cd ..
             cd ..
         fi
         ```
