@@ -28,11 +28,11 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.3.0
             git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.4.0
-            git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.1.0
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.2
             git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.2
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.1
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.2.1
@@ -60,14 +60,12 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dataformats; git checkout d9f9bdfa; cd ..
             cd dfmessages; git checkout 4bdac092; cd ..
             cd dfmodules; git checkout 5aa89aab; cd ..
             cd flxlibs; git checkout 6611670f; cd ..
-            cd ipm; git checkout b9d92512; cd ..
-            cd readout; git checkout 5f21f6af; cd ..
-            cd timing; git checkout 4b537f84; cd ..
-            cd timinglibs; git checkout ad0cda6a; cd ..
+            cd readout; git checkout 63cbf29f6; cd ..
+            cd timing; git checkout c3ca6074; cd ..
+            cd timinglibs; git checkout 06485b01; cd ..
             cd minidaqapp; git checkout 84adabaf; cd ..
             cd ..
         fi
