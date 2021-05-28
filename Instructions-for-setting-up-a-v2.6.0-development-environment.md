@@ -27,10 +27,10 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.4.0
+            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
             git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b v2.1.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.1.0
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.2
             git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.2
@@ -39,11 +39,11 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/late_timesync_warning
             git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.4
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
             git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b kbiery/RemoveStaleScripts
             cd ..
         fi
         ```
@@ -60,13 +60,10 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dfmessages; git checkout 4bdac092; cd ..
-            cd dfmodules; git checkout 5aa89aab; cd ..
-            cd flxlibs; git checkout 6611670f; cd ..
-            cd readout; git checkout 63cbf29f6; cd ..
+            cd daq-cmake; git checkout c458e09d; cd ..
+            cd flxlibs; git checkout 86f8cd22; cd ..
+            cd readout; git checkout 63cbf29f; cd ..
             cd timing; git checkout b3353ba7; cd ..
-            cd timinglibs; git checkout 06485b01; cd ..
-            cd minidaqapp; git checkout 388c172c; cd ..
             cd ..
         fi
         ```
