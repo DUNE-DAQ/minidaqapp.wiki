@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-27-May-2021 - Work in progress (the following steps have been verified to work)
+28-May-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that on 26-May, these instructions are undergoing changes to keep up with the latest commits in various packages.  For example, they currently contain feature branches in the _trigger_ and _minidaqapp_ repos to get the latest changes for different front-end readout types.
 
@@ -27,19 +27,19 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
+            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.4.1
             git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.1.0
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b v2.1.0
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b v1.1.0
             git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.2
             git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.2
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.1
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.2.1
-            git clone https://github.com/DUNE-DAQ/readout.git -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b v1.3.0
             git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
-            git clone https://github.com/DUNE-DAQ/timing.git -b develop
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/late_timesync_warning
+            git clone https://github.com/DUNE-DAQ/timing.git -b v5.4.1
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b v1.1.0
             git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.4
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
             git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
@@ -48,6 +48,10 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
         fi
         ```
     1. check out specific commits (has directory checking; can all be copy/pasted)
+        ```
+        none, at this time
+        ```
+<!--
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
@@ -67,6 +71,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             cd ..
         fi
         ```
+-->
 1. clone a copy of the _nanorc_ repository
     ```
     git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1
