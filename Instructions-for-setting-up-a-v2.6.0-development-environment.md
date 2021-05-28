@@ -43,7 +43,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.4
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
             git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b kbiery/RemoveStaleScripts
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v3.0.0
             cd ..
         fi
         ```
