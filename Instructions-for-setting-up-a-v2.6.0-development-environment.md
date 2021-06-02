@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-28-May-2021 - Work in progress (the following steps have been verified to work)
+02-Jun-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that on 26-May, these instructions are undergoing changes to keep up with the latest commits in various packages.  For example, they currently contain feature branches in the _trigger_ and _minidaqapp_ repos to get the latest changes for different front-end readout types.
 
@@ -43,7 +43,7 @@ For reference, repo tags for the v2.6.0 release are being collected [here](https
             git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.4
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
             git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v3.0.0
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v3.0.1
             cd ..
         fi
         ```
