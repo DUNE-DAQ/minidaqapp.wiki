@@ -48,14 +48,14 @@
             cd ..
         fi
         ```
--->
 1. install _nanorc_ in the work area python environment
     ```
     dbt-workarea-env
     pip install https://github.com/DUNE-DAQ/nanorc/archive/refs/tags/dunedaq-v2.6.0.tar.gz
     ```
-    <details for np04> In `np04` machines, we have to setup a proxy or the installation of nanorc fails. Before inalling nanorc via pip just call `export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128`. If you want to run nanorc in the same window, the proxy has to be disabled. 
+    <details for np04> In `np04` machines, we have to setup a proxy or the installation of nanorc fails. Before installing nanorc via pip just call `export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128`. If you want to run nanorc in the same window, the proxy has to be disabled. 
     </details for np04>
+-->
 1. `dbt-build.sh` # (build the software)
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
