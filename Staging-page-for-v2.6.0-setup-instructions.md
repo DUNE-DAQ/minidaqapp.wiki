@@ -47,11 +47,10 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         fi
         ```
 -->
-1. clone a copy of the _nanorc_ repository
+1. install _nanorc_ in the work area python environment
     ```
-    git clone https://github.com/DUNE-DAQ/nanorc.git -b v1.1.1
     dbt-workarea-env
-    pip install -r nanorc/requirements.txt
+    pip install https://github.com/DUNE-DAQ/nanorc/archive/refs/tags/dunedaq-v2.6.0.tar.gz
     ```
     <details for np04> In `np04` machines, we have to setup a proxy or the installation of nanorc fails. Before inalling nanorc via pip just call `export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128`. If you want to run nanorc in the same window, the proxy has to be disabled. 
     </details for np04>
