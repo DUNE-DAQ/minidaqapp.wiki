@@ -2,7 +2,7 @@
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.6.0 development environment]] for the official instructions.
 
 1. create a new software area using the [instructions for dunedaq-v2.6.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.6.0`; `dbt-create.sh dunedaq-v2.6.0 <work_dir>`; `cd <work_dir>`)
-1. add the necessary repositories to the /sourcecode area.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits.  From these two, you can choose what level of latest-and-greatest code you use.  Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability.  Choosing the suggested commit hashes (Steps 2.i **and** 2.ii) will give you recent code that has been verified to build and run.  &#x1F538;Note&#x1F538; that as of 24-May, some packages have started to commit v2.8.0-related changes to their _develop_ branch, so the use of the commit hashes in step 2.ii is recommended.
+1. add the necessary repositories to the /sourcecode area.  Since v2.6.0 has just been released, there aren't any packages that *need* to be added to the /sourcecode area, but we'll add a couple as examples.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -16,32 +16,17 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b v1.4.1
-            git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b v1.1.0
-            git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.2
-            git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.2
-            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.1
-            git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.2.1
-            git clone https://github.com/DUNE-DAQ/readout.git -b v1.3.0
-            git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
-            git clone https://github.com/DUNE-DAQ/timing.git -b v5.4.1
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b v1.1.0
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.4
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
-            git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v3.0.1
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v2.6.0 # or -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b dunedaq-v2.6.0 # or -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.6.0 # or -b develop
             cd ..
         fi
         ```
+<!--
     1. check out specific commits (has directory checking; can all be copy/pasted)
         ```
         none, at this time
         ```
-<!--
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
         if [[ -d "sourcecode" ]]; then
