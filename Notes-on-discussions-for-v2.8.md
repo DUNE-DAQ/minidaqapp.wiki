@@ -1,4 +1,6 @@
-04-Jun-2021, KAB:  On this page, I'm listing topics that I believe need discussed as part of the planning for work to do in v2.8.  I've attempted to categorize them, and they have to do with topics that are relevant for the Dataflow subsystem and the overall MiniDAQ system.
+06-Jun-2021, KAB:  On this page, I'm listing topics that I believe need discussed as part of the planning for work to do in v2.8.  I've attempted to categorize them, and they have to do with topics that are relevant for the Dataflow subsystem and the overall MiniDAQ system.
+
+I talked with Alessandro last week about how to schedule these discussions, and we agreed that I would make some proposals for specific times.  I haven't had time to lay out a full program of suggested times and topics, but in the absence of that, I'll propose that we start with the UDAQ and DF discussion of the TP stream.  Please see below for my ideas.
 
 ### Category: discussions of internal Dataflow implementation details
 
