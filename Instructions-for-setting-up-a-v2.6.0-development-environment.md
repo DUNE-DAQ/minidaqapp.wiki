@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.6.0 software area
-03-Jun-2021 - Work in progress (the following steps have been verified to work)
+08-Jun-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that as of 03-Jun, these instructions have been updated to use the official _dunedaq-v2.6.0_ release.
 
@@ -59,6 +59,7 @@
 3. `dbt-workarea-env`
 1. `dbt-build.sh` # (build the software)
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
+   * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download`
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
 1. `nanorc <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
