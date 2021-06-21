@@ -40,10 +40,13 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            #cd daq-cmake; git checkout c458e09d; cd ..
-            #cd flxlibs; git checkout 86f8cd22; cd ..
-            #cd readout; git checkout 63cbf29f; cd ..
-            #cd timing; git checkout b3353ba7; cd ..
+            cd dfmodules; git checkout e1a43f01; cd ..
+            cd flxlibs; git checkout 357f0823; cd ..
+            cd ipm; git checkout c97e195b; cd ..
+            cd readout; git checkout 5e8581f3; cd ..
+            cd trigger; git checkout 8fc13743; cd ..
+            cd triggeralgs; git checkout f93f7066; cd ..
+            cd minidaqapp; git checkout e5ccf4d3; cd ..
             cd ..
         fi
         ```
