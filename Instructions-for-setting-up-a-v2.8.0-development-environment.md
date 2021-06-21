@@ -17,24 +17,13 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
-            git clone https://github.com/DUNE-DAQ/dataformats.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b v2.1.0
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.1.0
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/ipm.git -b v2.1.2
-            git clone https://github.com/DUNE-DAQ/logging.git -b v1.0.2
-            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b v1.3.1
-            git clone https://github.com/DUNE-DAQ/opmonlib.git -b v1.2.1
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
-            git clone https://github.com/DUNE-DAQ/serialization.git -b v1.2.2
-            git clone https://github.com/DUNE-DAQ/timing.git -b develop
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/late_timesync_warning
-            git clone https://github.com/DUNE-DAQ/trigger.git -b v1.0.4
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b v0.2.2
-            git clone https://github.com/DUNE-DAQ/trigemu.git -b v2.3.0
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b kbiery/RemoveStaleScripts
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
         ```
@@ -51,10 +40,10 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd daq-cmake; git checkout c458e09d; cd ..
-            cd flxlibs; git checkout 86f8cd22; cd ..
-            cd readout; git checkout 63cbf29f; cd ..
-            cd timing; git checkout b3353ba7; cd ..
+            #cd daq-cmake; git checkout c458e09d; cd ..
+            #cd flxlibs; git checkout 86f8cd22; cd ..
+            #cd readout; git checkout 63cbf29f; cd ..
+            #cd timing; git checkout b3353ba7; cd ..
             cd ..
         fi
         ```
