@@ -43,7 +43,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             # finally, do the desired checkouts
             cd dfmodules; git checkout f731822f3; cd ..
             cd dfmodules; git checkout e1a43f01; cd ..
-            cd flxlibs; git checkout 357f0823; cd ..
+            cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout c97e195b; cd ..
             cd readout; git checkout 4c9a5743; cd ..
             cd trigger; git checkout 8fc13743; cd ..
