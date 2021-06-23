@@ -18,6 +18,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
@@ -41,7 +42,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dfmodules; git checkout f731822f3; cd ..
+            cd dataformats; git checkout f731822f3; cd ..
+            cd dfmessages; git checkout 3121db6b; cd ..
             cd dfmodules; git checkout e1a43f01; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout c97e195b; cd ..
