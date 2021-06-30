@@ -42,9 +42,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dataformats; git checkout f731822f3; cd ..
-            cd dfmessages; git checkout 3121db6b; cd ..
-            cd dfmodules; git checkout e1a43f01; cd ..
+            cd dataformats; git checkout e32361af; cd ..
+            cd dfmessages; git checkout 87045772; cd ..
+            cd dfmodules; git checkout 12e14f00; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout c97e195b; cd ..
             cd readout; git checkout 4c9a5743; cd ..
