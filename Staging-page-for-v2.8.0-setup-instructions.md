@@ -48,7 +48,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout c97e195b; cd ..
             cd readout; git checkout 4c9a5743; cd ..
-            cd trigger; git checkout 8fc13743; cd ..
+            cd trigger; git checkout b1960503; cd ..
             cd triggeralgs; git checkout f93f7066; cd ..
             cd minidaqapp; git checkout e5ccf4d3; cd ..
             cd ..
