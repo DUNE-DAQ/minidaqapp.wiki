@@ -47,7 +47,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd dfmessages; git checkout 87045772; cd ..
             cd dfmodules; git checkout 12e14f00; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
-            cd ipm; git checkout c97e195b; cd ..
+            cd ipm; git checkout d1ae14d9; cd ..
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
             cd readout; git checkout 4c9a5743; cd ..
             cd trigger; git checkout a9b814b9; cd ..
