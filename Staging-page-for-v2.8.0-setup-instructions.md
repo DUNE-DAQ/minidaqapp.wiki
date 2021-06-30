@@ -22,6 +22,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
@@ -47,8 +48,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd dfmodules; git checkout 12e14f00; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout c97e195b; cd ..
+            cd nwqueueadapters; git checkout dc60f1fa; cd ..
             cd readout; git checkout 4c9a5743; cd ..
-            cd trigger; git checkout b1960503; cd ..
+            cd trigger; git checkout a9b814b9; cd ..
             cd triggeralgs; git checkout f93f7066; cd ..
             cd minidaqapp; git checkout e5ccf4d3; cd ..
             cd ..
