@@ -50,7 +50,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd ipm; git checkout d1ae14d9; cd ..
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
             cd readout; git checkout 4c9a5743; cd ..
-            cd trigger; git checkout a9b814b9; cd ..
+            cd trigger; git checkout c58c06a8; cd ..
             cd triggeralgs; git checkout f93f7066; cd ..
             cd minidaqapp; git checkout e5ccf4d3; cd ..
             cd ..
