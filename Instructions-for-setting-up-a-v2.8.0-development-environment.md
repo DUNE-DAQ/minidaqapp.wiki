@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-01-Jul-2021 - Work in progress (the following steps have been verified to work)
+02-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area using the [instructions for dunedaq-v2.6.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.6.0`; `dbt-create.sh dunedaq-v2.6.0 <work_dir>`; `cd <work_dir>`)
    * Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -17,6 +17,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
@@ -24,6 +25,7 @@
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
@@ -43,15 +45,17 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dataformats; git checkout e32361af; cd ..
+            cd appfwk; git checkout 177a32df; cd ..
+            cd dataformats; git checkout 339fe356; cd ..
             cd dfmessages; git checkout 87045772; cd ..
             cd dfmodules; git checkout 12e14f00; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
-            cd ipm; git checkout d1ae14d9; cd ..
+            cd ipm; git checkout 30c67c3b; cd ..
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
             cd readout; git checkout cd9203c3; cd ..
-            cd trigger; git checkout c58c06a8; cd ..
-            cd triggeralgs; git checkout f93f7066; cd ..
+            cd timing; git checkout b92f109e; cd ..
+            cd trigger; git checkout 6f7e87ef; cd ..
+            cd triggeralgs; git checkout 6cad85be; cd ..
             cd minidaqapp; git checkout e5ccf4d3; cd ..
             cd ..
         fi
