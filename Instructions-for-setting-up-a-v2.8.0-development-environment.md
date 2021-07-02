@@ -49,7 +49,7 @@
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout d1ae14d9; cd ..
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
-            cd readout; git checkout 4c9a5743; cd ..
+            cd readout; git checkout cd9203c3; cd ..
             cd trigger; git checkout c58c06a8; cd ..
             cd triggeralgs; git checkout f93f7066; cd ..
             cd minidaqapp; git checkout e5ccf4d3; cd ..
