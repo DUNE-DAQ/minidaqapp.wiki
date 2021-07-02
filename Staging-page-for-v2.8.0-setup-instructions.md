@@ -52,7 +52,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout 30c67c3b; cd ..
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
-            cd readout; git checkout 4c9a5743; cd ..
+            cd readout; git checkout cd9203c3; cd ..
             cd timing; git checkout b92f109e; cd ..
             cd trigger; git checkout 6f7e87ef; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
