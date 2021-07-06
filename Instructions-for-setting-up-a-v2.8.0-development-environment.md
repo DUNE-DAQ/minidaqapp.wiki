@@ -46,7 +46,7 @@
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout 177a32df; cd ..
-            cd dataformats; git checkout 339fe356; cd ..
+            cd dataformats; git checkout 0207acb7; cd ..
             cd dfmessages; git checkout 87045772; cd ..
             cd dfmodules; git checkout 12e14f00; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
