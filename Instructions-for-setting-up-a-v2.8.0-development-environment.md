@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-06-Jul-2021 - Work in progress (the following steps have been verified to work)
+07-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area using the [instructions for dunedaq-v2.6.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.6.0`; `dbt-create.sh dunedaq-v2.6.0 <work_dir>`; `cd <work_dir>`)
    * Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -52,7 +52,7 @@
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout 30c67c3b; cd ..
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
-            cd readout; git checkout cd9203c3; cd ..
+            cd readout; git checkout cf1032fc; cd ..
             cd timing; git checkout b92f109e; cd ..
             cd trigger; git checkout c5e20db3; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
