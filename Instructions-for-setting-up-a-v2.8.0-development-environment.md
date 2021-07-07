@@ -54,9 +54,9 @@
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
             cd readout; git checkout cf1032fc; cd ..
             cd timing; git checkout b92f109e; cd ..
-            cd trigger; git checkout c5e20db3; cd ..
+            cd trigger; git checkout 70b26b8f; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
-            cd minidaqapp; git checkout 5775c2ad; cd ..
+            cd minidaqapp; git checkout 90dade36; cd ..
             cd ..
         fi
         ```
