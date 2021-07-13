@@ -46,11 +46,11 @@
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout 177a32df; cd ..
-            cd dataformats; git checkout 3420788a; cd ..
-            cd dfmessages; git checkout 6b41d0cf; cd ..
+            cd dataformats; git checkout 46669e24; cd ..
+            cd dfmessages; git checkout c3431b4d; cd ..
             cd dfmodules; git checkout 455d02d7; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
-            cd ipm; git checkout 30c67c3b; cd ..
+            cd ipm; git checkout 540d1c80; cd ..
             cd nwqueueadapters; git checkout dc60f1fa; cd ..
             cd readout; git checkout e962e18d; cd ..
             cd timing; git checkout 9ec3c4a5; cd ..
