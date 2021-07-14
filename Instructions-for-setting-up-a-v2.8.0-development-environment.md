@@ -1,7 +1,7 @@
 ### Instructions for setting up a v2.8.0 software area
 14-Jul-2021 - Work in progress (the following steps have been verified to work)
 
-The following steps describe how to start with the official _dunedaq-v2.6.0_ release and base your software area on that.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-based-on-a-recent-nightly-build).
+The following steps describe how to start with the official _dunedaq-v2.6.0_ release and base your software area on that.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
 
 1. create a new software area using the [instructions for dunedaq-v2.6.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.6.0`; `dbt-create.sh dunedaq-v2.6.0 <work_dir>`; `cd <work_dir>`)
    * Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -154,6 +154,19 @@ How the 2 middle metrics are with respect to one another is useful to understand
 * `trigger_decisions` < `populated_trigger_ids` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
 -->
 
-### Steps for creating a software based on a recent nightly build
+### Steps for creating a software area based on a recent nightly build
 
-abcd
+Use these steps instead of #1-#2 above:
+
+```
+source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+setup_dbt dunedaq-v2.6.0
+dbt-create.sh -n N21-07-14 N0714_workdir
+cd N0714_workdir
+cd sourcecode
+git clone https://github.com/DUNE-DAQ/readout.git -b develop
+cd readout; git checkout 9f4086f5; cd ..
+cd ..
+```
+
+Resume with step #3 above.
