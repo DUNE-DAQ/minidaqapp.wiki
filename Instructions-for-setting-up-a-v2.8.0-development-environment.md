@@ -169,4 +169,4 @@ cd readout; git checkout 9f4086f5; cd ..
 cd ..
 ```
 
-Resume with step #3 above.
+Resume with step #3 above, for example `dbt-workarea-env` and `dbt-build.sh`.
