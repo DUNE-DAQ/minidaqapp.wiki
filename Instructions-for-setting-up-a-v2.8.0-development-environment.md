@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-14-Jul-2021 - Work in progress (the following steps have been verified to work)
+15-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
 
@@ -47,16 +47,16 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd appfwk; git checkout 177a32df; cd ..
+            cd appfwk; git checkout 98d3030f; cd ..
             cd dataformats; git checkout 46669e24; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
             cd dfmodules; git checkout 455d02d7; cd ..
             cd flxlibs; git checkout 9d0bcf91; cd ..
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 5c858980; cd ..
-            cd readout; git checkout 9f4086f5; cd ..
+            cd readout; git checkout 64b81a0a; cd ..
             cd timing; git checkout 9ec3c4a5; cd ..
-            cd trigger; git checkout 70b26b8f; cd ..
+            cd trigger; git checkout 63c7e1ff; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
             cd minidaqapp; git checkout 90dade36; cd ..
             cd ..
@@ -161,11 +161,20 @@ Use these steps instead of #1-#2 above:
 ```
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.6.0
-dbt-create.sh -n N21-07-14 N0714_workdir
-cd N0714_workdir
+dbt-create.sh -n N21-07-14 N0715_workdir
+cd N0715_workdir
+#
 cd sourcecode
+#
 git clone https://github.com/DUNE-DAQ/readout.git -b develop
-cd readout; git checkout 9f4086f5; cd ..
+cd readout; git checkout 64b81a0a; cd ..
+#
+git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+cd appfwk; git checkout 98d3030f; cd ..
+#
+git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+cd trigger; git checkout 63c7e1ff; cd ..
+#
 cd ..
 ```
 
