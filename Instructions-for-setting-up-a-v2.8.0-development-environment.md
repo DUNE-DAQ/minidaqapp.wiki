@@ -1,8 +1,6 @@
 ### Instructions for setting up a v2.8.0 software area
 15-Jul-2021 - Work in progress (the following steps have been verified to work)
 
-** Apologies ** , I need to roll back some versions to get a working build.  I'll do that in the next hour.
-
 The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
 
 1. create a new software area using the [instructions for dunedaq-v2.6.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.6.0`; `dbt-create.sh dunedaq-v2.6.0 <work_dir>`; `cd <work_dir>`)
@@ -163,7 +161,7 @@ Use these steps instead of #1-#2 above:
 ```
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.6.0
-dbt-create.sh -n N21-07-14 N0715_workdir
+dbt-create.sh -n N21-07-15 N0715_workdir
 cd N0715_workdir
 #
 cd sourcecode
@@ -180,4 +178,4 @@ cd trigger; git checkout 63c7e1ff; cd ..
 cd ..
 ```
 
-Resume with step #3 above, for example `dbt-workarea-env` and `dbt-build.sh`.
+Resume with step #3 above, for example `dbt-workarea-env ; dbt-build.sh`.
