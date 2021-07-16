@@ -160,8 +160,8 @@ Use these steps instead of #1-#2 above:
 ```
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.6.0
-dbt-create.sh -n N21-07-15 N0715_workdir
-cd N0715_workdir
+dbt-create.sh -n N21-07-15 16JulWorkDir_N0715Base
+cd 16JulWorkDir_N0715Base
 #
 cd sourcecode
 #
