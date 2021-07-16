@@ -25,6 +25,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
@@ -53,6 +54,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd flxlibs; git checkout eab1018a; cd ..
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 5c858980; cd ..
+            cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 6a944dd4; cd ..
             cd timing; git checkout 9ec3c4a5; cd ..
             cd trigger; git checkout c3a012a8; cd ..
@@ -182,6 +184,9 @@ cd appfwk; git checkout a258ed46; cd ..
 #
 git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
 cd dataformats; git checkout 46669e24; cd ..
+#
+git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
+cd opmonlib; git checkout 2150758b; cd ..
 #
 cd ..
 ```
