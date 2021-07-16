@@ -47,7 +47,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         else
             # finally, do the desired checkouts
             cd appfwk; git checkout a258ed46; cd ..
-            cd dataformats; git checkout 0ef92e17; cd ..
+            cd dataformats; git checkout 46669e24; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
             cd dfmodules; git checkout c6c700ed; cd ..
             cd flxlibs; git checkout eab1018a; cd ..
@@ -181,7 +181,7 @@ git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
 cd appfwk; git checkout a258ed46; cd ..
 #
 git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
-cd dataformats; git checkout 0ef92e17; cd ..
+cd dataformats; git checkout 46669e24; cd ..
 #
 cd ..
 ```
