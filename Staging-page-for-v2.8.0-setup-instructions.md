@@ -177,10 +177,13 @@ cd trigger; git checkout c3a012a0; cd ..
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
 cd dfmodules; git checkout c6c700ed8; cd ..
 #
+git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+cd appfwk; git checkout a258ed46; cd ..
+#
+git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+cd dataformats; git checkout 0ef92e17; cd ..
+#
 cd ..
 ```
-appfwk a258ed46
-dataformats 0ef92e17
 
-
-Resume with step #3 above, for example `dbt-workarea-env ; dbt-build.sh`.
+Resume with step #3 above, for example `dbt-workarea-env ; dbt-build.sh`
