@@ -7,12 +7,15 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
    1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently. These instructions include that feature.
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
-   1. Here are the suggested steps:
+   1. Here are the steps for checking out _daq-buildtools_:
       ```
       cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
       git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
       cd daq-buildtools
       git checkout 73b496df
+      ```
+   1. Here are the steps for creating the new software area:
+      ```
       cd <directory_above_where_you_want_the_new_v2.8_software_area>
       source <your_general_software_area>/daq-buildtools/env.sh
       dbt-create.sh dunedaq-v2.6.0 <work_dir>
@@ -170,7 +173,7 @@ How the 2 middle metrics are with respect to one another is useful to understand
 
 ### Steps for creating a software area based on a recent nightly build
 
-Use these steps instead of #1-#2 above (once you have checked out the appropriate version of _daq-buildtools_):
+Use these steps instead of #1.v and #2 above (once you have checked out the appropriate version of _daq-buildtools_ using step 1.iv):
 
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
