@@ -1,11 +1,11 @@
 ### **DRAFT** - Instructions for setting up a v2.8.0 software area
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
-&#x1F53A;Please Note:&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
+&#x1F53A;Please Note&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
 
 1. create a new software area 
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
-   1. As part of this, it is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently.
+   1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently.
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. Here are the suggested steps:
       ```
