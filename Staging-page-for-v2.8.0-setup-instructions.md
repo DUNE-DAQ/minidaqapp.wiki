@@ -9,7 +9,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. Here are the suggested steps:
       ```
-      cd <your_general_software_area>
+      cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
       git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
       cd daq-buildtools
       git checkout 73b496df
@@ -94,8 +94,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
       * `nanorc mdapp_Nproc ...`
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
-   * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
-   * `setup_dbt dunedaq-v2.6.0`
+   * `source <your_general_software_area>/daq-buildtools/env.sh`
    * `dbt-workarea-env`
    * `dbt-build.sh`
 
