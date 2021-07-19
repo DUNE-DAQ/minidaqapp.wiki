@@ -1,7 +1,7 @@
 ### **DRAFT** - Instructions for setting up a v2.8.0 software area
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
-&#x1F538;Please Note:&#x1F538; that as of 16-Jul-2021, we need to start using a recent version of _daq-buildtools_. To do that, it is probably best to clone that repository _outside_ of any dunedaq v2.8 software areas so that it can be used for multiple software areas and can be updated independently.  Suggested steps for doing that are the following:
+&#x1F53A;Please Note:&#x1F53A; that as of 16-Jul-2021, we need to start using a recent version of _daq-buildtools_. To do that, it is probably best to clone that repository _outside_ of any dunedaq v2.8 software areas so that it can be used for multiple software areas and can be updated independently.  Suggested steps for doing that are the following:
 * `cd <appropriate dir>`
 * `git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop`
 * `cd daq-buildtools`
