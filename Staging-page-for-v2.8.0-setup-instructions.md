@@ -74,7 +74,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 8117f7b9; cd ..
             cd timing; git checkout 9ec3c4a5; cd ..
-            cd trigger; git checkout c3a012a8; cd ..
+            cd trigger; git checkout 9ff726a5; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
             cd minidaqapp; git checkout 63e622b2; cd ..
             cd ..
@@ -195,7 +195,7 @@ git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
 cd flxlibs; git checkout eab1018a1; cd ..
 #
 git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-cd trigger; git checkout c3a012a0; cd ..
+cd trigger; git checkout 9ff726a5; cd ..
 #
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
 cd dfmodules; git checkout c6c700ed8; cd ..
