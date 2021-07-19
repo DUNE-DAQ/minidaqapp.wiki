@@ -172,13 +172,12 @@ How the 2 middle metrics are with respect to one another is useful to understand
 
 ### Steps for creating a software area based on a recent nightly build
 
-Use these steps instead of #1-#2 above:
+Use these steps instead of #1-#2 above (once you have checked out the appropriate version of _daq-buildtools_):
 
 ```
-source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-setup_dbt dunedaq-v2.6.0
-dbt-create.sh -n N21-07-15 16JulWorkDir_N0715Base
-cd 16JulWorkDir_N0715Base
+source <your_general_software_area>/daq-buildtools/env.sh
+dbt-create.sh -n N21-07-15 19JulWorkDir_N0715Base
+cd 19JulWorkDir_N0715Base
 #
 cd sourcecode
 #
