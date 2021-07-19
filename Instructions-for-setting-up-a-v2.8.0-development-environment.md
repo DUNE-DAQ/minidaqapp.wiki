@@ -37,6 +37,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
             git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
@@ -66,6 +67,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
+            cd daq-cmake; git checkout 48ffb173; cd ..
             cd appfwk; git checkout a258ed46; cd ..
             cd dataformats; git checkout 0ef92e17; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
