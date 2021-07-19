@@ -69,11 +69,11 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 5c858980; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
-            cd readout; git checkout 6a944dd4; cd ..
+            cd readout; git checkout 8117f7b9; cd ..
             cd timing; git checkout 9ec3c4a5; cd ..
             cd trigger; git checkout c3a012a8; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
-            cd minidaqapp; git checkout 90dade36; cd ..
+            cd minidaqapp; git checkout 63e622b2; cd ..
             cd ..
         fi
         ```
@@ -181,7 +181,7 @@ cd 19JulWorkDir_N0715Base
 cd sourcecode
 #
 git clone https://github.com/DUNE-DAQ/readout.git -b develop
-cd readout; git checkout 6a944dd4; cd ..
+cd readout; git checkout 8117f7b9; cd ..
 #
 git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
 cd flxlibs; git checkout eab1018a1; cd ..
@@ -201,7 +201,9 @@ cd dataformats; git checkout 46669e24; cd ..
 git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
 cd opmonlib; git checkout 2150758b; cd ..
 #
+git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+cd minidaqapp; git checkout 63e622b29; cd ..
+#
 cd ..
 ```
-
 Resume with step #3 above, for example `dbt-workarea-env ; dbt-build.sh`
