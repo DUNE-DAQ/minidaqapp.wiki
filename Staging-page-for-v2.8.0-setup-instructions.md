@@ -1,14 +1,24 @@
 ### **DRAFT** - Instructions for setting up a v2.8.0 software area
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
-&#x1F53A;Please Note:&#x1F53A; that as of 16-Jul-2021, we need to start using a recent version of _daq-buildtools_. To do that, it is probably best to clone that repository _outside_ of any dunedaq v2.8 software areas so that it can be used for multiple software areas and can be updated independently.  Suggested steps for doing that are the following:
-* `cd <appropriate dir>`
-* `git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop`
-* `cd daq-buildtools`
-* `git checkout johnfreeman/correct_python_path`
+&#x1F53A;Please Note:&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
 
-1. create a new software area using the [instructions for dunedaq-v2.6.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.6.0`; `dbt-create.sh dunedaq-v2.6.0 <work_dir>`; `cd <work_dir>`)
-   * Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
+1. create a new software area 
+   1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
+   1. As part of this, it is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently.
+   1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
+   1. Here are the suggested steps:
+      ```
+      cd <your_general_software_area>
+      git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
+      cd daq-buildtools
+      git checkout johnfreeman/correct_python_path
+      cd <directory_above_where_you_want_the_new_v2.8_software_area>
+      source <your_general_software_area>/daq-buildtools/env.sh
+      setup_dbt dunedaq-v2.6.0
+      dbt-create.sh dunedaq-v2.6.0 <work_dir>
+      cd <work_dir>
+   1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add the necessary repositories to the /sourcecode area. This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
