@@ -1,6 +1,8 @@
 ### **DRAFT** - Instructions for setting up a v2.8.0 software area
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
+The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
+
 &#x1F53A;Please Note&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
 
 1. create a new software area 
@@ -35,6 +37,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
             git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
@@ -64,6 +67,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
+            cd daq-cmake; git checkout 48ffb173; cd ..
             cd appfwk; git checkout a258ed46; cd ..
             cd dataformats; git checkout 0ef92e17; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
@@ -214,4 +218,4 @@ cd minidaqapp; git checkout 63e622b29; cd ..
 #
 cd ..
 ```
-Resume with step #3 above.
+Continue with step #3 above.
