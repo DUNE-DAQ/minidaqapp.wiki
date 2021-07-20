@@ -88,7 +88,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
 1. Setup the work environment; update the version of _nanorc_; and build the software
    ```
    dbt-workarea-env
-   pip install -U https://github.com/DUNE-DAQ/nanorc/archive/master.zip
+   pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
