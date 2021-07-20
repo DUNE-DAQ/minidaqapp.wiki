@@ -78,8 +78,8 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd nwqueueadapters; git checkout 5c858980; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 8117f7b9; cd ..
-            cd timing; git checkout 9ec3c4a5; cd ..
-            cd trigger; git checkout 9ff726a5; cd ..
+            cd timing; git checkout 920a894b; cd ..
+            cd trigger; git checkout 7b20870e; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
             cd minidaqapp; git checkout 63e622b2; cd ..
             cd ..
@@ -197,29 +197,14 @@ cd 20JulWorkDir_N0715Base
 #
 cd sourcecode
 #
-git clone https://github.com/DUNE-DAQ/readout.git -b develop
-cd readout; git checkout 8117f7b9; cd ..
-#
-git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-cd flxlibs; git checkout eab1018a1; cd ..
-#
-git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-cd trigger; git checkout 9ff726a5; cd ..
-#
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
 cd dfmodules; git checkout bcdde2ca; cd ..
 #
-git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
-cd appfwk; git checkout a258ed46; cd ..
+git clone https://github.com/DUNE-DAQ/timing.git -b develop
+cd timing; git checkout 920a894b; cd ..
 #
-git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
-cd dataformats; git checkout 0ef92e17; cd ..
-#
-git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
-cd opmonlib; git checkout 2150758b; cd ..
-#
-git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-cd minidaqapp; git checkout 63e622b29; cd ..
+git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+cd trigger; git checkout 7b20870e; cd ..
 #
 cd ..
 ```
