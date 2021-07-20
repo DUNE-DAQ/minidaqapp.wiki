@@ -9,12 +9,12 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
    1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently. These instructions include that feature.
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
-   1. Here are the steps for checking out _daq-buildtools_:
+   1. Here are the steps for checking out _daq-buildtools_ (&#x1F53A;New Tag on 20-Jul&#x1F53A;):
       ```
       cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
       git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
       cd daq-buildtools
-      git checkout 73b496df
+      git checkout 7db954a8  # New Tag on 20-Jul
       ```
    1. Here are the steps for creating the new software area:
       ```
@@ -77,22 +77,17 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd nwqueueadapters; git checkout 5c858980; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 8117f7b9; cd ..
-            cd timing; git checkout 9ec3c4a5; cd ..
-            cd trigger; git checkout 9ff726a5; cd ..
+            cd timing; git checkout 920a894b; cd ..
+            cd trigger; git checkout 7b20870e; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
             cd minidaqapp; git checkout 63e622b2; cd ..
             cd ..
         fi
         ```
-1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; and build the software
+1. Setup the work environment; update the version of _nanorc_; and build the software
    ```
-   sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
-   sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
-
    dbt-workarea-env
-
-   pip install -U https://github.com/eflumerf/nanorc/archive/eflumerf/GetEnvWithDefault.zip
-
+   pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
@@ -191,34 +186,19 @@ Use these steps instead of #1.v and #2 above (once you have checked out the appr
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
 source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-15 20JulWorkDir_N0715Base
-cd 20JulWorkDir_N0715Base
+dbt-create.sh -n N21-07-20 20JulWorkDir_N0720Base
+cd 20JulWorkDir_N0720Base
 #
 cd sourcecode
-#
-git clone https://github.com/DUNE-DAQ/readout.git -b develop
-cd readout; git checkout 8117f7b9; cd ..
-#
-git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-cd flxlibs; git checkout eab1018a1; cd ..
-#
-git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-cd trigger; git checkout 9ff726a5; cd ..
 #
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
 cd dfmodules; git checkout bcdde2ca; cd ..
 #
-git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
-cd appfwk; git checkout a258ed46; cd ..
+git clone https://github.com/DUNE-DAQ/timing.git -b develop
+cd timing; git checkout 920a894b; cd ..
 #
-git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
-cd dataformats; git checkout 0ef92e17; cd ..
-#
-git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
-cd opmonlib; git checkout 2150758b; cd ..
-#
-git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-cd minidaqapp; git checkout 63e622b29; cd ..
+git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+cd trigger; git checkout 7b20870e; cd ..
 #
 cd ..
 ```
