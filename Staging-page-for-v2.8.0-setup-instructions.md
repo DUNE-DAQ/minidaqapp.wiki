@@ -71,7 +71,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd appfwk; git checkout a258ed46; cd ..
             cd dataformats; git checkout 0ef92e17; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
-            cd dfmodules; git checkout c6c700ed; cd ..
+            cd dfmodules; git checkout bcdde2ca; cd ..
             cd flxlibs; git checkout eab1018a; cd ..
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 5c858980; cd ..
@@ -202,7 +202,7 @@ git clone https://github.com/DUNE-DAQ/trigger.git -b develop
 cd trigger; git checkout 9ff726a5; cd ..
 #
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-cd dfmodules; git checkout c6c700ed8; cd ..
+cd dfmodules; git checkout bcdde2ca; cd ..
 #
 git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
 cd appfwk; git checkout a258ed46; cd ..
