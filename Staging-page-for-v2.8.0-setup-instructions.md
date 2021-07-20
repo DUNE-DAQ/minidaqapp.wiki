@@ -89,6 +89,10 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
    sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
    ```
+1. Update the version of _nanorc_
+   ```
+   pip install -U https://github.com/eflumerf/nanorc/archive/eflumerf/GetEnvWithDefault.zip
+   ```
 1. `dbt-workarea-env`
 1. `dbt-build.sh` # (build the software)
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
