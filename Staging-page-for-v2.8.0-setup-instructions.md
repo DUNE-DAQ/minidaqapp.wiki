@@ -15,7 +15,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
       cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
       git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
       cd daq-buildtools
-      git checkout 73b496df
+      git checkout 7db954a8
       ```
    1. Here are the steps for creating the new software area:
       ```
