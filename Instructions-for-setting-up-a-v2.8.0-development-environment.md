@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-19-Jul-2021 - Work in progress (the following steps have been verified to work)
+20-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
 
@@ -71,7 +71,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd appfwk; git checkout a258ed46; cd ..
             cd dataformats; git checkout 0ef92e17; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
-            cd dfmodules; git checkout c6c700ed; cd ..
+            cd dfmodules; git checkout bcdde2ca; cd ..
             cd flxlibs; git checkout eab1018a; cd ..
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 5c858980; cd ..
@@ -84,13 +84,17 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd ..
         fi
         ```
-1. Update the order in which packages are built
+1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; and build the software
    ```
    sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
+
+   dbt-workarea-env
+
+   pip install -U https://github.com/eflumerf/nanorc/archive/eflumerf/GetEnvWithDefault.zip
+
+   dbt-build.sh
    ```
-1. `dbt-workarea-env`
-1. `dbt-build.sh` # (build the software)
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download`
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
@@ -187,8 +191,8 @@ Use these steps instead of #1.v and #2 above (once you have checked out the appr
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
 source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-15 19JulWorkDir_N0715Base
-cd 19JulWorkDir_N0715Base
+dbt-create.sh -n N21-07-15 20JulWorkDir_N0715Base
+cd 20JulWorkDir_N0715Base
 #
 cd sourcecode
 #
@@ -202,7 +206,7 @@ git clone https://github.com/DUNE-DAQ/trigger.git -b develop
 cd trigger; git checkout 9ff726a5; cd ..
 #
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-cd dfmodules; git checkout c6c700ed8; cd ..
+cd dfmodules; git checkout bcdde2ca; cd ..
 #
 git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
 cd appfwk; git checkout a258ed46; cd ..
