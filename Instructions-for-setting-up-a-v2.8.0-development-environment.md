@@ -43,6 +43,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/integrationtest.git -b main
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
@@ -73,6 +74,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd dfmessages; git checkout c3431b4d; cd ..
             cd dfmodules; git checkout bcdde2ca; cd ..
             cd flxlibs; git checkout eab1018a; cd ..
+            cd integrationtest; git checkout 0bc20e04; cd ..
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 5c858980; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
@@ -84,12 +86,13 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd ..
         fi
         ```
-1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; and build the software
+1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; add the _integrationtest_ package to the python virtual environment; and build the software
    ```
    sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
+   cd sourcecode/integrationtest ; pip install . ; cd ../../
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
@@ -198,6 +201,9 @@ cd readout; git checkout 2e892c44; cd ..
 #
 git clone https://github.com/DUNE-DAQ/trigger.git -b develop
 cd trigger; git checkout 175e61ab; cd ..
+#
+git clone https://github.com/DUNE-DAQ/integrationtest.git -b main
+cd integrationtest; git checkout 0bc20e04; cd ..
 #
 cd ..
 ```
