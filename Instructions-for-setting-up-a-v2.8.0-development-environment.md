@@ -84,8 +84,10 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd ..
         fi
         ```
-1. Setup the work environment; update the version of _nanorc_; and build the software
+1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; and build the software
    ```
+   sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
+   sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
    dbt-build.sh
