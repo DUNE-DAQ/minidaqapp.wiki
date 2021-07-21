@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-20-Jul-2021 - Work in progress (the following steps have been verified to work)
+21-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
 
@@ -76,9 +76,9 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 5c858980; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
-            cd readout; git checkout 8117f7b9; cd ..
+            cd readout; git checkout 2e892c44; cd ..
             cd timing; git checkout 920a894b; cd ..
-            cd trigger; git checkout 7b20870e; cd ..
+            cd trigger; git checkout 175e61ab; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
             cd minidaqapp; git checkout 63e622b2; cd ..
             cd ..
@@ -186,19 +186,16 @@ Use these steps instead of #1.v and #2 above (once you have checked out the appr
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
 source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-20 20JulWorkDir_N0720Base
-cd 20JulWorkDir_N0720Base
+dbt-create.sh -n N21-07-21 21JulWorkDir_N0721Base
+cd 21JulWorkDir_N0721Base
 #
 cd sourcecode
 #
-git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-cd dfmodules; git checkout bcdde2ca; cd ..
-#
-git clone https://github.com/DUNE-DAQ/timing.git -b develop
-cd timing; git checkout 920a894b; cd ..
+git clone https://github.com/DUNE-DAQ/readout.git -b develop
+cd readout; git checkout 2e892c44; cd ..
 #
 git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-cd trigger; git checkout 7b20870e; cd ..
+cd trigger; git checkout 175e61ab; cd ..
 #
 cd ..
 ```
