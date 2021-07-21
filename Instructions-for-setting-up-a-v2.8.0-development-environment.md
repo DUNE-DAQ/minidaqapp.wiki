@@ -43,7 +43,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/integrationtest.git -b main
+            git clone https://github.com/DUNE-DAQ/integrationtest.git
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
@@ -202,7 +202,7 @@ cd readout; git checkout 2e892c44; cd ..
 git clone https://github.com/DUNE-DAQ/trigger.git -b develop
 cd trigger; git checkout 175e61ab; cd ..
 #
-git clone https://github.com/DUNE-DAQ/integrationtest.git -b main
+git clone https://github.com/DUNE-DAQ/integrationtest.git
 cd integrationtest; git checkout 0bc20e04; cd ..
 #
 cd ..
