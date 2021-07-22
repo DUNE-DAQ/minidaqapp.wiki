@@ -82,7 +82,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd timing; git checkout 920a894b; cd ..
             cd trigger; git checkout 175e61ab; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
-            cd minidaqapp; git checkout 6073c3b2; cd ..
+            cd minidaqapp; git checkout 892c28bf; cd ..
             cd ..
         fi
         ```
@@ -206,7 +206,7 @@ git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
 cd integrationtest; git checkout edb2e90ef2; cd ..
 #
 git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-cd minidaqapp; git checkout 6073c3b2; cd ..
+cd minidaqapp; git checkout 892c28bf; cd ..
 #
 cd ..
 ```
