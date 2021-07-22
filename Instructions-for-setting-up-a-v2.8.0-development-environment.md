@@ -1,7 +1,7 @@
 ### Instructions for setting up a v2.8.0 software area
-21-Jul-2021 - Work in progress (the following steps have been verified to work)
+22-Jul-2021 - Work in progress (the following steps have been verified to work)
 
-The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
+The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  An alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using nightly builds as the basis for their software areas _now_ (so please read through Step 1, then look at the instructions at the bottom of the page).
 
 &#x1F53A;Please Note&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
 
@@ -43,7 +43,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/integrationtest.git
+            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
@@ -70,19 +70,19 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             # finally, do the desired checkouts
             cd daq-cmake; git checkout 48ffb173; cd ..
             cd appfwk; git checkout a258ed46; cd ..
-            cd dataformats; git checkout 0ef92e17; cd ..
+            cd dataformats; git checkout 8ce2f7a0; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
             cd dfmodules; git checkout bcdde2ca; cd ..
             cd flxlibs; git checkout eab1018a; cd ..
-            cd integrationtest; git checkout 0bc20e04; cd ..
+            cd integrationtest; git checkout edb2e90ef2; cd ..
             cd ipm; git checkout 17ff2b50; cd ..
-            cd nwqueueadapters; git checkout 5c858980; cd ..
+            cd nwqueueadapters; git checkout 0f56e97a8; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 2e892c44; cd ..
             cd timing; git checkout 920a894b; cd ..
             cd trigger; git checkout 175e61ab; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
-            cd minidaqapp; git checkout 63e622b2; cd ..
+            cd minidaqapp; git checkout 6073c3b2; cd ..
             cd ..
         fi
         ```
@@ -191,19 +191,22 @@ Use these steps instead of #1.v and #2 above (once you have checked out the appr
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
 source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-21 21JulWorkDir_N0721Base
-cd 21JulWorkDir_N0721Base
+dbt-create.sh -n N21-07-22 22JulWorkDir_N0722Base
+cd 22JulWorkDir_N0722Base
 #
 cd sourcecode
 #
-git clone https://github.com/DUNE-DAQ/readout.git -b develop
-cd readout; git checkout 2e892c44; cd ..
+git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+cd dataformats; git checkout 8ce2f7a0; cd ..
 #
-git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-cd trigger; git checkout 175e61ab; cd ..
+git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+cd nwqueueadapters; git checkout 0f56e97a8; cd ..
 #
-git clone https://github.com/DUNE-DAQ/integrationtest.git
-cd integrationtest; git checkout 0bc20e04; cd ..
+git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+cd integrationtest; git checkout edb2e90ef2; cd ..
+#
+git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+cd minidaqapp; git checkout 6073c3b2; cd ..
 #
 cd ..
 ```
