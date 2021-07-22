@@ -2,7 +2,7 @@
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
 
-The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Preliminary instructions for doing that are being developed [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).
+The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using those instructions now.
 
 &#x1F53A;Please Note&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
 
@@ -44,7 +44,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/integrationtest.git
+            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
