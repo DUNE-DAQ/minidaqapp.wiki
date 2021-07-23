@@ -50,6 +50,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
@@ -79,11 +80,12 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 0f56e97a8; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
-            cd readout; git checkout 2e892c44; cd ..
+            cd readout; git checkout 13928cd3; cd ..
             cd timing; git checkout 920a894b; cd ..
+            cd timinglibs; git checkout 3582f406; cd ..
             cd trigger; git checkout 6e5cbbd9; cd ..
             cd triggeralgs; git checkout cc5bc1bc; cd ..
-            cd minidaqapp; git checkout 892c28bf; cd ..
+            cd minidaqapp; git checkout d15da1f0; cd ..
             cd ..
         fi
         ```
@@ -197,17 +199,23 @@ cd 23JulWorkDir_N0723Base
 #
 cd sourcecode
 #
+git clone https://github.com/DUNE-DAQ/readout.git -b develop
+cd readout; git checkout 13928cd3; cd ..
+#
 git clone https://github.com/DUNE-DAQ/trigger.git -b develop
 cd trigger; git checkout 6e5cbbd9; cd ..
 #
 git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
 cd triggeralgs; git checkout cc5bc1bc; cd ..
 #
+git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+cd timinglibs; git checkout 3582f406; cd ..
+#
 git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
 cd integrationtest; git checkout edb2e90ef2; cd ..
 #
 git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-cd minidaqapp; git checkout 892c28bf; cd ..
+cd minidaqapp; git checkout d15da1f0; cd ..
 #
 cd ..
 ```
