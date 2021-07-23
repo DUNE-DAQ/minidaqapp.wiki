@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-22-Jul-2021 - Work in progress (the following steps have been verified to work)
+23-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  An alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using nightly builds as the basis for their software areas _now_ (so please read through Step 1, then look at the instructions at the bottom of the page).
 
@@ -80,13 +80,13 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 2e892c44; cd ..
             cd timing; git checkout 920a894b; cd ..
-            cd trigger; git checkout 175e61ab; cd ..
-            cd triggeralgs; git checkout 6cad85be; cd ..
+            cd trigger; git checkout 6e5cbbd9; cd ..
+            cd triggeralgs; git checkout cc5bc1bc; cd ..
             cd minidaqapp; git checkout 892c28bf; cd ..
             cd ..
         fi
         ```
-1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; add the _integrationtest_ package to the python virtual environment; and build the software
+1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; add the _integrationtest_ package to the python virtual environment; and build the software (some of these will be 'no-op's when using the nightly base build)
    ```
    sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
@@ -191,16 +191,16 @@ Use these steps instead of #1.v and #2 above (once you have checked out the appr
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
 source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-22 22JulWorkDir_N0722Base
-cd 22JulWorkDir_N0722Base
+dbt-create.sh -n N21-07-23 23JulWorkDir_N0723Base
+cd 23JulWorkDir_N0723Base
 #
 cd sourcecode
 #
-git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
-cd dataformats; git checkout 8ce2f7a0; cd ..
+git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+cd trigger; git checkout 6e5cbbd9; cd ..
 #
-git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
-cd nwqueueadapters; git checkout 0f56e97a8; cd ..
+git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
+cd triggeralgs; git checkout cc5bc1bc; cd ..
 #
 git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
 cd integrationtest; git checkout edb2e90ef2; cd ..
