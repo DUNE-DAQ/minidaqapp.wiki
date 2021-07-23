@@ -81,8 +81,8 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 2e892c44; cd ..
             cd timing; git checkout 920a894b; cd ..
-            cd trigger; git checkout 175e61ab; cd ..
-            cd triggeralgs; git checkout 6cad85be; cd ..
+            cd trigger; git checkout 6e5cbbd9; cd ..
+            cd triggeralgs; git checkout cc5bc1bc; cd ..
             cd minidaqapp; git checkout 892c28bf; cd ..
             cd ..
         fi
