@@ -87,7 +87,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd ..
         fi
         ```
-1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; add the _integrationtest_ package to the python virtual environment; and build the software
+1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; add the _integrationtest_ package to the python virtual environment; and build the software (some of these will be 'no-op's when using the nightly base build)
    ```
    sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
