@@ -2,7 +2,7 @@
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
 
-The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  Another alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using those instructions now.
+The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  An alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using nightly builds as the basis for their software areas _now_ (so please read through Step 1, then look at the instructions at the bottom of the page).
 
 &#x1F53A;Please Note&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
 
@@ -83,7 +83,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd timing; git checkout 920a894b; cd ..
             cd trigger; git checkout 175e61ab; cd ..
             cd triggeralgs; git checkout 6cad85be; cd ..
-            cd minidaqapp; git checkout 6073c3b2; cd ..
+            cd minidaqapp; git checkout 892c28bf; cd ..
             cd ..
         fi
         ```
@@ -207,7 +207,7 @@ git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
 cd integrationtest; git checkout edb2e90ef2; cd ..
 #
 git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-cd minidaqapp; git checkout 6073c3b2; cd ..
+cd minidaqapp; git checkout 892c28bf; cd ..
 #
 cd ..
 ```
