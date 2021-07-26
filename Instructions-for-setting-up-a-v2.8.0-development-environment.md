@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-23-Jul-2021 - Work in progress (the following steps have been verified to work)
+26-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  An alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using nightly builds as the basis for their software areas _now_ (so please read through Step 1, then look at the instructions at the bottom of the page).
 
@@ -193,8 +193,8 @@ Use these steps instead of #1.v and #2 above (once you have checked out the appr
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
 source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-23 23JulWorkDir_N0723Base
-cd 23JulWorkDir_N0723Base
+dbt-create.sh -n N21-07-25 26JulWorkDir_N0725Base
+cd 26JulWorkDir_N0725Base
 #
 cd sourcecode
 #
