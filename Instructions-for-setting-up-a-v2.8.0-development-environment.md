@@ -198,18 +198,6 @@ cd 26JulWorkDir_N0725Base
 #
 cd sourcecode
 #
-git clone https://github.com/DUNE-DAQ/readout.git -b develop
-cd readout; git checkout 13928cd3; cd ..
-#
-git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-cd trigger; git checkout 6e5cbbd9; cd ..
-#
-git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
-cd triggeralgs; git checkout cc5bc1bc; cd ..
-#
-git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-cd timinglibs; git checkout 3582f406; cd ..
-#
 git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
 cd integrationtest; git checkout edb2e90ef2; cd ..
 #
