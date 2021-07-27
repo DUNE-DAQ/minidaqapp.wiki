@@ -81,9 +81,9 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd nwqueueadapters; git checkout 0f56e97a8; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
             cd readout; git checkout 13928cd3; cd ..
-            cd timing; git checkout 920a894b; cd ..
+            cd timing; git checkout 91e5151d6; cd ..
             cd timinglibs; git checkout 3582f406; cd ..
-            cd trigger; git checkout 6e5cbbd9; cd ..
+            cd trigger; git checkout 6c55731b; cd ..
             cd triggeralgs; git checkout cc5bc1bc; cd ..
             cd minidaqapp; git checkout d15da1f0; cd ..
             cd ..
@@ -198,6 +198,12 @@ dbt-create.sh -n N21-07-27 27JulWorkDir_N0727Base
 cd 27JulWorkDir_N0727Base
 #
 cd sourcecode
+#
+git clone https://github.com/DUNE-DAQ/timing.git -b develop
+cd timing; git checkout 91e5151d6; cd ..
+#
+git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+cd trigger; git checkout 6c55731b; cd ..
 #
 git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
 cd integrationtest; git checkout edb2e90ef2; cd ..
