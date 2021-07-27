@@ -80,7 +80,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd ipm; git checkout 17ff2b50; cd ..
             cd nwqueueadapters; git checkout 0f56e97a8; cd ..
             cd opmonlib; git checkout 2150758b; cd ..
-            cd readout; git checkout 13928cd3; cd ..
+            cd readout; git checkout faec05035; cd ..
             cd timing; git checkout 91e5151d6; cd ..
             cd timinglibs; git checkout 3582f406; cd ..
             cd trigger; git checkout 6c55731b; cd ..
@@ -198,6 +198,9 @@ dbt-create.sh -n N21-07-27 27JulWorkDir_N0727Base
 cd 27JulWorkDir_N0727Base
 #
 cd sourcecode
+#
+git clone https://github.com/DUNE-DAQ/readout.git -b develop
+cd readout; git checkout faec05035; cd ..
 #
 git clone https://github.com/DUNE-DAQ/timing.git -b develop
 cd timing; git checkout 91e5151d6; cd ..
