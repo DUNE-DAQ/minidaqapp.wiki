@@ -4,18 +4,18 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  An alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using nightly builds as the basis for their software areas _now_ (so please read through Step 1, then look at the instructions at the bottom of the page).
 
-&#x1F53A;Please Note&#x1F53A; that as of 19-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed.
+&#x1F53A;Please Note&#x1F53A; that as of 26-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_.
 
 1. create a new software area 
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
    1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently. These instructions include that feature.
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
-   1. Here are the steps for checking out _daq-buildtools_ (&#x1F53A;New Tag on 20-Jul&#x1F53A;):
+   1. Here are the steps for checking out _daq-buildtools_ (&#x1F53A;New Tag on 26-Jul&#x1F53A;):
       ```
       cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
       git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
       cd daq-buildtools
-      git checkout 7db954a8  # New Tag on 20-Jul
+      git checkout 2cc2f818  # New Tag on 26-Jul
       ```
    1. Here are the steps for creating the new software area:
       ```
