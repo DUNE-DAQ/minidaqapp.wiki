@@ -194,8 +194,8 @@ Use these steps instead of #1.v and #2 above (once you have checked out the appr
 ```
 cd <directory_above_where_you_want_the_new_v2.8_software_area>
 source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-25 26JulWorkDir_N0725Base
-cd 26JulWorkDir_N0725Base
+dbt-create.sh -n N21-07-27 27JulWorkDir_N0727Base
+cd 27JulWorkDir_N0727Base
 #
 cd sourcecode
 #
