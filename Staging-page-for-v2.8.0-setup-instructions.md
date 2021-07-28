@@ -41,6 +41,7 @@ The following steps describe how to create a software area based on a recent nig
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b jcarcell/DQM-integration
@@ -63,16 +64,18 @@ The following steps describe how to create a software area based on a recent nig
             cd dfmodules; git checkout 67a420a53; cd ..
             cd dqm; git checkout 7e591eb63; cd ..
             cd flxlibs; git checkout 3cb22750; cd ..
+            cd integrationtest; git checkout johnfreeman/broader_logfile_error_checking; cd ..
             cd readout; git checkout 902bf798; cd ..
             cd trigger; git checkout ae24612eb; cd ..
             cd minidaqapp; git checkout 8b662fcd5; cd ..
             cd ..
         fi
         ```
-1. Setup the work environment; update the version of _nanorc_; and build the software (some of these will be 'no-op's when using the nightly base build)
+1. Setup the work environment; update the version of _nanorc_ and _integrationtest_; and build the software (some of these will be 'no-op's when using the nightly base build)
    ```
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
+   cd sourcecode/integrationtest ; pip install . ; cd ../../
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
