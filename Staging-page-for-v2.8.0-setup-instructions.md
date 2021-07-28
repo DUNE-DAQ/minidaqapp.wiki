@@ -76,7 +76,7 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             cd dataformats; git checkout 8ce2f7a0; cd ..
             cd dfmessages; git checkout c3431b4d; cd ..
             cd dfmodules; git checkout 67a420a53; cd ..
-            cd dqm; git checkout d7365db49; cd ..
+            cd dqm; git checkout 929a4023b; cd ..
             cd flxlibs; git checkout eab1018a; cd ..
             cd integrationtest; git checkout edb2e90ef2; cd ..
             cd ipm; git checkout 17ff2b50; cd ..
@@ -208,7 +208,7 @@ git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
 cd dfmodules; git checkout 67a420a53; cd ..
 #
 git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-cd dqm; git checkout d7365db49; cd ..
+cd dqm; git checkout 929a4023b; cd ..
 #
 git clone https://github.com/DUNE-DAQ/trigger.git -b develop
 cd trigger; git checkout ae24612eb; cd ..
