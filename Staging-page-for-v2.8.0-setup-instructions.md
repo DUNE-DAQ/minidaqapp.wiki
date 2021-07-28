@@ -61,6 +61,7 @@ The following steps describe how to create a software area based on a recent nig
             # finally, do the desired checkouts
             cd dfmodules; git checkout 67a420a53; cd ..
             cd dqm; git checkout 929a4023b; cd ..
+            cd readout; git checkout 902bf798; cd ..
             cd trigger; git checkout ae24612eb; cd ..
             cd minidaqapp; git checkout d15da1f0; cd ..
             cd ..
