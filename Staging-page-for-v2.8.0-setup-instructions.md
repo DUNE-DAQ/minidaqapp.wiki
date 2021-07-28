@@ -2,14 +2,14 @@
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
 
-The following steps describe how to use the official _dunedaq-v2.6.0_ release as the basis for your software area.  An alternative is to use a recent nightly build as the base for your software area.  Instructions for doing that are included [at the bottom of this page](#steps-for-creating-a-software-area-based-on-a-recent-nightly-build).  We recommend that people start using nightly builds as the basis for their software areas _now_ (so please read through Step 1, then look at the instructions at the bottom of the page).
+The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
 &#x1F53A;Please Note&#x1F53A; that as of 26-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_.
 
 1. create a new software area 
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
-   1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently. These instructions include that feature.
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
+   1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently. These instructions include that feature.
    1. Here are the steps for checking out _daq-buildtools_ (&#x1F53A;New Tag on 26-Jul&#x1F53A;):
       ```
       cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
@@ -21,10 +21,10 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
       ```
       cd <directory_above_where_you_want_the_new_v2.8_software_area>
       source <your_general_software_area>/daq-buildtools/env.sh
-      dbt-create.sh dunedaq-v2.6.0 <work_dir>
+      dbt-create.sh N21-07-28 <work_dir>
       cd <work_dir>
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. add the necessary repositories to the /sourcecode area. This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
+1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -38,22 +38,10 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/daq-cmake.git -b develop
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
-            git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
-            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
-            git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
-            git clone https://github.com/DUNE-DAQ/timing.git -b develop
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -71,22 +59,9 @@ The following steps describe how to use the official _dunedaq-v2.6.0_ release as
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd daq-cmake; git checkout 48ffb173; cd ..
-            cd appfwk; git checkout a258ed46; cd ..
-            cd dataformats; git checkout 8ce2f7a0; cd ..
-            cd dfmessages; git checkout c3431b4d; cd ..
             cd dfmodules; git checkout 67a420a53; cd ..
             cd dqm; git checkout 929a4023b; cd ..
-            cd flxlibs; git checkout eab1018a; cd ..
-            cd integrationtest; git checkout edb2e90ef2; cd ..
-            cd ipm; git checkout 17ff2b50; cd ..
-            cd nwqueueadapters; git checkout 0f56e97a8; cd ..
-            cd opmonlib; git checkout 2150758b; cd ..
-            cd readout; git checkout 13928cd3; cd ..
-            cd timing; git checkout e08ac693; cd ..
-            cd timinglibs; git checkout 953d7f5a; cd ..
             cd trigger; git checkout ae24612eb; cd ..
-            cd triggeralgs; git checkout cc5bc1bc; cd ..
             cd minidaqapp; git checkout d15da1f0; cd ..
             cd ..
         fi
@@ -188,37 +163,3 @@ How the 2 middle metrics are with respect to one another is useful to understand
 * `trigger_decisions` > `populated_trigger_ids` : when this condition persists, we might have some issue with the fragment generator: some requests are late to be processed by the fragment generator
 * `trigger_decisions` < `populated_trigger_ids` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
 -->
-
-### Steps for creating a software area based on a recent nightly build
-
-Use these steps instead of #1.v and #2 above (once you have checked out the appropriate version of _daq-buildtools_ using step 1.iv):
-
-```
-cd <directory_above_where_you_want_the_new_v2.8_software_area>
-source <your_general_software_area>/daq-buildtools/env.sh
-dbt-create.sh -n N21-07-28 28JulWorkDir_N0728Base
-cd 28JulWorkDir_N0728Base
-#
-cd sourcecode
-#
-git clone https://github.com/DUNE-DAQ/readout.git -b develop
-cd readout; git checkout 13928cd3; cd ..
-#
-git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-cd dfmodules; git checkout 67a420a53; cd ..
-#
-git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-cd dqm; git checkout 929a4023b; cd ..
-#
-git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-cd trigger; git checkout ae24612eb; cd ..
-#
-git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
-cd integrationtest; git checkout edb2e90ef2; cd ..
-#
-git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-cd minidaqapp; git checkout d15da1f0; cd ..
-#
-cd ..
-```
-Continue with step #3 above.
