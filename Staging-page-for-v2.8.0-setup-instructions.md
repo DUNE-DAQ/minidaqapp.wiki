@@ -4,9 +4,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
-&#x1F53A;Please Note&#x1F53A; that as of 26-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_.
+&#x1F53A;Please Note&#x1F53A; that as of 26-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_, if needed.
 
-1. create a new software area 
+1. create a new software area based on the 28-July nightly build (see step 1.v for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently. These instructions include that feature.
@@ -66,13 +66,10 @@ The following steps describe how to create a software area based on a recent nig
             cd ..
         fi
         ```
-1. Update the order in which packages are built; setup the work environment; update the version of _nanorc_; add the _integrationtest_ package to the python virtual environment; and build the software (some of these will be 'no-op's when using the nightly base build)
+1. Setup the work environment; update the version of _nanorc_; and build the software (some of these will be 'no-op's when using the nightly base build)
    ```
-   sed -i 's/"dfmessages" "dfmodules" "readout" "flxlibs" "trigemu"/"dfmessages" "trigemu"/' sourcecode/dbt-build-order.cmake
-   sed -i 's/"trigger" "influxopmon"/"trigger" "readout" "flxlibs" "dfmodules" "influxopmon"/' sourcecode/dbt-build-order.cmake
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
-   cd sourcecode/integrationtest ; pip install . ; cd ../../
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
