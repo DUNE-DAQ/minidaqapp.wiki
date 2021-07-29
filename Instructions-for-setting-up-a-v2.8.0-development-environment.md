@@ -74,7 +74,7 @@ The following steps describe how to create a software area based on a recent nig
             cd ..
         fi
         ```
-1. Setup the work environment; update the version of _nanorc_ and _integrationtest_; and build the software (some of these will be 'no-op's when using the nightly base build)
+1. Setup the work environment; update the version of _nanorc_ and _integrationtest_; and build the software (some of these may be 'no-op's based on the contents of the nightly base build)
    ```
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
