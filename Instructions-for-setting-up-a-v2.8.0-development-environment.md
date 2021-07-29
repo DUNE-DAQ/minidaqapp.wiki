@@ -1,6 +1,8 @@
 ### Instructions for setting up a v2.8.0 software area
 29-Jul-2021 - Work in progress (the following steps have been verified to work)
 
+[For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091).]
+
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
 &#x1F53A;Please Note&#x1F53A; that as of 26-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_, if needed.
