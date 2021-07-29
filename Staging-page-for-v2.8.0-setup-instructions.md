@@ -44,6 +44,7 @@ The following steps describe how to create a software area based on a recent nig
             git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -67,6 +68,7 @@ The following steps describe how to create a software area based on a recent nig
             cd integrationtest; git checkout 16b632eb; cd ..
             cd readout; git checkout ee3b3d3aa; cd ..
             cd trigger; git checkout ae24612eb; cd ..
+            cd triggeralgs; git checkout 60f80ffd1; cd ..
             cd minidaqapp; git checkout 9b58b4a9; cd ..
             cd ..
         fi
