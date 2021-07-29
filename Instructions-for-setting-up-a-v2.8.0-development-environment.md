@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-28-Jul-2021 - Work in progress (the following steps have been verified to work)
+29-Jul-2021 - Work in progress (the following steps have been verified to work)
 
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
@@ -43,7 +43,7 @@ The following steps describe how to create a software area based on a recent nig
             git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b jcarcell/DQM-integration
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
         ```
@@ -63,10 +63,10 @@ The following steps describe how to create a software area based on a recent nig
             cd dfmodules; git checkout 67a420a53; cd ..
             cd dqm; git checkout 7e591eb63; cd ..
             cd flxlibs; git checkout 3cb22750; cd ..
-            cd integrationtest; git checkout johnfreeman/broader_logfile_error_checking; cd ..
-            cd readout; git checkout 902bf798; cd ..
+            cd integrationtest; git checkout 16b632eb; cd ..
+            cd readout; git checkout ee3b3d3aa; cd ..
             cd trigger; git checkout ae24612eb; cd ..
-            cd minidaqapp; git checkout 8b662fcd5; cd ..
+            cd minidaqapp; git checkout 9b58b4a9; cd ..
             cd ..
         fi
         ```
