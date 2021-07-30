@@ -2,6 +2,8 @@
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.8.0 development environment]] for the official instructions.
 
 
+[For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091).]
+
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
 &#x1F53A;Please Note&#x1F53A; that as of 26-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_, if needed.
@@ -73,7 +75,7 @@ The following steps describe how to create a software area based on a recent nig
             cd ..
         fi
         ```
-1. Setup the work environment; update the version of _nanorc_ and _integrationtest_; and build the software (some of these will be 'no-op's when using the nightly base build)
+1. Setup the work environment; update the version of _nanorc_ and _integrationtest_; and build the software (some of these may be 'no-op's based on the contents of the nightly base build)
    ```
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
