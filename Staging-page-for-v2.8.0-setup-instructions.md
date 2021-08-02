@@ -66,7 +66,7 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd flxlibs; git checkout 8ea7fe3a; cd ..
+            cd flxlibs; git checkout 81e70cab; cd ..
             cd integrationtest; git checkout ca211f70; cd ..
             cd readout; git checkout bc37dd0d; cd ..
             cd minidaqapp; git checkout 9b58b4a9; cd ..
