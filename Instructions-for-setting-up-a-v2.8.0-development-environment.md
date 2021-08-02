@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-01-Aug-2021 - Work in progress (the following steps have been verified to work)
+02-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=0).]
 
@@ -72,11 +72,9 @@ The following steps describe how to create a software area based on a recent nig
             cd ..
         fi
         ```
-1. Setup the work environment; update the version of _nanorc_ and _integrationtest_; and build the software (some of these may be 'no-op's based on the contents of the nightly base build)
+1. Setup the work environment and build the software
    ```
    dbt-workarea-env
-   pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
-   cd sourcecode/integrationtest ; pip install . ; cd ../../
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/VAqNtn7bwuQtff3/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
