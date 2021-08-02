@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-29-Jul-2021 - Work in progress (the following steps have been verified to work)
+01-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=0).]
 
@@ -65,7 +65,7 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd flxlibs; git checkout 8ea7fe3a; cd ..
+            cd flxlibs; git checkout 81e70cab2; cd ..
             cd integrationtest; git checkout ca211f70; cd ..
             cd readout; git checkout bc37dd0d; cd ..
             cd minidaqapp; git checkout 9b58b4a9; cd ..
