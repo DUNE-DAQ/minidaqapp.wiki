@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-02-Aug-2021 - Work in progress (the following steps have been verified to work)
+03-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=641992019).]
 
@@ -45,8 +45,8 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
@@ -65,9 +65,9 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd flxlibs; git checkout 81e70cab2; cd ..
-            cd integrationtest; git checkout ca211f70; cd ..
-            cd readout; git checkout bc37dd0d; cd ..
+            cd dqm; git checkout 0f82c1677; cd ..
+            cd flxlibs; git checkout fe2d792c41; cd ..
+            cd readout; git checkout 0308e81d9; cd ..
             cd minidaqapp; git checkout 9b58b4a9; cd ..
             cd ..
         fi
