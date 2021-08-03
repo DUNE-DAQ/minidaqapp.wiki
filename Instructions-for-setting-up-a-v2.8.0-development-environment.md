@@ -45,6 +45,7 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
@@ -65,6 +66,7 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
+            cd appfwk; git checkout cce25fd2e; cd ..
             cd dqm; git checkout 0f82c1677; cd ..
             cd flxlibs; git checkout fe2d792c41; cd ..
             cd readout; git checkout 0308e81d9; cd ..
