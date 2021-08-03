@@ -68,8 +68,8 @@ The following steps describe how to create a software area based on a recent nig
             # finally, do the desired checkouts
             cd appfwk; git checkout cce25fd2e; cd ..
             cd dqm; git checkout 0f82c1677; cd ..
-            cd flxlibs; git checkout fe2d792c41; cd ..
-            cd readout; git checkout 0308e81d9; cd ..
+            cd flxlibs; git checkout c001b2e38; cd ..
+            cd readout; git checkout cce25fd2e7; cd ..
             cd minidaqapp; git checkout 9b58b4a9; cd ..
             cd ..
         fi
