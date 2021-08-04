@@ -72,8 +72,8 @@ The following steps describe how to create a software area based on a recent nig
             # finally, do the desired checkouts
             cd appfwk; git checkout 3bc73fd95; cd ..
             cd dfmodules; git checkout 87ae400f6; cd ..
-            cd dqm; git checkout 0f82c16775; cd ..
-            cd flxlibs; git checkout 8e6521b66; cd ..
+            cd dqm; git checkout 40bccce0; cd ..
+            cd flxlibs; git checkout 6d929a733e; cd ..
             cd readout; git checkout bf9fed9c2; cd ..
             cd timing; git checkout cd50ab28a; cd ..
             cd timinglibs; git checkout 914992375; cd ..
