@@ -72,9 +72,10 @@ The following steps describe how to create a software area based on a recent nig
             cd ..
         fi
         ```
-1. Setup the work environment and build the software
+1. Setup the work environment, update the version of _nanorc_, and build the software
    ```
    dbt-workarea-env
+   pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
