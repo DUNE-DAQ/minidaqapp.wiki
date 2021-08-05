@@ -46,6 +46,7 @@ The following steps describe how to create a software area based on a recent nig
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
@@ -66,6 +67,7 @@ The following steps describe how to create a software area based on a recent nig
         else
             # finally, do the desired checkouts
             cd dqm; git checkout 1e313c569; cd ..
+            cd dfmodules; git checkout 80e29a887; cd ..
             cd readout; git checkout 0bbb785f90; cd ..
             cd timing; git checkout f3434e24d5; cd ..
             cd minidaqapp; git checkout 9b58b4a9d; cd ..
