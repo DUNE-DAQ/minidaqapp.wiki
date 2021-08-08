@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-05-Aug-2021 - Work in progress (the following steps have been verified to work)
+08-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=641992019).]
 
@@ -11,7 +11,7 @@
 
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
-&#x1F53A;Please Note&#x1F53A; that as of 26-Jul-2021, we need to start using a recent version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_, if needed.
+&#x1F53A;Please Note&#x1F53A; that as of 06-Aug-2021, there is a new version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_, if needed.
 
 1. create a new software area based on the 28-July nightly build (see step 1.v for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
@@ -22,13 +22,13 @@ The following steps describe how to create a software area based on a recent nig
       cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
       git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
       cd daq-buildtools
-      git checkout 2cc2f818  # New Tag on 26-Jul
+      git checkout 7ef1126a  # New Tag on 06-Aug
       ```
    1. Here are the steps for creating the new software area:
       ```
       cd <directory_above_where_you_want_the_new_v2.8_software_area>
       source <your_general_software_area>/daq-buildtools/env.sh
-      dbt-create.sh -n N21-08-05 <work_dir>
+      dbt-create.sh -n N21-08-08 <work_dir>
       cd <work_dir>
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
@@ -45,10 +45,6 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/readout.git -b develop
-            git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -66,10 +62,6 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dqm; git checkout 1e313c569; cd ..
-            cd dfmodules; git checkout 80e29a887; cd ..
-            cd readout; git checkout 0bbb785f90; cd ..
-            cd timing; git checkout f3434e24d5; cd ..
             cd minidaqapp; git checkout 9b58b4a9d; cd ..
             cd ..
         fi
