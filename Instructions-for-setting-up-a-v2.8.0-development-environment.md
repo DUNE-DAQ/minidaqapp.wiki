@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-08-Aug-2021 - Work in progress (the following steps have been verified to work)
+09-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=641992019).]
 
@@ -13,22 +13,20 @@ The following steps describe how to create a software area based on a recent nig
 
 &#x1F53A;Please Note&#x1F53A; that as of 06-Aug-2021, there is a new version of _daq-buildtools_. As part of that, step 1 in these instructions has changed. Please update your copy of _daq-buildtools_, if needed.
 
-1. create a new software area based on the 28-July nightly build (see step 1.v for the exact `dbt-create` command to use)
+1. create a new software area based on the 9-August nightly build (see step 1.v for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. It is recommended to clone the _daq-buildtools_ repository _outside_ of any dunedaq v2.8 software area so that it can be used for multiple software areas and can be updated independently. These instructions include that feature.
-   1. Here are the steps for checking out _daq-buildtools_ (&#x1F53A;New Tag on 26-Jul&#x1F53A;):
+   1. Here are the steps for checking out _daq-buildtools_ (&#x1F53A;New Tag on 3-Aug&#x1F53A;):
       ```
       cd <your_general_software_area>  # whatever directory you use for cloning general-purpose repos
-      git clone http://github.com/DUNE-DAQ/daq-buildtools -b develop
-      cd daq-buildtools
-      git checkout 7ef1126a  # New Tag on 06-Aug
+      git clone http://github.com/DUNE-DAQ/daq-buildtools -b v4.0.0  # Tag for the upcoming dunedaq-v2.8.0 frozen release
       ```
    1. Here are the steps for creating the new software area:
       ```
       cd <directory_above_where_you_want_the_new_v2.8_software_area>
       source <your_general_software_area>/daq-buildtools/env.sh
-      dbt-create.sh -n N21-08-08 <work_dir>
+      dbt-create.sh -n N21-08-09 <work_dir>
       cd <work_dir>
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
