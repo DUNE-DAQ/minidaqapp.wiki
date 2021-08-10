@@ -12,7 +12,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
-&#x1F53A;Please Note&#x1F53A; that as of 10-Aug-2021, there is a tagged version of _daq-buildtools_. To make use of it, step 1 in these instructions has changed. 
+&#x1F53A;Please Note&#x1F53A; that as of 10-Aug-2021, there is a tagged version of _daq-buildtools_. To take advantage of it, step 1 in these instructions has changed. 
 
 1. create a new software area based on the 10-Aug nightly build (see step 1.iii for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
