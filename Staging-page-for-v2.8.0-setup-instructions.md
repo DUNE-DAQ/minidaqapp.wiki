@@ -69,9 +69,9 @@ The following steps describe how to create a software area based on a recent nig
         else
             # finally, do the desired checkouts
             cd dqm; git checkout ec4439238; cd ..
-            cd nwqueueadapters; git checkout bda15101b; cd ..
+            cd nwqueueadapters; git checkout 0365b7606; cd ..
             cd opmonlib; git checkout v1.3.2; cd ..
-            cd readout; git checkout 02330c577; cd ..
+            cd readout; git checkout b6eab92e2; cd ..
             cd timing; git checkout ce2269324; cd ..
             cd timinglibs; git checkout 8e2b8edfe; cd ..
             cd trigger; git checkout 8bf98a58d; cd ..
