@@ -12,7 +12,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
-&#x1F53A;Please Note&#x1F53A; that as of 11-Aug-2021, some of the _dunedaq_ software repos have switched from _public_ to _private_ access.  This means that we may need to create an SSH key, add it to our GitHub account, etc, as described in step 2.i.
+&#x1F53A;Please Note&#x1F53A; that as of 11-Aug-2021, some of the _dunedaq_ software repos have switched from _public_ to _private_ access.  This means that we may need to create an SSH key, add it to our GitHub account, etc, as described in step 2.i below.
 
 &#x1F53A;Please Note&#x1F53A; that as of 10-Aug-2021, there is a tagged version of _daq-buildtools_. To take advantage of it, step 1 in these instructions has changed. 
 
