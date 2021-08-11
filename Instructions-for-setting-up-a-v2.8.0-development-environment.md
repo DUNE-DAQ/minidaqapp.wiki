@@ -11,6 +11,10 @@
 
 The following steps describe how to create a software area based on a recent nightly build of the _dunedaq_ software suite.
 
+<!--
+&#x1F53A;Please Note&#x1F53A; that as of 11-Aug-2021, some of the _dunedaq_ software repos have switched from _public_ to _private_ access.  This means that we may need to create an SSH key, add it to our GitHub account, etc, as described in step 2.i below.
+-->
+
 &#x1F53A;Please Note&#x1F53A; that as of 10-Aug-2021, there is a tagged version of _daq-buildtools_. To take advantage of it, step 1 in these instructions has changed. 
 
 1. create a new software area based on the 10-Aug nightly build (see step 1.iii for the exact `dbt-create` command to use)
@@ -24,7 +28,10 @@ The following steps describe how to create a software area based on a recent nig
       dbt-create.sh -n N21-08-10 <work_dir>
       cd <work_dir>
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
+1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.ii alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.ii and 2.iii) will give you recent code that has been verified to build and run. 
+   1. [This Step Is Not Currently Needed, given the repositories suggested below] add the appropriate SSH key to your environment so that you can authenticate with GitHub and access private _dunedaq_ repositories
+       * please see the following links for creating an SSH key and adding it to your GitHub account:  [generating](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and [adding](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
+       * to add the SSH key to your environment, you can use steps like `ssh-agent bash; ssh-add $HOME/.ssh/<key_name>`
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -40,9 +47,11 @@ The following steps describe how to create a software area based on a recent nig
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -61,10 +70,12 @@ The following steps describe how to create a software area based on a recent nig
         else
             # finally, do the desired checkouts
             cd dqm; git checkout ec4439238; cd ..
-            cd nwqueueadapters; git checkout bda15101b; cd ..
-            cd readout; git checkout 02330c577; cd ..
+            cd nwqueueadapters; git checkout 0365b7606; cd ..
+            cd opmonlib; git checkout v1.3.2; cd ..
+            cd readout; git checkout b6eab92e2; cd ..
             cd timing; git checkout ce2269324; cd ..
             cd timinglibs; git checkout 8e2b8edfe; cd ..
+            cd trigger; git checkout 8bf98a58d; cd ..
             cd minidaqapp; git checkout c4f3a272; cd ..
             cd ..
         fi
