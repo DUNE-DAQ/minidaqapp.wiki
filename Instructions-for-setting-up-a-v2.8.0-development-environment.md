@@ -82,7 +82,7 @@ The following steps describe how to create a software area based on a recent nig
             cd timing; git checkout 34199af81; cd ..
             cd timinglibs; git checkout 8e2b8edfe; cd ..
             cd trigger; git checkout 8bf98a58d; cd ..
-            cd minidaqapp; git checkout c4f3a272; cd ..
+            cd minidaqapp; git checkout a2ed9387; cd ..
             cd ..
         fi
         ```
