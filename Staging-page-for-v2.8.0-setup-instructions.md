@@ -78,17 +78,19 @@ The following steps describe how to create a software area based on a recent nig
             cd nwqueueadapters; git checkout 0365b7606; cd ..
             cd opmonlib; git checkout v1.3.2; cd ..
             cd readout; git checkout 53b16c0844; cd ..
-            cd timing; git checkout ce2269324; cd ..
+            cd timing; git checkout 34199af81; cd ..
             cd timinglibs; git checkout 8e2b8edfe; cd ..
             cd trigger; git checkout 8bf98a58d; cd ..
             cd minidaqapp; git checkout c4f3a272; cd ..
             cd ..
         fi
         ```
-1. Setup the work environment, update the version of _nanorc_, and build the software
+1. Setup the work environment, update the version of _nanorc_, update the version of uhal, and build the software
    ```
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
+   sed -i 's,/packages",/packages"\n    "/cvmfs/dunedaq.opensciencegrid.org/products",' dbt-settings
+   sed -i 's/uhal.*v2_8_0/uhal v2_8_1/' dbt-settings
    dbt-build.sh
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
