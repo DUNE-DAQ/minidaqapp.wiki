@@ -18,7 +18,7 @@ The following steps describe how to create a software area based on a recent nig
 
 &#x1F53A;Please Note&#x1F53A; that as of 10-Aug-2021, there is a tagged version of _daq-buildtools_. To take advantage of it, step 1 in these instructions has changed. 
 
-1. create a new software area based on the 10-Aug nightly build (see step 1.iii for the exact `dbt-create` command to use)
+1. create a new software area based on the 12-Aug nightly build (see step 1.iii for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://github.com/DUNE-DAQ/daq-buildtools/blob/develop/docs/README.md)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. Here are the steps for creating the new software area:
@@ -26,7 +26,7 @@ The following steps describe how to create a software area based on a recent nig
       cd <directory_above_where_you_want_the_new_v2.8_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt v4.0.0
-      dbt-create.sh -n N21-08-10 <work_dir>
+      dbt-create.sh -n N21-08-12 <work_dir>
       cd <work_dir>
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.ii alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.ii and 2.iii) will give you recent code that has been verified to build and run. 
@@ -46,16 +46,8 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
-            git clone https://github.com/DUNE-DAQ/opmonlib.git -b develop
-            git clone https://github.com/DUNE-DAQ/readout.git -b develop
-            git clone https://github.com/DUNE-DAQ/timing.git -b develop
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
+            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+            git clone https://github.com/DUNE-DAQ/logging.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -73,16 +65,8 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dfmessages; git checkout bdabb8fd7; cd ..
-            cd dfmodules; git checkout 6bfbc7835; cd ..
-            cd dqm; git checkout ec4439238; cd ..
-            cd flxlibs; git checkout 86107667f; cd ..
-            cd nwqueueadapters; git checkout bde7c1ebc; cd ..
-            cd opmonlib; git checkout v1.3.2; cd ..
-            cd readout; git checkout 53b16c0844; cd ..
-            cd timing; git checkout 34199af81; cd ..
-            cd timinglibs; git checkout 8e2b8edfe; cd ..
-            cd trigger; git checkout 8bf98a58d; cd ..
+            cd integrationtest; git checkout philiprodrigues/multirun; cd ..
+            cd logging; git checkout 8f6669b6; cd ..
             cd minidaqapp; git checkout a2ed9387; cd ..
             cd ..
         fi
