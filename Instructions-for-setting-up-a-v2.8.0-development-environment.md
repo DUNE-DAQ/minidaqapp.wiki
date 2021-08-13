@@ -46,7 +46,6 @@ The following steps describe how to create a software area based on a recent nig
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/logging.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
@@ -67,19 +66,18 @@ The following steps describe how to create a software area based on a recent nig
         else
             # finally, do the desired checkouts
             cd dqm; git checkout a10ea7491; cd ..
-            cd integrationtest; git checkout v1.2.0; cd ..
             cd logging; git checkout 8f6669b6; cd ..
             cd minidaqapp; git checkout 3bfb3a1c2; cd ..
             cd timinglibs; git checkout 379ebf23f; cd ..
             cd ..
         fi
         ```
-1. Setup the work environment, update the version of _nanorc_, build the software, and update the version of _integrationtest_
+1. Setup the work environment, update the versions of _nanorc_ and _integrationtest_, and build the software
    ```
    dbt-workarea-env
    pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
+   pip install -U https://github.com/DUNE-DAQ/integrationtest/archive/develop.zip
    dbt-build.sh
-   cd sourcecode/integrationtest; pip install .; cd ../..
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
