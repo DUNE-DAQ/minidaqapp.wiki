@@ -46,9 +46,11 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
             git clone https://github.com/DUNE-DAQ/logging.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             cd ..
         fi
         ```
@@ -65,19 +67,19 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd integrationtest; git checkout philiprodrigues/multirun; cd ..
+            cd dqm; git checkout a10ea7491; cd ..
+            cd integrationtest; git checkout v1.2.0; cd ..
             cd logging; git checkout 8f6669b6; cd ..
-            cd minidaqapp; git checkout a2ed9387; cd ..
+            cd minidaqapp; git checkout 3bfb3a1c2; cd ..
+            cd timinglibs; git checkout 379ebf23f; cd ..
             cd ..
         fi
         ```
-1. Update the version of uhal, setup the work environment, update the version of _nanorc_, and build the software
+1. Setup the work environment, build the software, and update the version of _integrationtest_
    ```
-   sed -i 's,/packages",/packages"\n    "/cvmfs/dunedaq.opensciencegrid.org/products",' dbt-settings
-   sed -i 's/uhal.*v2_8_0/uhal v2_8_1/' dbt-settings
    dbt-workarea-env
-   pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
    dbt-build.sh
+   cd sourcecode/integrationtest; pip install .; cd ../..
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
