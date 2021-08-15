@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-13-Aug-2021 - Work in progress (the following steps have been verified to work)
+14-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=641992019).]
 
@@ -69,7 +69,7 @@ The following steps describe how to create a software area based on a recent nig
             cd dqm; git checkout a10ea7491; cd ..
             cd dfmodules; git checkout f1cd2d48; cd ..
             cd logging; git checkout 8f6669b6; cd ..
-            cd minidaqapp; git checkout 384e261d8; cd ..
+            cd minidaqapp; git checkout e749df4e3; cd ..
             cd timinglibs; git checkout e5307ca49; cd ..
             cd ..
         fi
