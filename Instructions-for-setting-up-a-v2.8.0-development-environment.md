@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-14-Aug-2021 - Work in progress (the following steps have been verified to work)
+16-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=641992019).]
 
@@ -45,11 +45,14 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/logging.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             cd ..
         fi
         ```
@@ -66,11 +69,14 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dqm; git checkout a10ea7491; cd ..
             cd dfmodules; git checkout f1cd2d48; cd ..
+            cd dqm; git checkout a10ea7491; cd ..
             cd logging; git checkout 8f6669b6; cd ..
             cd minidaqapp; git checkout e749df4e3; cd ..
-            cd timinglibs; git checkout e5307ca49; cd ..
+            cd nwqueueadapters; git checkout v1.4.0; cd ..
+            cd timing; git checkout 302f25c1; cd ..
+            cd timinglibs; git checkout d349b3b06; cd ..
+            cd trigger; git checkout v1.1.0; cd ..
             cd ..
         fi
         ```
