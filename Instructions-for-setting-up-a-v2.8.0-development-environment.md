@@ -75,14 +75,14 @@ The following steps describe how to create a software area based on a recent nig
             # finally, do the desired checkouts
             cd dataformats; git checkout v3.0.0; cd ..
             cd dfmessages; git checkout v2.2.0; cd ..
-            cd dfmodules; git checkout 53af26746; cd ..
+            cd dfmodules; git checkout v2.2.0; cd ..
             cd dqm; git checkout v1.0.0; cd ..
             cd flxlibs; git checkout v1.2.1; cd ..
             cd logging; git checkout 8f6669b6; cd ..
             cd minidaqapp; git checkout v4.0.0; cd ..
             cd nwqueueadapters; git checkout v1.4.0; cd ..
             cd readout; git checkout v1.4.1; cd ..
-            cd timing; git checkout 65711f250; cd ..
+            cd timing; git checkout v5.5.0; cd ..
             cd timinglibs; git checkout v1.2.0; cd ..
             cd trigger; git checkout v1.1.0; cd ..
             cd ..
