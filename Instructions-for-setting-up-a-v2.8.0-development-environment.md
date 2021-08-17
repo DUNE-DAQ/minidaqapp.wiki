@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-16-Aug-2021 - Work in progress (the following steps have been verified to work)
+17-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=641992019).]
 
@@ -49,6 +49,7 @@ The following steps describe how to create a software area based on a recent nig
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/logging.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
@@ -76,12 +77,13 @@ The following steps describe how to create a software area based on a recent nig
             cd dfmessages; git checkout v2.2.0; cd ..
             cd dfmodules; git checkout 53af26746; cd ..
             cd dqm; git checkout v1.0.0; cd ..
+            cd flxlibs; git checkout v1.2.1; cd ..
             cd logging; git checkout 8f6669b6; cd ..
             cd minidaqapp; git checkout v4.0.0; cd ..
             cd nwqueueadapters; git checkout v1.4.0; cd ..
-            cd readout; git checkout 53b16c084; cd ..
-            cd timing; git checkout 302f25c19; cd ..
-            cd timinglibs; git checkout d349b3b06; cd ..
+            cd readout; git checkout v1.4.1; cd ..
+            cd timing; git checkout 65711f250; cd ..
+            cd timinglibs; git checkout v1.2.0; cd ..
             cd trigger; git checkout v1.1.0; cd ..
             cd ..
         fi
