@@ -147,6 +147,19 @@ When running with _nanorc_, metrics reports appear in the `info_*.json` files th
 
 _Returning soon..._
 
+### Compile errors with `nwqueueadapters`
+
+In some rare circumstances, you may get compile errors like this:
+
+```
+In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkToQueue.hpp:19,
+                 from .../sourcecode/nwqueueadapters/include/nwqueueadapters/AdapterMacros.hpp:14,
+                 from .../sourcecode/dfmessages/plugins/TriggerDecisionTokenNQ.cpp:10:
+.../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkObjectReceiver.hpp:14:10: fatal error: nwqueueadapters/networkobjectreceiver/Nljs.hpp: No such file or directory
+```
+
+If this occurs, simply re-run `dbt-build.sh`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
+
 <!--
 Here are suggested steps for enabling TRACE debug statements:
 * `export TRACE_FILE=<MyTopDir>/log/<MyUserName>_dunedaq.trace`
