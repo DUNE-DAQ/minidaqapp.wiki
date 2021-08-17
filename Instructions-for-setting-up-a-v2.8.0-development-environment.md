@@ -45,11 +45,14 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/logging.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
@@ -69,12 +72,15 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dfmodules; git checkout f1cd2d48; cd ..
-            cd dqm; git checkout a10ea7491; cd ..
+            cd dataformats; git checkout v3.0.0; cd ..
+            cd dfmessages; git checkout v2.2.0; cd ..
+            cd dfmodules; git checkout 53af26746; cd ..
+            cd dqm; git checkout v1.0.0; cd ..
             cd logging; git checkout 8f6669b6; cd ..
-            cd minidaqapp; git checkout e749df4e3; cd ..
+            cd minidaqapp; git checkout v4.0.0; cd ..
             cd nwqueueadapters; git checkout v1.4.0; cd ..
-            cd timing; git checkout 302f25c1; cd ..
+            cd readout; git checkout 53b16c084; cd ..
+            cd timing; git checkout 302f25c19; cd ..
             cd timinglibs; git checkout d349b3b06; cd ..
             cd trigger; git checkout v1.1.0; cd ..
             cd ..
