@@ -46,11 +46,18 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
-            git clone https://github.com/DUNE-DAQ/integrationtest.git -b develop
+            git clone https://github.com/DUNE-DAQ/flxlibs.git -b develop
             git clone https://github.com/DUNE-DAQ/logging.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             cd ..
         fi
         ```
@@ -67,19 +74,27 @@ The following steps describe how to create a software area based on a recent nig
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dqm; git checkout a10ea7491; cd ..
-            cd integrationtest; git checkout v1.2.0; cd ..
+            cd dataformats; git checkout v3.0.0; cd ..
+            cd dfmessages; git checkout v2.2.0; cd ..
+            cd dfmodules; git checkout v2.2.0; cd ..
+            cd dqm; git checkout v1.0.0; cd ..
+            cd flxlibs; git checkout v1.2.1; cd ..
             cd logging; git checkout 8f6669b6; cd ..
-            cd minidaqapp; git checkout 3bfb3a1c2; cd ..
-            cd timinglibs; git checkout 379ebf23f; cd ..
+            cd minidaqapp; git checkout v4.0.0; cd ..
+            cd nwqueueadapters; git checkout v1.4.0; cd ..
+            cd readout; git checkout v1.4.1; cd ..
+            cd timing; git checkout v5.5.0; cd ..
+            cd timinglibs; git checkout v1.2.0; cd ..
+            cd trigger; git checkout v1.1.0; cd ..
             cd ..
         fi
         ```
-1. Setup the work environment, build the software, and update the version of _integrationtest_
+1. Setup the work environment, update the versions of _nanorc_ and _integrationtest_, and build the software
    ```
    dbt-workarea-env
+   pip install -U https://github.com/DUNE-DAQ/nanorc/archive/develop.zip
+   pip install -U https://github.com/DUNE-DAQ/integrationtest/archive/develop.zip
    dbt-build.sh
-   cd sourcecode/integrationtest; pip install .; cd ../..
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
@@ -132,6 +147,19 @@ When running with _nanorc_, metrics reports appear in the `info_*.json` files th
 ### Steps to enable and view TRACE debug messages 
 
 _Returning soon..._
+
+### Compile errors with `nwqueueadapters`
+
+In some rare circumstances, you may get compile errors like this:
+
+```
+In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkToQueue.hpp:19,
+                 from .../sourcecode/nwqueueadapters/include/nwqueueadapters/AdapterMacros.hpp:14,
+                 from .../sourcecode/dfmessages/plugins/TriggerDecisionTokenNQ.cpp:10:
+.../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkObjectReceiver.hpp:14:10: fatal error: nwqueueadapters/networkobjectreceiver/Nljs.hpp: No such file or directory
+```
+
+If this occurs, simply re-run `dbt-build.sh`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
 
 <!--
 Here are suggested steps for enabling TRACE debug statements:
