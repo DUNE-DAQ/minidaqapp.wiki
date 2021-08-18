@@ -13,7 +13,11 @@
 
 1. create a new software area using the [instructions for dunedaq-v2.8.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.8.0`; `dbt-create.sh dunedaq-v2.8.0 <work_dir>`; `cd <work_dir>`)
    * Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. add the necessary repositories to the /sourcecode area.  Since v2.8.0 has just been released, there aren't any packages that *need* to be added to the /sourcecode area, but we'll add a couple as examples.  (If you prefer, you can skip this step.)
+1. Setup the work environment
+   ```
+   dbt-workarea-env
+   ```
+1. add the necessary repositories to the /sourcecode area and build the software.  Since v2.8.0 has just been released, there aren't any packages that *need* to be added to the /sourcecode area, but we'll add a couple as examples.  (If you prefer, you can skip this step.)
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -31,6 +35,10 @@
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
+        ```
+   1. build the software
+        ```
+        dbt-build.sh
         ```
 <!--
 1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.ii alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.ii and 2.iii) will give you recent code that has been verified to build and run. 
@@ -94,12 +102,7 @@
         fi
         ```
 -->
-3. Setup the work environment and build the software
-   ```
-   dbt-workarea-env
-   dbt-build.sh
-   ```
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
+4. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
@@ -117,7 +120,7 @@
    * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
    * `setup_dbt dunedaq-v2.8.0`
    * `dbt-workarea-env`
-   * `dbt-build.sh`
+   * `dbt-build.sh`  # if needed
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
