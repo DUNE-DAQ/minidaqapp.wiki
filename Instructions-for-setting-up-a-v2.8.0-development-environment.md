@@ -27,8 +27,8 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v2.8.0 # or -b develop
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.8.0 # or -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
         ```
