@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.0 software area
-18-Aug-2021 - Work in progress (the following steps have been verified to work)
+19-Aug-2021 - Work in progress (the following steps have been verified to work)
 
 [For reference, here is the tag collector spreadsheet for v2.8.0:  [https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091](https://docs.google.com/spreadsheets/d/1A-r7gVCYf5yGpxJDVfnEArpu8zibig3UJoTlNF-q7uI/edit#gid=255871091). And, here is a link to an initial test result spreadsheet: [v2.8.0 test spreadsheet](https://docs.google.com/spreadsheets/d/1GPHqAmLtI6vM0qKuA7puPeXj5BBLzaSA8bOe0Y2qeDk/edit#gid=641992019).]
 
@@ -167,6 +167,18 @@ In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/Net
 ```
 
 If this occurs, simply re-run `dbt-build.sh`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
+
+### Occasional command timeouts at the start of the day
+
+Many people have noticed that the first attempt (or first few attempts) to run a MiniDAQ system with _nanorc_ on a given computer system, after being away for a while, can experience timeouts waiting for the commands to be delivered to the `daq_applications`.  This is still being investigated, and there are a couple of options:  simply try again, or increase the time that _nanorc_ waits for replies by using its `--timeout <value>` option.
+
+### Persistent trouble delivering commands to processes on the NP04 DAQ cluster
+
+This is likely because the HTTP proxy environmental variables have not been unset.  Please try
+
+* `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`
+
+and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
 
 <!--
 Here are suggested steps for enabling TRACE debug statements:
