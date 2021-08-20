@@ -14,7 +14,11 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 1. create a new software area using the [instructions for dunedaq-v2.8.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.8.0`; `dbt-create.sh dunedaq-v2.8.0 <work_dir>`; `cd <work_dir>`)
    * Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. add the necessary repositories to the /sourcecode area.  Since v2.8.0 has just been released, there aren't any packages that *need* to be added to the /sourcecode area, but we'll add a couple as examples.  (If you prefer, you can skip this step.)
+1. Setup the work environment
+   ```
+   dbt-workarea-env
+   ```
+1. add the necessary repositories to the /sourcecode area and build the software.  Since v2.8.0 has just been released, there aren't any packages that *need* to be added to the /sourcecode area, but we'll add a couple as examples.  (If you prefer, you can skip this step.)
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -28,10 +32,14 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v2.8.0 # or -b develop
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.8.0 # or -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
+        ```
+   1. build the software
+        ```
+        dbt-build.sh
         ```
 <!--
 1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.ii alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.ii and 2.iii) will give you recent code that has been verified to build and run. 
@@ -95,12 +103,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         fi
         ```
 -->
-3. Setup the work environment and build the software
-   ```
-   dbt-workarea-env
-   dbt-build.sh
-   ```
-1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
+4. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
    * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
@@ -118,7 +121,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
    * `setup_dbt dunedaq-v2.8.0`
    * `dbt-workarea-env`
-   * `dbt-build.sh`
+   * `dbt-build.sh`  # if needed
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
@@ -145,6 +148,10 @@ An example is:
 h5dump-shared -d TriggerRecord00001/TPC/APA000/Link00 -bLE -o old.bin swtest_run000500_0000_eflumerf_20210512T133557.hdf5 
 ```
 
+### Sample integration tests
+
+There are a few integration tests available in the _integtest_ directory of the _dfmodules_ package.  To run them, we suggest adding the _dfmodules_ package to your software area, rebuilding your area, `cd sourcecode/dfmodules/integtest`, and cat the README file to view the suggestions listed within it.  (Those suggestions are along the lines of downloading an appropriate input data file and running a test with a command like `pytest -s four_process_quick_test.py --frame-file $PWD/frames.bin`.)
+
 ### Description of available metrics
 
 When running with _nanorc_, metrics reports appear in the `info_*.json` files that are produced (e.g. `info_dataflow_<portno>.json`).
@@ -165,6 +172,18 @@ In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/Net
 ```
 
 If this occurs, simply re-run `dbt-build.sh`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
+
+### Occasional command timeouts at the start of the day
+
+Many people have noticed that the first attempt (or first few attempts) to run a MiniDAQ system with _nanorc_ on a given computer system, after being away for a while, can experience timeouts waiting for the commands to be delivered to the `daq_applications`.  This is still being investigated, and there are a couple of options:  simply try again, or increase the time that _nanorc_ waits for replies by using its `--timeout <value>` option.
+
+### Persistent trouble delivering commands to processes on the NP04 DAQ cluster
+
+This is likely because the HTTP proxy environmental variables have not been unset.  Please try
+
+* `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`
+
+and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
 
 <!--
 Here are suggested steps for enabling TRACE debug statements:
