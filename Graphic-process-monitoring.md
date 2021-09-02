@@ -34,9 +34,21 @@ Whatever solution you use to add the proxy, the settings will be
  - no usernames or password should be required
 
 The last thing to do is to connect to the CERN grafana server at the address [http://np04-srv-009:3000](http://np04-srv-009:3000)
+If you never logged in your page should look more or less like this ![Grafana login](https://user-images.githubusercontent.com/31312964/131863191-f219e9f3-a1d4-426c-98a9-28c6b0e8ddf6.png)
+
+At this point, follow the procedure and create your account, then log in and start using the dashboards. 
+
+## Grafana dashboards
 
 
 ## Useful options for configuration
 
 
 
+## How to get the credentials for the CERN grafana
+
+The username and password for this server has to be given to you. 
+Pop a message to `#np04-daq-integration` slack channel and someone will email you the email to set the credential. 
+You will receive an email with a link to create your account. 
+It is possible that the link you will receive will start with `localhost:` in that case the link might not work. 
+Just copy it in your browser with the SOCKS proxy, and replace localhost with `np04-srv-009`, it should work.
