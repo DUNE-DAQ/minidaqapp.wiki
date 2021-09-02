@@ -40,6 +40,12 @@ If you don't have your credentials, which are specific for this server, follow t
 
 ## Grafana dashboards
 
+Once you log in you should see something like
+![Grafana homepage](https://user-images.githubusercontent.com/31312964/131866198-128901c3-5c9b-4f9c-a675-f12c62dd91fb.png)
+From here you select your desired dashboard(s) and start monitoring your process. 
+The dashboard can be open either before or after you started the process: it does not matter because the intermediate database is always online. 
+
+The whole thing is rather intuitive yet documentation is available [here](https://grafana.com/docs/grafana/latest/dashboards/?pg=docs).
 
 ## Useful options for configuration
 
