@@ -30,6 +30,7 @@ Whatever solution you use to add the proxy, the settings will be
  - host: localhost
  - port: 8080
  - no usernames or password should be required
+ - [note from Kurt: choose Proxy Type of SOCKS5, and ensure that the "Send DNS through SOCKS5 proxy" selection is ON]
 
 The last thing to do is to connect to the CERN grafana server at the address [http://np04-srv-009:3000](http://np04-srv-009:3000) via the configured browser. 
 
