@@ -49,7 +49,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout v4.0.0; cd ..
+            cd minidaqapp; git checkout 2046a0e29; cd ..
             cd readout; git checkout 4b7a2d67a; cd ..
             cd ..
         fi
