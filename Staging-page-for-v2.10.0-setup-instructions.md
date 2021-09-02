@@ -8,39 +8,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 1. create a new software area using the [instructions for dunedaq-v2.8.0](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools) (very roughly: verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_, `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`; `setup_dbt dunedaq-v2.8.0`; `dbt-create.sh dunedaq-v2.8.0 <work_dir>`; `cd <work_dir>`)
    * Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. Setup the work environment
-   ```
-   dbt-workarea-env
-   ```
-<!--
-1. add the necessary repositories to the /sourcecode area and build the software.  Since v2.8.0 has just been released, there aren't any packages that *need* to be added to the /sourcecode area, but we'll add a couple as examples.  (If you prefer, you can skip this step.)
-   1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
-        ```
-        # change directory to the "sourcecode" subdir, if possible and needed
-        if [[ -d "sourcecode" ]]; then
-            cd sourcecode
-        fi
-        # double-check that we're in the correct subdir
-        current_subdir=`echo ${PWD} | xargs basename`
-        if [[ "$current_subdir" != "sourcecode" ]]; then
-            echo ""
-            echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
-        else
-            # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v2.8.0  # or develop
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.8.0  # or develop
-            cd ..
-        fi
-        ```
-   1. build the software
-        ```
-        dbt-build.sh
-        ```
--->
 1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.ii alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.ii and 2.iii) will give you recent code that has been verified to build and run. 
-   1. [This First Step Is Not Currently Needed, but it is included in case it is needed in the future] add the appropriate SSH key to your environment so that you can authenticate with GitHub and access private _dunedaq_ repositories
-       * please see the following links for creating an SSH key and adding it to your GitHub account:  [generating](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent) and [adding](https://docs.github.com/en/github/authenticating-to-github/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account)
-       * to add the SSH key to your environment, you can use steps like `ssh-agent bash; ssh-add $HOME/.ssh/<key_name>`
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
