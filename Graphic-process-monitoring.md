@@ -47,9 +47,23 @@ The dashboard can be open either before or after you started the process: it doe
 
 The whole thing is rather intuitive yet documentation is available [here](https://grafana.com/docs/grafana/latest/dashboards/?pg=docs).
 
+Your own process can be monitored and disentangled from all others as each one of your metric has a specific name that depend on the partition, application, etc. 
+If a dashboard is created well enough, variables can be used to identify the partitions, the application, etc. 
+There is no need to change the dashboard every time a user changes the partition. 
+
+Dashboards can be saved and shared as json files. 
+There is the idea to create a set of standard dashboards developed by dedicated experts but the system is not in place yet. 
+
 ## Useful options for configuration
 
-
+It is possible to configure how often the system publishes metric values. 
+This can be done by changing the `boot.json` files created by the configuration. 
+The section `env` can contain a variable 
+```json
+"DUNEDAQ_OPMON_INTERVAL": 2
+```
+That is the number of second between `get_info()` calls. 
+The default is 10s.
 
 ## How to get the credentials for the CERN grafana
 
