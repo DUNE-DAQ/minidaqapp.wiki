@@ -31,7 +31,7 @@ Whatever solution you use to add the proxy, the settings will be
  - port: 8080
  - no usernames or password should be required
 
-The last thing to do is to connect to the CERN grafana server at the address [http://np04-srv-009:3000](http://np04-srv-009:3000)
+The last thing to do is to connect to the CERN grafana server at the address [http://np04-srv-009:3000](http://np04-srv-009:3000) via the configured browser. 
 
 Just log in and start using the dashboards. 
 If you don't have your credentials, which are specific for this server, follow the [procedure](https://github.com/DUNE-DAQ/minidaqapp/wiki/Graphic-process-monitoring#how-to-get-the-credentials-for-the-cern-grafana) and create your account.
