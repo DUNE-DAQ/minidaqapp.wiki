@@ -63,7 +63,7 @@ The section `env` can contain a variable
 "DUNEDAQ_OPMON_INTERVAL": 2
 ```
 That is the number of second between `get_info()` calls. 
-The default is 10s.
+The default is 10 (seconds).
 
 ## How to get the credentials for the CERN grafana
 
