@@ -1,5 +1,3 @@
-# Graphic process monitoring
-
 Opmon has the capability to broadcast the metrics and the ERS logs (all severity levels) to a database. 
 From here, a graphic user interface based on [Grafana](https://grafana.com/) can be used to monitor the status of the system. 
 
