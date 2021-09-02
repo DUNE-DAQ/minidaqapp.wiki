@@ -1,9 +1,9 @@
 Opmon has the capability to broadcast the metrics and the ERS logs (all severity levels) to a database. 
 From here, a graphic user interface based on [Grafana](https://grafana.com/) can be used to monitor the status of the system. 
 
-In general, the receiving database and the Grafana server can be setup anywhere using a pocket. 
-But running from CERN it's possible use the system installed there. 
-What is left to the user is simply to pass the information of the configuration python script on where to broadcast the data. 
+In general, the receiving database and the Grafana server can be setup anywhere using [pocket](https://github.com/DUNE-DAQ/pocket). 
+But running from CERN, it's possible use the system installed there. 
+What is left to the user is simply to pass the information to the configuration python script on where to broadcast the data. 
 This is simply done using the flags `--opmon-impl` and `--ers-impl` for the minidaqapp configuration scripts. 
 Both flags requires one possible choice between `cern` and `pocket`. 
 Left to the default values, stdout and a json file are used respectively for ERS logs and metrics. 
