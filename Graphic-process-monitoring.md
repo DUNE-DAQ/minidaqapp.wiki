@@ -34,9 +34,9 @@ Whatever solution you use to add the proxy, the settings will be
  - no usernames or password should be required
 
 The last thing to do is to connect to the CERN grafana server at the address [http://np04-srv-009:3000](http://np04-srv-009:3000)
-If you never logged in your page should look more or less like this ![Grafana login](https://user-images.githubusercontent.com/31312964/131863191-f219e9f3-a1d4-426c-98a9-28c6b0e8ddf6.png)
 
-At this point, follow the procedure and create your account, then log in and start using the dashboards. 
+Just log in and start using the dashboards. 
+If you don't have your credentials, which are specific for this server, follow the [procedure](https://github.com/DUNE-DAQ/minidaqapp/wiki/Graphic-process-monitoring#how-to-get-the-credentials-for-the-cern-grafana) and create your account.
 
 ## Grafana dashboards
 
@@ -46,6 +46,8 @@ At this point, follow the procedure and create your account, then log in and sta
 
 
 ## How to get the credentials for the CERN grafana
+
+If you never logged in your page should look more or less like this ![Grafana login](https://user-images.githubusercontent.com/31312964/131863191-f219e9f3-a1d4-426c-98a9-28c6b0e8ddf6.png)
 
 The username and password for this server has to be given to you. 
 Pop a message to `#np04-daq-integration` slack channel and someone will email you the email to set the credential. 
