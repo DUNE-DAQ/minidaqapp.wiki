@@ -105,7 +105,7 @@ There are a few integration tests available in the _integtest_ directory of the 
 
 ### Monitoring the system
 
-When running with _nanorc_, metrics reports appear in the `info_*.json` files that are produced (e.g. `info_dataflow_<portno>.json`).
+When running with _nanorc_, metrics reports appear in the `info_*.json` files that are produced (e.g. `info_dataflow_<portno>.json`).  We can collate these, grouped by metric name, using `python -m opmonlib.info_file_collator info_*.json` (default output file is `opmon_collated.json`).
 
 It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/minidaqapp/wiki/Graphic-process-monitoring).
 
