@@ -1,7 +1,7 @@
 ### Instructions for setting up a v2.10.0 software area
-02-Sep-2021 - Work in progress (the following steps have been verified to work)
+08-Sep-2021 - Work in progress (the following steps have been verified to work)
 
-1. create a new software area based on the 30-Aug nightly build (see step 1.iii for the exact `dbt-create` command to use)
+1. create a new software area based on the 07-Sep nightly build (see step 1.iii for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. Here are the steps for creating the new software area:
@@ -9,7 +9,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.0
-      dbt-create.sh -n N21-08-30 <work_dir>
+      dbt-create.sh -n N21-09-07 <work_dir>
       cd <work_dir>
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
 1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
@@ -27,7 +27,6 @@
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-            git clone https://github.com/DUNE-DAQ/readout.git -b develop
             cd ..
         fi
         ```
@@ -44,8 +43,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 2046a0e29; cd ..
-            cd readout; git checkout 4b7a2d67a; cd ..
+            cd minidaqapp; git checkout 6ad196b48; cd ..
             cd ..
         fi
         ```
