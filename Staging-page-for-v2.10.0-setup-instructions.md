@@ -5,7 +5,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 ***
 
 
-*WARNING, WARNING, WARNING: I am using this page to work on a bootleg copy of the pocket-daq instructions. --Kurt*
+*WARNING, WARNING, WARNING: I am mis-using this page to work on a bootleg copy of the pocket-daq instructions. --Kurt, 15-Sep*
 
 ***
 
@@ -16,6 +16,7 @@ BEWARE: At least one step of these instructions require sudo rights, specificall
 ## Getting started
 
 ```sh
+cd <MyTopDir>
 mkdir pocket-daq
 cd pocket-daq
 POCKDAQDIR=$PWD
