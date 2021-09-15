@@ -11,7 +11,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 *A prototype of dunedaq running in a kubernetes (kind) cluster*
 
-BEWARE: At least one step of these instructions require sudo rights, specifically the firewall configuration.
+BEWARE: At least one step of these instructions may require sudo rights, specifically the firewall configuration.
+
+HOWEVER, we are typically using these instructions on one of four computers in the _np04daq_ cluster (namely one of np04-srv-010, -021, -022, and -024), and on those computers, the _docker_ user group is being used to enable the communication with the _docker_ daemon. This reduces the need for special privileges, as does the fact that a firewall is not typically run on those four computers. If/when you are ready to try these instructions on one of the special _np04daq_ computers, please get in touch with system administrators to get added to the _docker_ group.
 
 ## Getting started
 
@@ -26,7 +28,7 @@ POCKDAQDIR=$PWD
 This version of `restcmd` allows sending the command notification to a different host from the sender.
 ```sh
 cd $POCKDAQDIR
-source  /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.8.0
 dbt-create.sh dunedaq-v2.8.0 dunedaq-k8s
 cd dunedaq-k8s
@@ -41,7 +43,7 @@ dbt-build.sh
 
 ```sh
 cd $POCKDAQDIR/dunedaq-k8s
-source  /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.8.0
 dbt-workarea-env
 ```
