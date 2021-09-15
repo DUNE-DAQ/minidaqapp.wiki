@@ -37,6 +37,17 @@ dbt-workarea-env
 dbt-build.sh
 ```
 
+<details><summary>Steps to re-use an existing dunedaq-k8s area</summary>
+
+```sh
+cd $POCKDAQDIR/dunedaq-k8s
+source  /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+setup_dbt dunedaq-v2.8.0
+dbt-workarea-env
+```
+
+</details>
+
 ## Install nanorc
 (for later use)
 This version of `nanorc` is modified to interface to the `kind` control plane to manage the daq processes.
