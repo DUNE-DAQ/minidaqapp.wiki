@@ -39,7 +39,9 @@ dbt-workarea-env
 dbt-build.sh
 ```
 
-<details><summary>Steps to re-use an existing dunedaq-k8s area</summary>
+<details><summary>Steps to re-use an existing 'dunedaq-k8s' software area</summary>
+
+...for example, after you have logged out and logged back in...
 
 ```sh
 cd $POCKDAQDIR/dunedaq-k8s
@@ -87,6 +89,19 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 
 *NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
 *NOTE 2*: don't forget to initialize the `ers` database before moving on. Navigate to the ERS address - `http://<pocket hostname>:30080` - in a web browser, click "Apply Migrations", then reload.
+
+<details><summary>Steps to re-use an existing 'pocket' software area</summary>
+
+...for example, after you have shut down the cluster, logged out, and logged back in...
+
+```sh
+cd $POCKDAQDIR/pocket
+eval $(make env)
+kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
+```
+
+</details>
+
 
 ## Networking
 
