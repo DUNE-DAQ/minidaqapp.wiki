@@ -44,6 +44,8 @@ dbt-build.sh
 ...for example, after you have logged out and logged back in...
 
 ```sh
+cd <MyTopDir>pocket-daq
+POCKDAQDIR=$PWD
 cd $POCKDAQDIR/dunedaq-k8s
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.8.0
@@ -95,6 +97,8 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ...for example, after you have shut down the cluster, logged out, and logged back in...
 
 ```sh
+cd <MyTopDir>pocket-daq
+POCKDAQDIR=$PWD
 cd $POCKDAQDIR/pocket
 eval $(make env)
 kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
@@ -102,10 +106,9 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 
 </details>
 
-
 ## Networking
 
-If a firewall is running, it needs to be tweaked to allow the daq apps to report status changes back to `nanorc`
+If a firewall is running, it needs to be tweaked to allow the daq apps to report status changes back to `nanorc`.  You can check whether a firewall is running by using the following command: `ps -ef | grep -i firewalld`.  If no `firewalld` processes are running, you can skip this step.
 
 Use `docker network ls` to find the network named `kind`
 ```txt
@@ -147,6 +150,13 @@ and tweak the `boot.json` environment section to point `erskafka` to the right p
         "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
     },
 ```
+
+<detail><summary>Shell commands that will made this edit for you</summary>
+```
+cp -p mdapp_4proc/boot.json mdapp_4proc/boot.json.orig
+sed -i 's/erstrace,throttle,lstdout/erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)/' mdapp_4proc/boot.json
+```
+</detail>
 
 ## FINALLY
 
