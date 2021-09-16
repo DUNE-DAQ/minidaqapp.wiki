@@ -142,6 +142,14 @@ sudo firewall-cmd --reload
 
 If firewalld is not running, the above command is not needed.
 
+## Opening web pages for the various services that are started
+
+The `make setup.local` and `kind load` commands above start the Kubernetes cluster for you.  Once it is running, you can point your browser to several different pages to check on the status of the cluster and see the graphical displays that are available.
+
+ToDo: provide instructions for setting up a tunnel so that we can visit web pages on np04daq computers from browsers running on computers outside of CERN.
+
+ToDo: list the available services and their default ports.
+
 ## Generate a mdapp configuration
 
 ```sh
