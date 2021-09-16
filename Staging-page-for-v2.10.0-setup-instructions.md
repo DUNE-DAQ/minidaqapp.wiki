@@ -26,11 +26,14 @@ POCKDAQDIR=$PWD
 
 ## Prepare a daq workarea with modified `restcmd`
 
-<details><summary>Enabline the NP04 web proxy...</summary>
-The `git clone` in this block of instructions may need the web proxy to be set in your environment.  As might the next set of steps (the `pip install` of the special version of _nanorc_).  Here is the command to do that:
+<details><summary>Enabling the NP04 web proxy...</summary>
+
+The `git clone` in this block of instructions may need the web proxy to be set in your environment, as might the next set of steps (the `pip install` of the special version of _nanorc_).  Here is the command to do that:
+
 ```
 source ~np04daq/bin/web_proxy.sh
 ```
+
 </details>
 
 This version of `restcmd` allows sending the command notification to a different host from the sender.
@@ -47,7 +50,7 @@ dbt-workarea-env
 dbt-build.sh
 ```
 
-<details><summary>Steps to re-use an existing 'dunedaq-k8s' software area</summary>
+<details><summary>Steps for re-setting up this 'dunedaq-k8s' software area when you come back to it later</summary>
 
 ...for example, after you have logged out and logged back in...
 
@@ -100,7 +103,7 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 *NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
 *NOTE 2*: don't forget to initialize the `ers` database before moving on. Navigate to the ERS address - `http://<pocket hostname>:30080` - in a web browser, click "Apply Migrations", then reload.
 
-<details><summary>Steps to re-use an existing 'pocket' software area</summary>
+<details><summary>Steps to re-start the cluster when you come back to this 'pocket' software area later</summary>
 
 ...for example, after you have shut down the cluster, logged out, and logged back in...
 
@@ -108,6 +111,7 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 cd <MyTopDir>/pocket-daq
 POCKDAQDIR=$PWD
 cd $POCKDAQDIR/pocket
+SERVICES=opmon,ers make setup.local
 eval $(make env)
 kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
@@ -159,11 +163,13 @@ and tweak the `boot.json` environment section to point `erskafka` to the right p
     },
 ```
 
-<details><summary>Shell commands that will made this edit for you</summary>
+<details><summary>Here are some bash commands that will make this edit for you</summary>
+
 ```
 cp -p mdapp_4proc/boot.json mdapp_4proc/boot.json.orig
 sed -i 's/erstrace,throttle,lstdout\"/erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)\"/' mdapp_4proc/boot.json
 ```
+
 </details>
 
 ## FINALLY
