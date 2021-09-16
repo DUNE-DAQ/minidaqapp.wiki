@@ -148,9 +148,19 @@ If firewalld is not running, the above command is not needed.
 
 The `make setup.local` and `kind load` commands above start the Kubernetes cluster for you.  Once it is running, you can point your browser to several different pages to check on the status of the cluster and see the graphical displays that are available.
 
-ToDo: provide instructions for setting up a tunnel so that we can visit web pages on np04daq computers from browsers running on computers outside of CERN.
+**ToDo**: provide instructions for setting up a tunnel so that we can visit web pages on np04daq computers from browsers running on computers outside of CERN. In the meantime, I'll just include a [link](https://github.com/DUNE-DAQ/minidaqapp/wiki/Graphic-process-monitoring#access-to-the-cern-grafana-server) to the part of Marco's 'graphical viewer' page that talks about the tunnel. That is not a perfect reference for what is needed here, but it's a good start.
 
-ToDo: list the available services and their default ports.
+The definitive list of available services and their ports is printed to the console when you run the `make setup.local` command above.  That list includes the 'in-cluster' addresses, the 'out-cluster' addresses, and the username and password, if those are needed. All of that is very useful, so you should take a look.
+
+In the meantime, here is a non-definitive list, for reference:
+
+* Kubernetes dashboard: `http://<host>:31001`
+* Grafana: `http://<host>:31003`
+* ERS: `http://<host>:30080`
+* Kafka: `http://<host>:30092`
+* InfluxDB: `http://<host>:31002`
+
+where `<host>` is something like `np04-srv-024`.
 
 ## Generate a mdapp configuration
 
