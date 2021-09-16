@@ -116,6 +116,8 @@ eval $(make env)
 kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
+**Please Note** that the startup of the cluster a second time, or at least the opening of the web pages described below, can take a _long_ time to start working.  Up to 10 minutes.
+
 </details>
 
 ## Networking
@@ -224,7 +226,7 @@ After a while, status should report...
 
 At that point `init` can be issued.
 
-At that point a few informational `ers` issues should appear on both Grafana and the ERS issue collector.
+At that point a few informational `ers` issues should appear on both Grafana and the ERS issue collector.  [Kurt note: I haven't seen these yet, and my understanding is that this is an issue that is being investigated.]
 
 *Note*: don't forget to set the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
 
