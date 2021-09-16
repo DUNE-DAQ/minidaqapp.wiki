@@ -26,7 +26,7 @@ POCKDAQDIR=$PWD
 
 ## Prepare a daq workarea with modified `restcmd`
 
-<details><summary>Making use of the NP04 web proxy...</summary>
+<details><summary>Enabline the NP04 web proxy...</summary>
 The `git clone` in this block of instructions may need the web proxy to be set in your environment.  As might the next set of steps (the `pip install` of the special version of _nanorc_).  Here is the command to do that:
 ```
 source ~np04daq/bin/web_proxy.sh
