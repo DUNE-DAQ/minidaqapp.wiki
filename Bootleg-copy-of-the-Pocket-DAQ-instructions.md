@@ -237,3 +237,5 @@ To destroy when you are finished, run
 cd $POCKDAQDIR/pocket
 make destroy.local
 ```
+
+This will delete the cluster entirely, along with any state.
