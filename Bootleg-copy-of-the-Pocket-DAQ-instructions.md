@@ -105,7 +105,7 @@ eval $(make env)
 kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
-**Please Note** that the startup of the cluster a second time, or at least the successful loading of the web pages described below, can take a _long_ time.  Up to 10 minutes.
+**Please Note** that the startup of the cluster a second time, or at least the successful loading of the web pages described below, can take a _long_ time.  Up to 10 minutes.  [Kurt note:  I'm not sure that I completely believe this yet, but it seems that enabling the web proxy before running these commands improves the chances that I'll be able to open the web pages associated with the 'services'...]
 
 </details>
 
