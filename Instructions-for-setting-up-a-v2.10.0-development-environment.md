@@ -113,14 +113,16 @@ It is also possible to monitor the system using a [graphic interface](https://gi
 
 ### Steps to enable and view TRACE debug messages 
 
-Here are suggested steps for enabling TRACE debug statements:
+Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
 * set up your software area, if needed (e.g. `cd <work_dir>; source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh; setup_dbt dunedaq-v2.8.0; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
-   * for example, `export TRACE_FILE=/afs/cern.ch/work/b/biery/public/dunedaq/current/log/biery_dunedaq.trace`
+   * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment.
 * run the application using the `nanorc` commands described above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
 * run `tlvls`
    * this command outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
+   * TRACE names allow us to group related messages, and these names typically correspond to the name of the C++ source file
+   * the bitmasks that are relevant for the TRACE memory buffer are the ones in the "maskM" column
 * enable levels with `tonM -n <TRACE NAME> <level>`
    * for example, `tonM -n DataWriter DEBUG+17`
 * re-run `tlvls` to confirm that the expected level is now set
@@ -129,33 +131,14 @@ Here are suggested steps for enabling TRACE debug statements:
    * note that the messages are displayed in reverse time order
 
 A couple of additional notes:
-* For user-defined TRACE debug messages, the "level" that is displayed in the 7th column of the `tshow` output is relative to TLVL_DEBUG.  If we use the TLVL_DEBUG offset when specifying levels in our code, then it should be easy to translate between what we see in the code and what we see from `tshow`.  Otherwise, please be aware of the offset.  And, of course, when we look at the enabled levels with `tlvls`, we will need to remember to take into account the offset (which appears to be 8).
+* For debug statements in our code that look like `TLOG_DEBUG(9) << "test, test";`, we would enable the output of those messages using a shell command like `tonM -n <TRACE_NAME> DEBUG+9`.  A couple of notes on this...
+   * when we look at the output of the bitmasks with the `tlvls` command, bit #9 is going to be offset by the number of bits that TRACE and ERS reserve for ERROR, WARNING, INFO, etc. messages.  At the moment, the offset appears to be 8, so the setting of bit "DEBUG+9" corresponds to setting bit #17.
+   * when we view the messages with `tshow`, one of the columns in its output shows the level (the column heading is abbreviated as "lvl").  Debug messages are prefaced with the letter "D", and they include the number that was specified in the C++ code.  So, for our example of level, we would see "D09" in the `tshow` output for the "test, test" messages.
 * There are many other TRACE 'commands' that allow you to enable and disable messages.  For example,
    * `tonMg <level>` enables the specified level for *all* TRACE names (the "g" means global in this context)
    * `toffM -n <TRACE NAME> <level>` disables the specified level for the specified TRACE name
    * `toffMg <level>` disables the specified level for *all* TRACE names
-   * `tlvlM -n <TRACE name> <mask>` enables all of the levels specified in the bitmask
-
-When using the `minidaqapp.nanorc.mdapp_multiru_gen` configuration generator (which these instructions do), you automatically get TRACE messages enabled in your `daq_applications`. However, you may need to take some steps to enable the particular TRACE message(s) that you are interested in.
-
-To do that, you can use the following steps
-1. set up your software environment, if needed
-   ```
-   cd <work_dir>
-   source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-   setup_dbt dunedaq-v2.8.0
-   dbt-workarea-env
-   ```
-1. indicate which memory-mapped file on disk you want to use as your TRACE memory buffer (and with this, enable TRACE in your shell environment)
-   ```
-   export TRACE_FILE=/tmp/trace_buffer_${HOSTNAME}_${USER}
-   ```
-1. examine the TRACE levels that are already enabled
-   * This is done with the `tlvls` command.  When you run this command, you will see a table of TRACE names and corresponding enabled levels. The "maskM" column in the table lists bitmasks of the enabled TRACE levels for messages sent to the TRACE "memory" destination. (The "M" in "maskM" corresponds to the "memory" output destination, and this destination is sometimes referred to as the "fast path" or the "TRACE memory buffer".)  The bitmasks in the "maskS" column correspond to the enabled levels for the "slow path" which is often directed to the console or a log file.  The bitmasks in the "maskT" column are for "triggers", which are beyond the scope of this overview.
-
-<details><summary>Details about how TRACE is enabled in the confgen script</summary>
-  (For people interested, here is what is done
-</details>
+   * `tlvlM -n <TRACE name> <mask>` explicitly sets (and un-sets) the levels specified in the bitmask
 
 ### Compile errors with `nwqueueadapters`
 
