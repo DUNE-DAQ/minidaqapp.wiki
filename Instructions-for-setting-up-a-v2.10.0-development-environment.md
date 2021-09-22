@@ -89,7 +89,6 @@ where
 To see the list of available command-line options to the script use
    * `python3 <path>/hdf5_dump.py -h`
 
-
 ### Dumping the binary content of a certain block from HDF5 file
 To do that, there is a dedicated script that creates a binary file: `h5dump-shared`.
 It requires as an input:
@@ -114,7 +113,26 @@ It is also possible to monitor the system using a [graphic interface](https://gi
 
 ### Steps to enable and view TRACE debug messages 
 
-_Returning soon..._
+When using the `minidaqapp.nanorc.mdapp_multiru_gen` configuration generator (which these instructions do), you automatically get TRACE messages enabled in your `daq_applications`. However, you may need to take some steps to enable the particular TRACE message(s) that you are interested in.
+
+To do that, you can use the following steps
+1. set up your software environment, if needed
+   ```
+   cd <work_dir>
+   source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+   setup_dbt dunedaq-v2.8.0
+   dbt-workarea-env
+   ```
+1. indicate which memory-mapped file on disk you want to use as your TRACE memory buffer (and with this, enable TRACE in your shell environment)
+   ```
+   export TRACE_FILE=/tmp/trace_buffer_${HOSTNAME}_${USER}
+   ```
+1. examine the TRACE levels that are already enabled
+   * This is done with the `tlvls` command.  When you run this command, you will see a table of TRACE names and corresponding enabled levels. The "maskM" column in the table lists bitmasks of the enabled TRACE levels for messages sent to the TRACE "memory" destination. (The "M" in "maskM" corresponds to the "memory" output destination, and this destination is sometimes referred to as the "fast path" or the "TRACE memory buffer".)  The bitmasks in the "maskS" column correspond to the enabled levels for the "slow path" which is often directed to the console or a log file.  The bitmasks in the "maskT" column are for "triggers", which are beyond the scope of this overview.
+
+<details><summary>Details about how TRACE is enabled in the confgen script</summary>
+  (For people interested, here is what is done
+</details>
 
 ### Compile errors with `nwqueueadapters`
 
