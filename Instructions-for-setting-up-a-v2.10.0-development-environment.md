@@ -116,7 +116,7 @@ It is also possible to monitor the system using a [graphic interface](https://gi
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
 * set up your software area, if needed (e.g. `cd <work_dir>; source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh; setup_dbt dunedaq-v2.8.0; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
-   * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment.
+   * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
 * run the application using the `nanorc` commands described above
    * this populates the list of already-enabled TRACE levels so that you can view them in the next step
 * run `tlvls`
@@ -124,16 +124,16 @@ Here are suggested steps for enabling and viewing debug messages in the TRACE me
    * TRACE names allow us to group related messages, and these names typically correspond to the name of the C++ source file
    * the bitmasks that are relevant for the TRACE memory buffer are the ones in the "maskM" column
 * enable levels with `tonM -n <TRACE NAME> <level>`
-   * for example, `tonM -n DataWriter DEBUG+17`
+   * for example, `tonM -n DataWriter DEBUG+5` (where "5" is the level that you see in the `TLOG_DEBUG` statement in the C++ code)
 * re-run `tlvls` to confirm that the expected level is now set
 * re-run the application
 * view the TRACE messages using `tshow | tdelta -ct 1 | more`
    * note that the messages are displayed in reverse time order
 
 A couple of additional notes:
-* For debug statements in our code that look like `TLOG_DEBUG(9) << "test, test";`, we would enable the output of those messages using a shell command like `tonM -n <TRACE_NAME> DEBUG+9`.  A couple of notes on this...
-   * when we look at the output of the bitmasks with the `tlvls` command, bit #9 is going to be offset by the number of bits that TRACE and ERS reserve for ERROR, WARNING, INFO, etc. messages.  At the moment, the offset appears to be 8, so the setting of bit "DEBUG+9" corresponds to setting bit #17.
-   * when we view the messages with `tshow`, one of the columns in its output shows the level (the column heading is abbreviated as "lvl").  Debug messages are prefaced with the letter "D", and they include the number that was specified in the C++ code.  So, for our example of level, we would see "D09" in the `tshow` output for the "test, test" messages.
+* For debug statements in our code that look like `TLOG_DEBUG(5) << "test, test";`, we would enable the output of those messages using a shell command like `tonM -n <TRACE_NAME> DEBUG+5`.  A couple of notes on this...
+   * when we look at the output of the bitmasks with the `tlvls` command, bit #5 is going to be offset by the number of bits that TRACE and ERS reserve for ERROR, WARNING, INFO, etc. messages.  At the moment, the offset appears to be 8, so the setting of bit "DEBUG+5" corresponds to setting bit #13.
+   * when we view the messages with `tshow`, one of the columns in its output shows the level associated with the message (the column heading is abbreviated as "lvl").  Debug messages are prefaced with the letter "D", and they include the number that was specified in the C++ code.  So, for our example of level 5, we would see "D05" in the `tshow` output for the "test, test" messages.
 * There are many other TRACE 'commands' that allow you to enable and disable messages.  For example,
    * `tonMg <level>` enables the specified level for *all* TRACE names (the "g" means global in this context)
    * `toffM -n <TRACE NAME> <level>` disables the specified level for the specified TRACE name
