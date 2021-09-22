@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.0 software area
-17-Sep-2021 - Work in progress (the following steps have been verified to work)
+22-Sep-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the 15-Sep nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
@@ -112,6 +112,29 @@ When running with _nanorc_, metrics reports appear in the `info_*.json` files th
 It is also possible to monitor the system using a [graphic interface](https://github.com/DUNE-DAQ/minidaqapp/wiki/Graphic-process-monitoring).
 
 ### Steps to enable and view TRACE debug messages 
+
+Here are suggested steps for enabling TRACE debug statements:
+* set up your software area, if needed (e.g. `cd <work_dir>; source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh; setup_dbt dunedaq-v2.8.0; dbt-workarea-env`)
+* `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
+   * for example, `export TRACE_FILE=/afs/cern.ch/work/b/biery/public/dunedaq/current/log/biery_dunedaq.trace`
+* run the application using the `nanorc` commands described above
+   * this populates the list of already-enabled TRACE levels so that you can view them in the next step
+* run `tlvls`
+   * this command outputs a list of all the TRACE names that are currently known, and which levels are enabled for each name
+* enable levels with `tonM -n <TRACE NAME> <level>`
+   * for example, `tonM -n DataWriter DEBUG+17`
+* re-run `tlvls` to confirm that the expected level is now set
+* re-run the application
+* view the TRACE messages using `tshow | tdelta -ct 1 | more`
+   * note that the messages are displayed in reverse time order
+
+A couple of additional notes:
+* For user-defined TRACE debug messages, the "level" that is displayed in the 7th column of the `tshow` output is relative to TLVL_DEBUG.  If we use the TLVL_DEBUG offset when specifying levels in our code, then it should be easy to translate between what we see in the code and what we see from `tshow`.  Otherwise, please be aware of the offset.  And, of course, when we look at the enabled levels with `tlvls`, we will need to remember to take into account the offset (which appears to be 8).
+* There are many other TRACE 'commands' that allow you to enable and disable messages.  For example,
+   * `tonMg <level>` enables the specified level for *all* TRACE names (the "g" means global in this context)
+   * `toffM -n <TRACE NAME> <level>` disables the specified level for the specified TRACE name
+   * `toffMg <level>` disables the specified level for *all* TRACE names
+   * `tlvlM -n <TRACE name> <mask>` enables all of the levels specified in the bitmask
 
 When using the `minidaqapp.nanorc.mdapp_multiru_gen` configuration generator (which these instructions do), you automatically get TRACE messages enabled in your `daq_applications`. However, you may need to take some steps to enable the particular TRACE message(s) that you are interested in.
 
