@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.0 software area
-22-Sep-2021 - Work in progress (the following steps have been verified to work)
+28-Sep-2021 - Work in progress (the following steps have been verified to work)
 
 1. create a new software area based on the 28-Sep nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
