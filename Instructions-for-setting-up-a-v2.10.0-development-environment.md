@@ -52,7 +52,7 @@
             # finally, do the desired checkouts
             cd flxlibs; git checkout 10d57646; cd ..
             cd minidaqapp; git checkout 6ad196b48; cd ..
-            cd readout; git checkout 6b464efa; cd ..
+            cd readout; git checkout 1550c51e; cd ..
             cd ..
         fi
         ```
