@@ -169,7 +169,7 @@ This is likely because the HTTP proxy environmental variables have not been unse
 
 and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
 
-### Notes on steps for development related to the NetworkManager
+### Steps for development related to the NetworkManager
 
 1. Add repositories to your software area
    ```
@@ -179,9 +179,20 @@ and remember to re-set these env vars when you next want to interact with system
    git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
    cd ..
    ```
-1. Edit `sourcecode/dbt-build-order.cmake` to have _toolbox_ before _appfwk_ and _networkmanager_ after _ipm_.
+1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and _networkmanager_ after _ipm_.
+   ```
+   sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "appfwk"/' sourcecode/dbt-build-order.cmake
+   sed -i 's/"ipm" "serialization"/"ipm" "networkmanager" "serialization"/' sourcecode/dbt-build-order.cmake
+   ```
+1. (re)setup the work area and (re)build the software
+   ```
+   dbt-workarea-env
+   dbt-build.sh
+   ```
 
-&#x1F538;Please Note&#x1F538; that these steps do *not* currently result in a consistent set of software that builds successfully. Changes are needed in various packages to take into account the change in dunedaq::dfmessages::DataRequest. This is expected, and the changes will be worked on soon.
+&#x1F53A;Please Note&#x1F53A; that these steps do *not* currently result in a consistent set of software that builds successfully. Changes are needed in various packages to take into account the change in dunedaq::dfmessages::DataRequest. This is expected, and the changes will be worked on soon.
+
+&#x1F53A;Also Please Note&#x1F53A; that the commit hash that is listed in the first section on this page for the `readout` repository does not correspond to the HEAD of the _develop_ branch in that repo. The HEAD of the `readout` _develop_ branch builds fine, but it runs into problems at run time because there are new configuration parameters that have not yet been added to the minidaqapp configuration. This, too, is expected to be fixed soon.
 
 <!--
 
