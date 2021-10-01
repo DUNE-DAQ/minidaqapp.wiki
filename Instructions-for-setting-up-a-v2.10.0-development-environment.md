@@ -175,6 +175,7 @@ and remember to re-set these env vars when you next want to interact with system
    ```
    cd sourcecode
    git clone https://github.com/DUNE-DAQ/dfmessages.git -b feature/NetworkManager
+   git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/NetworkManager
    git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
    git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
    cd ..
