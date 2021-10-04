@@ -32,7 +32,7 @@
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-            git clone https://github.com/DUNE-DAQ/readout.git -b develop
+            #git clone https://github.com/DUNE-DAQ/readout.git -b develop
             cd ..
         fi
         ```
@@ -50,7 +50,7 @@
         else
             # finally, do the desired checkouts
             cd minidaqapp; git checkout 6ad196b48; cd ..
-            cd readout; git checkout 1550c51e; cd ..
+            #cd readout; git checkout 1550c51e; cd ..
             cd ..
         fi
         ```
