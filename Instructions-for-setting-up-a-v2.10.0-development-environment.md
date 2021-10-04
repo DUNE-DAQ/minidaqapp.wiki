@@ -32,6 +32,7 @@
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b develop
             cd ..
         fi
         ```
@@ -49,6 +50,7 @@
         else
             # finally, do the desired checkouts
             cd minidaqapp; git checkout 6ad196b48; cd ..
+            cd readout; git checkout 1550c51e; cd ..
             cd ..
         fi
         ```
@@ -184,10 +186,14 @@ and remember to re-set these env vars when you next want to interact with system
    sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "appfwk"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"ipm" "serialization"/"ipm" "networkmanager" "serialization"/' sourcecode/dbt-build-order.cmake
    ```
-1. (re)setup the work area and (re)build the software
+1. (Re)setup the work area and (re)build the software
    ```
    dbt-workarea-env
    dbt-build.sh
+   ```
+1. Generate the beginnings of a _netmgr_ configuration
+   ```
+   python -m minidaqapp.nanorc.mdapp_netmgr_gen -d $PWD/frames.bin -o . -s 10 mdapp_netmgr
    ```
 
 &#x1F53A;Please Note&#x1F53A; that these steps do *not* currently result in a consistent set of software that builds successfully. Changes are needed in various packages to take into account the change in dunedaq::dfmessages::DataRequest. This is expected, and the changes will be worked on soon.
