@@ -1,10 +1,7 @@
 ### Instructions for setting up a v2.10.0 software area
-04-Oct-2021 - Work in progress - Apologies, but the first part of these instructions will not produce a software area that can be successfully run with _nanorc_ and software TPG enabled.  This is temporary, and the reason for this somewhat odd state is to allow _netmgr_ work to proceed.
-<!--
-(the following steps have been verified to work)
--->
+07-Oct-2021 - Work in progress (the following steps have been verified to work)
 
-1. create a new software area based on the 30-Sep nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 07-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -16,7 +13,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.0
-      dbt-create.sh -n N21-09-30 <work_dir>
+      dbt-create.sh -n N21-10-07 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -51,7 +48,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 6ad196b48; cd ..
+            cd minidaqapp; git checkout 71d00fb46; cd ..
             cd ..
         fi
         ```
@@ -172,15 +169,28 @@ and remember to re-set these env vars when you next want to interact with system
 
 1. Add repositories to your software area
    ```
-   cd sourcecode
-   git clone https://github.com/DUNE-DAQ/dfmessages.git -b feature/NetworkManager
-   git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/NetworkManager
-   git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
-   git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
-
-   #git clone https://github.com/DUNE-DAQ/minidaqapp -b feature/NetworkManager
-   cd minidaqapp; git checkout feature/NetworkManager; cd ..
-   cd ..
+   # change directory to the "sourcecode" subdir, if possible and needed
+   if [[ -d "sourcecode" ]]; then
+       cd sourcecode
+   fi
+   # double-check that we're in the correct subdir
+   current_subdir=`echo ${PWD} | xargs basename`
+   if [[ "$current_subdir" != "sourcecode" ]]; then
+       echo ""
+       echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
+   else
+       # finally, do the repo clones
+       git clone https://github.com/DUNE-DAQ/dfmessages.git # (may fail if repo already exists)
+       cd dfmessages; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/dfmodules.git # (may fail if repo already exists)
+       cd dfmodules; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/ipm.git -b develop # (needed to get build to work)
+       git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+       git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
+       git clone https://github.com/DUNE-DAQ/minidaqapp # (may fail if repo already exists)
+       cd minidaqapp; git checkout feature/NetworkManager; cd ..
+       cd ..
+   fi
    ```
 1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and _networkmanager_ after _ipm_.
    ```
@@ -194,12 +204,10 @@ and remember to re-set these env vars when you next want to interact with system
    ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
-   python -m minidaqapp.nanorc.mdapp_netmgr_gen -d $PWD/frames.bin -o . -s 10 mdapp_netmgr
+   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 mdapp_netmgr
    ```
 
-&#x1F53A;Please Note&#x1F53A; that these steps do *not* currently result in a consistent set of software that builds successfully. Changes are needed in various packages to take into account the change in dunedaq::dfmessages::DataRequest. This is expected, and the changes will be worked on soon.
-
-&#x1F53A;Also Please Note&#x1F53A; that the commit hash that is listed in the first section on this page for the `readout` repository does not correspond to the HEAD of the _develop_ branch in that repo. The HEAD of the `readout` _develop_ branch builds fine, but it runs into problems at run time because there are new configuration parameters that have not yet been added to the minidaqapp configuration. This, too, is expected to be fixed soon.
+These steps successfully create a _mdapp_netmgr_ configuration, but that configuration doesn't run successfully yet since this is still a work-in-progress.
 
 <!--
 
