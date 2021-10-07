@@ -169,15 +169,28 @@ and remember to re-set these env vars when you next want to interact with system
 
 1. Add repositories to your software area
    ```
-   cd sourcecode
-   git clone https://github.com/DUNE-DAQ/dfmessages.git -b feature/NetworkManager
-   git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/NetworkManager
-   git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
-   git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
-
-   #git clone https://github.com/DUNE-DAQ/minidaqapp -b feature/NetworkManager
-   cd minidaqapp; git checkout feature/NetworkManager; cd ..
-   cd ..
+   # change directory to the "sourcecode" subdir, if possible and needed
+   if [[ -d "sourcecode" ]]; then
+       cd sourcecode
+   fi
+   # double-check that we're in the correct subdir
+   current_subdir=`echo ${PWD} | xargs basename`
+   if [[ "$current_subdir" != "sourcecode" ]]; then
+       echo ""
+       echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
+   else
+       # finally, do the repo clones
+       git clone https://github.com/DUNE-DAQ/dfmessages.git # (may fail if repo already exists)
+       cd dfmessages; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/dfmodules.git # (may fail if repo already exists)
+       cd dfmodules; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/ipm.git -b develop # (needed to get build to work)
+       git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+       git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
+       git clone https://github.com/DUNE-DAQ/minidaqapp # (may fail if repo already exists)
+       cd minidaqapp; git checkout feature/NetworkManager; cd ..
+       cd ..
+   fi
    ```
 1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and _networkmanager_ after _ipm_.
    ```
@@ -191,7 +204,7 @@ and remember to re-set these env vars when you next want to interact with system
    ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
-   python -m minidaqapp.nanorc.mdapp_netmgr_gen -d $PWD/frames.bin -o . -s 10 mdapp_netmgr
+   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 mdapp_netmgr
    ```
 
 &#x1F53A;Please Note&#x1F53A; that these steps do *not* currently result in a consistent set of software that builds successfully. Changes are needed in various packages to take into account the change in dunedaq::dfmessages::DataRequest. This is expected, and the changes will be worked on soon.
