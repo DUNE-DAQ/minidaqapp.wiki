@@ -180,6 +180,8 @@ and remember to re-set these env vars when you next want to interact with system
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
        # finally, do the repo clones
+       git clone https://github.com/DUNE-DAQ/appfwk.git # (may fail if repo already exists)
+       cd appfwk; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dfmessages.git # (may fail if repo already exists)
        cd dfmessages; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dfmodules.git # (may fail if repo already exists)
@@ -192,10 +194,10 @@ and remember to re-set these env vars when you next want to interact with system
        cd ..
    fi
    ```
-1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and _networkmanager_ after _ipm_.
+1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and put _networkmanager_ after _ipm_, moving _ipm_ before _appfwk_.
    ```
-   sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "appfwk"/' sourcecode/dbt-build-order.cmake
-   sed -i 's/"ipm" "serialization"/"ipm" "networkmanager" "serialization"/' sourcecode/dbt-build-order.cmake
+   sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "ipm" "networkmanager" "appfwk"/' sourcecode/dbt-build-order.cmake
+   sed -i 's/"ipm" "serialization"/"serialization"/' sourcecode/dbt-build-order.cmake
    ```
 1. (Re)setup the work area and (re)build the software
    ```
