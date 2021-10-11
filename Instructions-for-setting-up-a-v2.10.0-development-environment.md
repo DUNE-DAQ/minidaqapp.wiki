@@ -204,6 +204,10 @@ and remember to re-set these env vars when you next want to interact with system
    dbt-workarea-env
    dbt-build.sh
    ```
+1. Obtain the patched version of _nanorc_ that has NetworkManager support
+   ```
+   pip install -U https://github.com/eflumerf/nanorc/archive/feature/NetworkManager.tar.gz
+   ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
    python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 --use-fake-data-producers mdapp_netmgr
