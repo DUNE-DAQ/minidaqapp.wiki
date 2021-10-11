@@ -206,7 +206,7 @@ and remember to re-set these env vars when you next want to interact with system
    ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
-   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 mdapp_netmgr
+   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 --use-fake-data-producers mdapp_netmgr
    ```
 
 These steps successfully create a _mdapp_netmgr_ configuration, but that configuration doesn't run successfully yet since this is still a work-in-progress.
