@@ -1,4 +1,4 @@
-12-Oct-2021, KAB:  this is not an official page, but rather an attempt to gather useful information about Coldbox, etc. environments for reference.  The current contents are based on presentations at various DAQ meetings in the week of 11-Oct-2021.
+12-Oct-2021, KAB:  this is not an official page, but rather an attempt to gather useful information about Coldbox, etc. environments for reference.  The current contents are based on presentations at various DAQ meetings during the week of 11-Oct-2021.
 
 | Environment | Startup | Primary Computer | Software Area | Recommended Configuration | Filename Prefix |
 | ----------- | ------- | ---------------- | ------------- | ------------------------- | --------------- |
