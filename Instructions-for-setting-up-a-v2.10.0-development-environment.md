@@ -1,7 +1,7 @@
 ### Instructions for setting up a v2.10.0 software area
-11-Oct-2021 - Work in progress (the following steps have been verified to work)
+12-Oct-2021 - Work in progress (the following steps have been verified to work)
 
-1. create a new software area based on the 11-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 12-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -13,7 +13,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.0
-      dbt-create.sh -n N21-10-11 <work_dir>
+      dbt-create.sh -n N21-10-12 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -31,6 +31,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -48,7 +49,8 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 71d00fb46; cd ..
+            cd dfmodules; git checkout 19a1414c; cd ..
+            cd minidaqapp; git checkout 9edc0ca2; cd ..
             cd ..
         fi
         ```
