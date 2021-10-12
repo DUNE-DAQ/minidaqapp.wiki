@@ -1,3 +1,5 @@
+12-Oct-2021, KAB:  this is not an official page, but rather an attempt to gather useful information about Coldbox, etc. environments for reference.  The current contents are based on presentations at various DAQ meetings in the week of 11-Oct-2021.
+
 | Environment | Startup | Primary Computer | Software Area | Recommended Configuration | Filename Prefix |
 | ----------- | ------- | ---------------- | ------------- | ------------------------- | --------------- |
 | VD Coldbox | 18-Oct-2021 | np04-srv-026 | TBD | TBD | np02_bde_coldbox |
