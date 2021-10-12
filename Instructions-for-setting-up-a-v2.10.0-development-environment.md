@@ -1,6 +1,8 @@
 ### Instructions for setting up a v2.10.0 software area
 12-Oct-2021 - Work in progress (the following steps have been verified to work)
 
+[Here are some reference links: [test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
+
 1. create a new software area based on the 12-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
