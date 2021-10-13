@@ -183,17 +183,21 @@ and remember to re-set these env vars when you next want to interact with system
        echo ""
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
-       # finally, do the repo clones
-       git clone https://github.com/DUNE-DAQ/appfwk.git # (may fail if repo already exists)
+       # finally, do the repo clones (may fail if repo already exists)
+       git clone https://github.com/DUNE-DAQ/appfwk.git
        cd appfwk; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dfmessages.git # (may fail if repo already exists)
+       git clone https://github.com/DUNE-DAQ/dfmessages.git
        cd dfmessages; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dfmodules.git # (may fail if repo already exists)
+       git clone https://github.com/DUNE-DAQ/dfmodules.git
        cd dfmodules; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/ipm.git -b develop # (needed to get build to work)
-       git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+       git clone https://github.com/DUNE-DAQ/ipm.git
+       cd ipm; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
+       cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/networkmanager.git
+       cd networkmanager; git checkout eflumerf/IpmPluginInfo
        git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
-       git clone https://github.com/DUNE-DAQ/minidaqapp # (may fail if repo already exists)
+       git clone https://github.com/DUNE-DAQ/minidaqapp
        cd minidaqapp; git checkout feature/NetworkManager; cd ..
        cd ..
    fi
@@ -214,7 +218,7 @@ and remember to re-set these env vars when you next want to interact with system
    ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
-   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 --use-fake-data-producers mdapp_netmgr
+   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 --use-fake-data-producers --host-ru localhost --host-ru localhost mdapp_netmgr
    ```
 
 <!--
