@@ -198,7 +198,7 @@ and remember to re-set these env vars when you next want to interact with system
        cd networkmanager; git checkout eflumerf/IpmPluginInfo
        git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
        git clone https://github.com/DUNE-DAQ/readout.git
-       cd readout; git checkout feature/NetworkManager; cd ..
+       cd readout; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/minidaqapp
        cd minidaqapp; git checkout feature/NetworkManager; cd ..
        cd ..
