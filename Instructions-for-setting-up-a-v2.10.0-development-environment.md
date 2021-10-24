@@ -193,7 +193,7 @@ and remember to re-set these env vars when you next want to interact with system
        git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
        cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/networkmanager.git
-       cd networkmanager; git checkout eflumerf/IpmPluginInfo; cd ..
+       cd networkmanager; git checkout develop; cd ..
        git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
        git clone https://github.com/DUNE-DAQ/readout.git
        cd readout; git checkout feature/NetworkManager2; cd ..
