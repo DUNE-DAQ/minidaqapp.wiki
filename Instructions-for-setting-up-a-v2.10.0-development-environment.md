@@ -1,9 +1,9 @@
 ### Instructions for setting up a v2.10.0 software area
-21-Oct-2021 - Work in progress (the following steps have been verified to work)
+24-Oct-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland, (short-term) [v2.8.1 tag collector](https://urldefense.proofpoint.com/v2/url?u=https-3A__docs.google.com_spreadsheets_d_19pJaxLq9GIwoA63ayfCXwBjbwOjL29NAVbVFoE16QoI_edit-23gid-3D255871091&d=DwIFAg&c=gRgGjJ3BkIsb5y6s49QqsA&r=nRJiM08gB73Zv-MyxLZ5AW2r8ME8q2igUSb2R3mz2E-pGKLUgbkj0H3VCKOIgVQL&m=JRtKoOu7Z5qCuKyJfPsxlBS8yk1gqNyjBRIzwajU7x4&s=h5TGAlWXe05PNtvzolwt-h3rBut5I5w6X4ZslNL6ltg&e=) from Alessandro.]
 
-1. create a new software area based on the 12-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 24-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.0
-      dbt-create.sh -n N21-10-21 <work_dir>
+      dbt-create.sh -n N21-10-24 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -197,6 +197,8 @@ and remember to re-set these env vars when you next want to interact with system
        git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
        git clone https://github.com/DUNE-DAQ/readout.git
        cd readout; git checkout feature/NetworkManager2; cd ..
+       git clone https://github.com/DUNE-DAQ/timinglibs.git
+       cd timinglibs; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/minidaqapp
        cd minidaqapp; git checkout feature/NetworkManager; cd ..
        cd ..
