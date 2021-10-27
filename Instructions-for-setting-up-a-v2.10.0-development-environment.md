@@ -50,7 +50,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 1118e2ad3; cd ..
+            cd minidaqapp; git checkout 2634800e1a; cd ..
             cd ..
         fi
         ```
