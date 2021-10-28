@@ -201,6 +201,8 @@ and remember to re-set these env vars when you next want to interact with system
        cd timinglibs; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/minidaqapp
        cd minidaqapp; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/timing
+       cd timing; git checkout eflumerf/Toolbox; cd ..
        cd ..
    fi
    ```
