@@ -203,7 +203,7 @@ and remember to re-set these env vars when you next want to interact with system
        cd minidaqapp; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/timing
        cd timing; git checkout eflumerf/Toolbox; cd ..
-       git clone https://github.com/mroda88/trigger.git 
+       git clone https://github.com/DUNE-DAQ/trigger.git 
        cd trigger; git checkout feature/NetworkManager; cd ..
        cd ..
    fi
