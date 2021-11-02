@@ -1,7 +1,9 @@
 ### **DRAFT** - Instructions for setting up a v2.10.0 software area
 Warning: this page does not contain the official instructions.  Instead, it is a scratch area that is used to prepare the instructions before officially posting them.  Please see [[Instructions for setting up a v2.10.0 development environment]] for the official instructions.
 
-1. create a new software area based on the 07-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
+[Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland, (short-term) [v2.8.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091) from Alessandro.]
+
+1. create a new software area based on the 24-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -13,7 +15,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.0
-      dbt-create.sh -n N21-10-07 <work_dir>
+      dbt-create.sh -n N21-10-24 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -48,7 +50,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 71d00fb46; cd ..
+            cd minidaqapp; git checkout 1118e2ad3; cd ..
             cd ..
         fi
         ```
@@ -179,35 +181,53 @@ and remember to re-set these env vars when you next want to interact with system
        echo ""
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
-       # finally, do the repo clones
-       git clone https://github.com/DUNE-DAQ/dfmessages.git # (may fail if repo already exists)
+       # finally, do the repo clones (may fail if repo already exists)
+       git clone https://github.com/DUNE-DAQ/appfwk.git
+       cd appfwk; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/dfmessages.git
        cd dfmessages; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dfmodules.git # (may fail if repo already exists)
-       cd dfmodules; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/ipm.git -b develop # (needed to get build to work)
-       git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+       git clone https://github.com/DUNE-DAQ/dfmodules.git
+       cd dfmodules; git checkout feature/NetworkManager2; cd ..
+       git clone https://github.com/DUNE-DAQ/ipm.git
+       cd ipm; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
+       cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/networkmanager.git
+       cd networkmanager; git checkout develop; cd ..
        git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
-       git clone https://github.com/DUNE-DAQ/minidaqapp # (may fail if repo already exists)
+       git clone https://github.com/DUNE-DAQ/readout.git
+       cd readout; git checkout feature/NetworkManager2; cd ..
+       git clone https://github.com/DUNE-DAQ/timinglibs.git
+       cd timinglibs; git checkout feature/NetworkManager2; cd ..
+       git clone https://github.com/DUNE-DAQ/minidaqapp
        cd minidaqapp; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/timing
+       cd timing; git checkout eflumerf/Toolbox; cd ..
+       git clone https://github.com/DUNE-DAQ/trigger.git 
+       cd trigger; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/dataformats.git 
+       # for dataformats we use the develop so no need to specify a branch for now
        cd ..
    fi
    ```
-1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and _networkmanager_ after _ipm_.
+1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and put _networkmanager_ after _ipm_, moving _ipm_ before _appfwk_.
    ```
-   sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "appfwk"/' sourcecode/dbt-build-order.cmake
-   sed -i 's/"ipm" "serialization"/"ipm" "networkmanager" "serialization"/' sourcecode/dbt-build-order.cmake
+   sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "ipm" "networkmanager" "appfwk"/' sourcecode/dbt-build-order.cmake
+   sed -i 's/"ipm" "serialization"/"serialization"/' sourcecode/dbt-build-order.cmake
    ```
 1. (Re)setup the work area and (re)build the software
    ```
    dbt-workarea-env
    dbt-build.sh
    ```
+1. Obtain the patched version of _nanorc_ that has NetworkManager support
+   ```
+   pip install -U https://github.com/eflumerf/nanorc/archive/feature/NetworkManager.tar.gz
+   ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
-   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 mdapp_netmgr
+   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 --use-fake-data-producers --host-ru localhost --host-ru localhost mdapp_netmgr
    ```
-
-These steps successfully create a _mdapp_netmgr_ configuration, but that configuration doesn't run successfully yet since this is still a work-in-progress.
 
 <!--
 
@@ -224,5 +244,3 @@ How the 2 middle metrics are with respect to one another is useful to understand
 * `trigger_decisions` > `populated_trigger_ids` : when this condition persists, we might have some issue with the fragment generator: some requests are late to be processed by the fragment generator
 * `trigger_decisions` < `populated_trigger_ids` : This is probably the most problematic situation. It means that either the fragment generator is producing fragments without a trigger decision, or that a trigger decision has been converted into a trigger record and written to disc, yet some fragments were left behind. 
 -->
-
-
