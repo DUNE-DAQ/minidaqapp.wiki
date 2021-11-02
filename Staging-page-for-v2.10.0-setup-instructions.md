@@ -41,10 +41,10 @@ Warning: this page does not contain the official instructions.  Instead, it is a
        cd ..
    fi
    ```
-1. Edit `dbt-settings` to replace _dataformats_ with _daqdataformats_.
+1. Edit `dbt-settings` to remove _dataformats_
    ```
    cp -p dbt-settings dbt-settings.orig
-   sed -i 's/"dataformats"/"daqdataformats"/' dbt-settings
+   sed -i 's/dataformats//d' dbt-settings
    ```
 1. Edit `sourcecode/dbt-build-order.cmake` to replace _dataformats_ with the three new packages.
    ```
