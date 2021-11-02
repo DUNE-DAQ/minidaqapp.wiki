@@ -14,7 +14,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
       ```
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.8.0
+      setup_dbt dunedaq-v2.8.1
       dbt-create.sh -n N21-11-02 <work_dir>
       cd <work_dir>
       ```
