@@ -43,7 +43,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    ```
 1. Edit `dbt-settings` to replace _dataformats_ with _daqdataformats_.
    ```
-   sed -i 's/"dataformats"/"daqdataformats" "detdataformats" "detchannelmaps"/' sourcecode/dbt-build-order.cmake
+   cp -p dbt-settings dbt-settings.orig
+   sed -i 's/"dataformats"/"daqdataformats"/' dbt-settings
    ```
 1. Edit `sourcecode/dbt-build-order.cmake` to replace _dataformats_ with the three new packages.
    ```
