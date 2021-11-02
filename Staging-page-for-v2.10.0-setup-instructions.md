@@ -39,7 +39,6 @@ Warning: this page does not contain the official instructions.  Instead, it is a
        git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/readout.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
        cd ..
    fi
