@@ -44,7 +44,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 1. Edit `dbt-settings` to remove _dataformats_
    ```
    cp -p dbt-settings dbt-settings.orig
-   sed -i 's/dataformats//d' dbt-settings
+   sed -i '/dataformats/d' dbt-settings
    ```
 1. Edit `sourcecode/dbt-build-order.cmake` to replace _dataformats_ with the three new packages.
    ```
