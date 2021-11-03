@@ -40,19 +40,16 @@
        git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/readout.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/flxlibx.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
        cd ..
    fi
    ```
-1. Edit `dbt-settings` to remove _dataformats_
+1. Edit `dbt-settings` to remove _dataformats_, and edit `sourcecode/dbt-build-order.cmake` to replace _dataformats_ with the three new packages
    ```
    cp -p dbt-settings dbt-settings.orig
    sed -i '/dataformats/d' dbt-settings
-   ```
-1. Edit `sourcecode/dbt-build-order.cmake` to replace _dataformats_ with the three new packages.
-   ```
    cp -p sourcecode/dbt-build-order.cmake sourcecode/dbt-build-order.cmake.orig
    sed -i 's/"dataformats"/"daqdataformats" "detdataformats" "detchannelmaps"/' sourcecode/dbt-build-order.cmake
    ```
