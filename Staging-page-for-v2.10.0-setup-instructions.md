@@ -3,7 +3,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
 
 [Here are some reference links: [Dataformats Migration](https://docs.google.com/spreadsheets/d/1pra58aOcQB23G1zoG-FujuYmdFb2YiAqsxFJCJcx3XA), [v2.8.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091)]
 
-1. create a new software area based on the 02-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 03-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -12,10 +12,10 @@ Warning: this page does not contain the official instructions.  Instead, it is a
       ```
    1. Here are the steps for creating the new software area:
       ```
-      cd <directory_above_where_you_want_the_new_v2.10_software_area>
+      cd <directory_above_where_you_want_the_new_v2.8.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.1
-      dbt-create.sh -n N21-11-02 <work_dir>
+      dbt-create.sh -n N21-11-03 <work_dir>
       cd <work_dir>
       ```
 1. add the necessary repositories to the /sourcecode area.
@@ -40,6 +40,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
        git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/readout.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/flxlibx.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
        cd ..
    fi
    ```
