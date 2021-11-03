@@ -44,6 +44,8 @@
        git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v2.8.2
        cd ..
    fi
    ```
