@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.8.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.1
-      dbt-create.sh -n N21-11-04 <work_dir>
+      dbt-create.sh -c -n N21-11-04 <work_dir>
       cd <work_dir>
       ```
 1. add the necessary repositories to the /sourcecode area. (In the following list, I have kept only a few sample repos un-commented.  You can choose to include different ones, of course.)
@@ -44,7 +44,7 @@
        #git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
+       #git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v2.8.2
        cd ..
    fi
