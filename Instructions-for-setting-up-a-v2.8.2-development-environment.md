@@ -1,9 +1,9 @@
 ### Instructions for setting up a v2.8.2 software area
-04-Nov-2021 - Work in progress (the following steps have been verified to work)
+05-Nov-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [Dataformats Migration](https://docs.google.com/spreadsheets/d/1pra58aOcQB23G1zoG-FujuYmdFb2YiAqsxFJCJcx3XA), [v2.8.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091)]
 
-1. create a new software area based on the 04-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 05-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.8.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.1
-      dbt-create.sh -c -n N21-11-04 <work_dir>
+      dbt-create.sh -c -n N21-11-05 <work_dir>
       cd <work_dir>
       ```
 1. add the necessary repositories to the /sourcecode area. (In the following list, I have kept only a few sample repos un-commented.  You can choose to include different ones, of course.)
@@ -43,7 +43,7 @@
        #git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v2.8.2
        cd ..
