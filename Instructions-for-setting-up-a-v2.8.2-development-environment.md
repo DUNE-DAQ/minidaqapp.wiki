@@ -18,7 +18,7 @@
       dbt-create.sh -c -n N21-11-05 <work_dir>
       cd <work_dir>
       ```
-1. add the necessary repositories to the /sourcecode area. (In the following list, I have kept only a few sample repos un-commented.  You can choose to include different ones, of course.)
+1. add the necessary repositories to the /sourcecode area. (The following list has repos that have changed today.  You can choose to include different ones, of course.)
    ```
    # change directory to the "sourcecode" subdir, if possible and needed
    if [[ -d "sourcecode" ]]; then
@@ -33,19 +33,22 @@
        # finally, do the repo clones
        #git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
        #git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
-       #git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
+       git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
        #git clone https://github.com/DUNE-DAQ/dfmessages.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/trigemu.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/readout.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
+       #git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v2.8.2
+       #git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v2.8.2
+       git clone https://github.com/DUNE-DAQ/influxopmon.git -b patch/v2.8.2
+       git clone https://github.com/DUNE-DAQ/opmonlib.git -b patch/v2.8.2
+       git clone https://github.com/DUNE-DAQ/timinglibs.git -b patch/v2.8.2
        cd ..
    fi
    ```
