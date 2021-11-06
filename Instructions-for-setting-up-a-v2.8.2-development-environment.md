@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.2 software area
-05-Nov-2021 - Work in progress (the following steps have been verified to work)
+06-Nov-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [Dataformats Migration](https://docs.google.com/spreadsheets/d/1pra58aOcQB23G1zoG-FujuYmdFb2YiAqsxFJCJcx3XA), [v2.8.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091)]
 
@@ -31,19 +31,19 @@
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
        # finally, do the repo clones
-       #git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
-       #git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
+       git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
+       git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
        git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
-       #git clone https://github.com/DUNE-DAQ/dfmessages.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/dfmessages.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/trigemu.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/readout.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
        #git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v2.8.2
        git clone https://github.com/DUNE-DAQ/influxopmon.git -b patch/v2.8.2
