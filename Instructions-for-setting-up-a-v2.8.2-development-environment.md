@@ -32,7 +32,7 @@
    else
        # finally, do the repo clones
        git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
-       git clone https://github.com/DUNE-DAQ/detdataformats.git -b bugfix/size_in_uInts_multiple_defs
+       git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
        git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
        git clone https://github.com/DUNE-DAQ/dfmessages.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/trigemu.git -b patch/2.8.2
