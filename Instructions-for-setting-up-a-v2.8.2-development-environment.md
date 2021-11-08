@@ -35,13 +35,13 @@
        git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
        git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
        git clone https://github.com/DUNE-DAQ/dfmessages.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/trigemu.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/trigemu.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/readout.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/2.8.2
-       #git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
+       git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
        git clone https://github.com/DUNE-DAQ/wibmod.git -b develop
        git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
