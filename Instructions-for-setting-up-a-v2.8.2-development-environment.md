@@ -1,9 +1,9 @@
 ### Instructions for setting up a v2.8.2 software area
-08-Nov-2021 - Work in progress (the following steps have been verified to work)
+09-Nov-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [Dataformats Migration](https://docs.google.com/spreadsheets/d/1pra58aOcQB23G1zoG-FujuYmdFb2YiAqsxFJCJcx3XA), [v2.8.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091)]
 
-1. create a new software area based on the 05-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the v2.8.2 release build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -14,11 +14,11 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.8.2_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.8.1
-      dbt-create.sh -c -n N21-11-05 <work_dir>
+      setup_dbt dunedaq-v2.8.2
+      dbt-create.sh -c dunedaq-v2.8.2 <work_dir>
       cd <work_dir>
       ```
-1. add the necessary repositories to the /sourcecode area. (The following list has repos that have changed today.  You can choose to include different ones, of course.)
+1. add the necessary repositories to the /sourcecode area. (This list will shrink as the v2.8.2 release becomes more crystalized.)
    ```
    # change directory to the "sourcecode" subdir, if possible and needed
    if [[ -d "sourcecode" ]]; then
@@ -31,25 +31,8 @@
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
        # finally, do the repo clones
-       git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
-       git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
-       git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
-       git clone https://github.com/DUNE-DAQ/dfmessages.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/trigemu.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/triggeralgs.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/trigger.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/readout.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/flxlibs.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/lbrulibs.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/sspmodules.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/wibmod.git -b develop
-       git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/dqm.git -b patch/2.8.2
-       git clone https://github.com/DUNE-DAQ/appfwk.git -b patch/v2.8.2
-       git clone https://github.com/DUNE-DAQ/influxopmon.git -b patch/v2.8.2
-       git clone https://github.com/DUNE-DAQ/opmonlib.git -b patch/v2.8.2
-       git clone https://github.com/DUNE-DAQ/timinglibs.git -b patch/v2.8.2
+       git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2  # v2.3.2
+       git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2 # v4.1.3
        cd ..
    fi
    ```
