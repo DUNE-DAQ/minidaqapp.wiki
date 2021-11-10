@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.8.2 software area
-09-Nov-2021 - Work in progress (the following steps have been verified to work)
+10-Nov-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [Dataformats Migration](https://docs.google.com/spreadsheets/d/1pra58aOcQB23G1zoG-FujuYmdFb2YiAqsxFJCJcx3XA), [v2.8.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091)]
 
@@ -18,7 +18,7 @@
       dbt-create.sh -c dunedaq-v2.8.2 <work_dir>
       cd <work_dir>
       ```
-1. add the necessary repositories to the /sourcecode area. (This list will shrink as the v2.8.2 release becomes more crystalized.)
+1. (optional) add any desired repositories to the /sourcecode area. (Some samples provided here.)
    ```
    # change directory to the "sourcecode" subdir, if possible and needed
    if [[ -d "sourcecode" ]]; then
@@ -31,19 +31,15 @@
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
        # finally, do the repo clones
-       git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2  # v2.3.2
-       git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2 # v4.1.3
-       git clone https://github.com/DUNE-DAQ/influxopmon.git -b patch/v2.8.2 # v1.5.2
-       git clone https://github.com/DUNE-DAQ/opmonlib.git -b patch/v2.8.2 # v1.3.4
-       git clone https://github.com/DUNE-DAQ/timing.git -b patch/v2.8.2 # v5.7.0
-       git clone https://github.com/DUNE-DAQ/timinglibs.git -b patch/v2.8.2 # v1.4.0
+       git clone https://github.com/DUNE-DAQ/dfmodules.git -b dunedaq-v2.8.2
+       git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.8.2
        cd ..
    fi
    ```
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   dbt-build.sh
+   dbt-build.sh  # only if needed
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
