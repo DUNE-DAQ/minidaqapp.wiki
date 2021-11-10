@@ -33,6 +33,10 @@
        # finally, do the repo clones
        git clone https://github.com/DUNE-DAQ/dfmodules.git -b patch/2.8.2  # v2.3.2
        git clone https://github.com/DUNE-DAQ/minidaqapp.git -b patch/2.8.2 # v4.1.3
+       git clone https://github.com/DUNE-DAQ/influxopmon.git -b patch/v2.8.2 # v1.5.2
+       git clone https://github.com/DUNE-DAQ/opmonlib.git -b patch/v2.8.2 # v1.3.4
+       git clone https://github.com/DUNE-DAQ/timing.git -b patch/v2.8.2 # v5.7.0
+       git clone https://github.com/DUNE-DAQ/timinglibs.git -b patch/v2.8.2 # v1.4.0
        cd ..
    fi
    ```
