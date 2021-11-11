@@ -65,6 +65,13 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             cd ..
         fi
         ```
+1. edit dbt-settings and dbt-build-order files to replace dataformats with the three new packages
+   ```
+   cp -p dbt-settings dbt-settings.orig
+   sed -i '/dataformats/d' dbt-settings
+   cp -p sourcecode/dbt-build-order.cmake sourcecode/dbt-build-order.cmake.orig
+   sed -i 's/"dataformats"/"daqdataformats" "detdataformats" "detchannelmaps"/' sourcecode/dbt-build-order.cmake
+   ```
 1. setup the work area and build the software
    ```
    dbt-workarea-env
