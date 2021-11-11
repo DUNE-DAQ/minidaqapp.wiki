@@ -36,8 +36,6 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
             git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
-            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
-            git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
             git clone https://github.com/DUNE-DAQ/readout.git -b develop
             git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/timing -b develop
