@@ -31,6 +31,18 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b develop
+            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+            git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
+            git clone https://github.com/DUNE-DAQ/readout.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git  -b develop
+            git clone https://github.com/DUNE-DAQ/dataformats.git  -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
