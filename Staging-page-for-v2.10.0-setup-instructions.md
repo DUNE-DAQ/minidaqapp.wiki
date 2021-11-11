@@ -32,6 +32,9 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         else
             # finally, do the repo clones
             git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+            git clone https://github.com/DUNE-DAQ/daqdataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/detdataformats.git -b develop
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/ipm.git -b develop
