@@ -67,7 +67,7 @@
    * e.g. `nanorc mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `nanorc mdapp_4proc` itself and input the commands individually
    * &#x1F538;Please Note:&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
-   * &#x1F53A;Also Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`.
+   * &#x1F53A;Also Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
 1. You can generate a configuration with multiple readout processes by adding "--host-run" command-line options:
    1. multiple readout processes
       * `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
@@ -163,7 +163,7 @@ Many people have noticed that the first attempt (or first few attempts) to run a
 
 This is likely because the HTTP proxy environmental variables have not been unset.  Please try
 
-* `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`
+* `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`)
 
 and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
 
