@@ -203,8 +203,6 @@ and remember to re-set these env vars when you next want to interact with system
        cd timing; git checkout eflumerf/Toolbox; cd ..
        git clone https://github.com/DUNE-DAQ/trigger.git 
        cd trigger; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dataformats.git 
-       # for dataformats we use the develop so no need to specify a branch for now
        cd ..
    fi
    ```
