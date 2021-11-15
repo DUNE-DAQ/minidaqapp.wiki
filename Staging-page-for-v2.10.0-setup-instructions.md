@@ -179,7 +179,8 @@ and remember to re-set these env vars when you next want to interact with system
        echo ""
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
-git clone https://github.com/DUNE-DAQ/appfwk.git
+       # finally, do the repo clones (may fail if repo already exists)
+       git clone https://github.com/DUNE-DAQ/appfwk.git
        cd appfwk; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dfmessages.git
        cd dfmessages; git checkout feature/NetworkManager; cd ..
@@ -191,19 +192,14 @@ git clone https://github.com/DUNE-DAQ/appfwk.git
        cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/networkmanager.git
        cd networkmanager; git checkout develop; cd ..
-       git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
        git clone https://github.com/DUNE-DAQ/readout.git
        cd readout; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/timinglibs.git
        cd timinglibs; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/minidaqapp
-       cd minidaqapp; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/timing
-       cd timing; git checkout eflumerf/Toolbox; cd ..
+       cd minidaqapp; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/trigger.git 
        cd trigger; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dataformats.git 
-       # for dataformats we use the develop so no need to specify a branch for now
        cd ..
    fi
    ```
@@ -219,10 +215,7 @@ git clone https://github.com/DUNE-DAQ/appfwk.git
    ```
 1. Obtain the patched version of _nanorc_ that has NetworkManager support
    ```
-   git clone https://github.com/eflumerf/nanorc.git -b feature/NetworkManager
-   cd nanorc
-   pip install -U .
-   cd ..
+   pip install -U https://github.com/eflumerf/nanorc/archive/feature/NetworkManager.tar.gz
    ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
