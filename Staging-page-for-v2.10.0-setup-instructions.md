@@ -31,7 +31,6 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -49,8 +48,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd dfmodules; git checkout e5f4a099; cd ..
-            cd minidaqapp; git checkout 76d0b869b; cd ..
+            cd minidaqapp; git checkout 2ec39f19d; cd ..
             cd ..
         fi
         ```
