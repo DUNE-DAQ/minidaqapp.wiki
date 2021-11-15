@@ -215,7 +215,10 @@ and remember to re-set these env vars when you next want to interact with system
    ```
 1. Obtain the patched version of _nanorc_ that has NetworkManager support
    ```
-   pip install -U https://github.com/eflumerf/nanorc/archive/feature/NetworkManager.tar.gz
+   git clone https://github.com/eflumerf/nanorc.git -b develop
+   cd nanorc
+   pip install -U .
+   cd ..
    ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
