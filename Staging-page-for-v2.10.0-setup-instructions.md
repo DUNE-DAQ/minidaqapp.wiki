@@ -192,7 +192,6 @@ and remember to re-set these env vars when you next want to interact with system
        cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/networkmanager.git
        cd networkmanager; git checkout develop; cd ..
-       git clone https://github.com/DUNE-DAQ/readout.git
        git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
        cd readout; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/timinglibs.git
