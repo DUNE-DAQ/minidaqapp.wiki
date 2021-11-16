@@ -34,7 +34,8 @@ Whatever solution you use to add the proxy, the settings will be
 
 The last thing to do is to connect to the CERN grafana server at the address [http://np04-srv-009:3000](http://np04-srv-009:3000) via the configured browser. 
 
-At the welcome page, just log in, select the dashboard you want to use and start monitoring your system.
+The grafana instance is configured to prompt you directly at the main DAQ dashboard. 
+If you want to be able to edit the dashboards, you need credentials: instructions are [here](https://github.com/DUNE-DAQ/minidaqapp/wiki/Graphic-process-monitoring/_edit#how-to-get-the-credentials-for-the-cern-grafana).
 
 ## Grafana dashboards
 
@@ -63,7 +64,6 @@ The section `env` can contain a variable
 That is the number of second between `get_info()` calls. 
 The default is 10 (seconds).
 
-<!--
 ## How to get the credentials for the CERN grafana
 
 If you never logged in your page should look more or less like this ![Grafana login](https://user-images.githubusercontent.com/31312964/131863191-f219e9f3-a1d4-426c-98a9-28c6b0e8ddf6.png)
@@ -72,4 +72,4 @@ The username and password for this server has to be given to you.
 Pop a message to `#np04-daq-integration` slack channel and someone will email you the email to set the credential. 
 You will receive an email with a link to create your account. 
 It is possible that the link you will receive will start with `localhost:` in that case the link might not work. 
-Just copy it in your browser with the SOCKS proxy, and replace localhost with `np04-srv-009`, it should work. -->
+Just copy it in your browser with the SOCKS proxy, and replace localhost with `np04-srv-009`, it should work. 
