@@ -1,9 +1,9 @@
 ### Instructions for setting up a v2.10.0 software area
-02-Nov-2021 - Work in progress (the following steps have been verified to work)
+16-Nov-2021 - Work in progress (the following steps have been verified to work)
 
-[Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland, (short-term) [v2.8.2 tag collector](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091) from Alessandro.]
+[Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
-1. create a new software area based on the 24-Oct nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 16-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -14,8 +14,8 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.8.0
-      dbt-create.sh -n N21-10-24 <work_dir>
+      setup_dbt dunedaq-v2.8.2
+      dbt-create.sh -c -n N21-11-16 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -50,7 +50,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 1118e2ad3; cd ..
+            cd minidaqapp; git checkout 1083466330; cd ..
             cd ..
         fi
         ```
@@ -67,7 +67,7 @@
    * e.g. `nanorc mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `nanorc mdapp_4proc` itself and input the commands individually
    * &#x1F538;Please Note:&#x1F538; Triggers will not be generated until after a `resume` command is issued (no pause is necessary, so the order of commands to issue is: init, conf, start, resume)
-   * &#x1F53A;Also Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
+   * &#x1F53A;Also Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`.
 1. You can generate a configuration with multiple readout processes by adding "--host-run" command-line options:
    1. multiple readout processes
       * `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
@@ -163,7 +163,7 @@ Many people have noticed that the first attempt (or first few attempts) to run a
 
 This is likely because the HTTP proxy environmental variables have not been unset.  Please try
 
-* `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`)
+* `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`
 
 and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
 
@@ -181,7 +181,7 @@ and remember to re-set these env vars when you next want to interact with system
        echo ""
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
-       # finally, do the repo clones (may fail if repo already exists)
+       # do the repo clones (may fail if repo already exists, but checkout will get correct branch)
        git clone https://github.com/DUNE-DAQ/appfwk.git
        cd appfwk; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dfmessages.git
@@ -190,23 +190,23 @@ and remember to re-set these env vars when you next want to interact with system
        cd dfmodules; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/ipm.git
        cd ipm; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
-       cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/minidaqapp
+       cd minidaqapp; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/networkmanager.git
        cd networkmanager; git checkout develop; cd ..
-       git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
-       git clone https://github.com/DUNE-DAQ/readout.git
-       cd readout; git checkout feature/NetworkManager2; cd ..
-       git clone https://github.com/DUNE-DAQ/timinglibs.git
-       cd timinglibs; git checkout feature/NetworkManager2; cd ..
-       git clone https://github.com/DUNE-DAQ/minidaqapp
-       cd minidaqapp; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
+       cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/readoutlibs.git
+       cd readoutlibs; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
        git clone https://github.com/DUNE-DAQ/timing
        cd timing; git checkout eflumerf/Toolbox; cd ..
+       git clone https://github.com/DUNE-DAQ/timinglibs.git
+       cd timinglibs; git checkout feature/NetworkManager2; cd ..
+       git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
+       cd toolbox; git checkout eflumerf/RemoveReadoutUtils; cd ..
        git clone https://github.com/DUNE-DAQ/trigger.git 
        cd trigger; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dataformats.git 
-       # for dataformats we use the develop so no need to specify a branch for now
        cd ..
    fi
    ```
@@ -222,7 +222,10 @@ and remember to re-set these env vars when you next want to interact with system
    ```
 1. Obtain the patched version of _nanorc_ that has NetworkManager support
    ```
-   pip install -U https://github.com/eflumerf/nanorc/archive/feature/NetworkManager.tar.gz
+   git clone https://github.com/eflumerf/nanorc.git -b feature/NetworkManager
+   cd nanorc
+   pip install -U .
+   cd ..
    ```
 1. Generate the beginnings of a _netmgr_ configuration
    ```
