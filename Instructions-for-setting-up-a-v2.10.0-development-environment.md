@@ -188,8 +188,6 @@ and remember to re-set these env vars when you next want to interact with system
        cd dfmessages; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dfmodules.git
        cd dfmodules; git checkout feature/NetworkManager2; cd ..
-       git clone https://github.com/DUNE-DAQ/dqm.git
-       cd dpm; git checkout develop; cd ..
        git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git
        cd fdreadoutlibs; git checkout develop; cd ..
        git clone https://github.com/DUNE-DAQ/ipm.git
