@@ -216,10 +216,6 @@ and remember to re-set these env vars when you next want to interact with system
    sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "ipm" "networkmanager" "appfwk"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"ipm" "serialization"/"serialization"/' sourcecode/dbt-build-order.cmake
    ```
-1. Edit `dbt-settings` to remove the `dqm` package setup (otherwise we will still pick up the DQMProcessor plugin from CVMFS)
-   ```
-   #    "dqm bda4e7f e19:prof"
-   ```
 1. (Re)setup the work area and (re)build the software
    ```
    dbt-workarea-env
