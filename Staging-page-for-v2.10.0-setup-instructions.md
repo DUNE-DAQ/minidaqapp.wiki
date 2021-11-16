@@ -179,7 +179,7 @@ and remember to re-set these env vars when you next want to interact with system
        echo ""
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
-       # finally, do the repo clones (may fail if repo already exists)
+       # do the repo clones (may fail if repo already exists, but checkout will get correct branch)
        git clone https://github.com/DUNE-DAQ/appfwk.git
        cd appfwk; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dfmessages.git
@@ -188,17 +188,20 @@ and remember to re-set these env vars when you next want to interact with system
        cd dfmodules; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/ipm.git
        cd ipm; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
-       cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/minidaqapp
+       cd minidaqapp; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/networkmanager.git
        cd networkmanager; git checkout develop; cd ..
-       git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
-       git clone https://github.com/DUNE-DAQ/timinglibs.git
-       cd timinglibs; git checkout feature/NetworkManager2; cd ..
-       git clone https://github.com/DUNE-DAQ/minidaqapp
+       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
+       cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/readoutlibs.git
+       cd readoutlibs; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/timing
        cd timing; git checkout eflumerf/Toolbox; cd ..
-       cd minidaqapp; git checkout feature/NetworkManager2; cd ..
+       git clone https://github.com/DUNE-DAQ/timinglibs.git
+       cd timinglibs; git checkout feature/NetworkManager2; cd ..
+       git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
+       cd toolbox; git checkout eflumerf/RemoveReadoutUtils; cd ..
        git clone https://github.com/DUNE-DAQ/trigger.git 
        cd trigger; git checkout feature/NetworkManager; cd ..
        cd ..
