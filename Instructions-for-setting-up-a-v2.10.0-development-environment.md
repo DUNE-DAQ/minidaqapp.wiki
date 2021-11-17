@@ -216,7 +216,6 @@ and remember to re-set these env vars when you next want to interact with system
        git clone https://github.com/DUNE-DAQ/timinglibs.git
        cd timinglibs; git checkout feature/NetworkManager2; cd ..
        git clone https://github.com/DUNE-DAQ/toolbox.git -b develop
-       cd toolbox; git checkout eflumerf/RemoveReadoutUtils; cd ..
        git clone https://github.com/DUNE-DAQ/trigger.git 
        cd trigger; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dqm.git # Needed to rebuild DQMProcessor using fixed timinglibs
