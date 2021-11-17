@@ -223,7 +223,7 @@ and remember to re-set these env vars when you next want to interact with system
 1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and put _networkmanager_ after _ipm_, moving _ipm_ before _appfwk_.
    ```
    cp -p sourcecode/dbt-build-order.cmake sourcecode/dbt-build-order.cmake.orig
-   sed -i 's/"restcmd" "appfwk"/"restcmd" "toolbox" "ipm" "networkmanager" "appfwk"/' sourcecode/dbt-build-order.cmake
+   sed -i 's/"restcmd" "appfwk"/"restcmd" "utilities" "ipm" "networkmanager" "appfwk"/' sourcecode/dbt-build-order.cmake
    sed -i 's/"ipm" "serialization"/"serialization"/' sourcecode/dbt-build-order.cmake
    ```
 1. (Re)setup the work area and (re)build the software
