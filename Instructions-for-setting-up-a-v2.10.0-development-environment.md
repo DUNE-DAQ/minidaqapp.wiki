@@ -197,13 +197,13 @@ and remember to re-set these env vars when you next want to interact with system
        git clone https://github.com/DUNE-DAQ/dfmessages.git
        cd dfmessages; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/dfmodules.git
-       cd dfmodules; git checkout feature/NetworkManager2; cd ..
+       cd dfmodules; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git
        cd fdreadoutlibs; git checkout develop; cd ..
        git clone https://github.com/DUNE-DAQ/ipm.git
        cd ipm; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/minidaqapp
-       cd minidaqapp; git checkout feature/NetworkManager2; cd ..
+       cd minidaqapp; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/networkmanager.git
        cd networkmanager; git checkout develop; cd ..
        git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
@@ -212,7 +212,7 @@ and remember to re-set these env vars when you next want to interact with system
        cd readoutlibs; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
        git clone https://github.com/DUNE-DAQ/timinglibs.git
-       cd timinglibs; git checkout feature/NetworkManager2; cd ..
+       cd timinglibs; git checkout feature/NetworkManager; cd ..
        git clone https://github.com/DUNE-DAQ/utilities.git -b develop 
        git clone https://github.com/DUNE-DAQ/trigger.git 
        cd trigger; git checkout feature/NetworkManager; cd ..
