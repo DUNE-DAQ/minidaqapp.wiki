@@ -233,7 +233,7 @@ and remember to re-set these env vars when you next want to interact with system
    ```
 1. Obtain the patched version of _nanorc_ that has NetworkManager support
    ```
-   git clone https://github.com/eflumerf/nanorc.git -b feature/NetworkManager
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b feature/NetworkManager
    cd nanorc
    pip install -U .
    cd ..
