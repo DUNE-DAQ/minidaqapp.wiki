@@ -1,9 +1,9 @@
 ### Instructions for setting up a v2.10.0 software area
-16-Nov-2021 - Work in progress (the following steps have been verified to work)
+17-Nov-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
-1. create a new software area based on the 16-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 17-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.2
-      dbt-create.sh -c -n N21-11-16 <work_dir>
+      dbt-create.sh -c -n N21-11-17 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -33,6 +33,11 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/ndreadoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -50,7 +55,12 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 1083466330; cd ..
+            cd dqm; git checkout bda4e7f59; cd ..
+            cd readoutlibs; git checkout 047d1e06a; cd ..
+            cd fdreadoutlibs; git checkout 6a64a52ab; cd ..
+            cd ndreadoutlibs; git checkout b1c561ea; cd ..
+            cd readoutmodules; git checkout 95aac9248; cd ..
+            cd minidaqapp; git checkout 83a57911a; cd ..
             cd ..
         fi
         ```
