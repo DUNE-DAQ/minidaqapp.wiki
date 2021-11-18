@@ -182,30 +182,19 @@ and remember to re-set these env vars when you next want to interact with system
        echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
    else
        # do the repo clones (may fail if repo already exists, but checkout will get correct branch)
-       git clone https://github.com/DUNE-DAQ/appfwk.git
-       cd appfwk; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dfmessages.git
-       cd dfmessages; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/dfmodules.git
-       cd dfmodules; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git
-       cd fdreadoutlibs; git checkout develop; cd ..
-       git clone https://github.com/DUNE-DAQ/ipm.git
-       cd ipm; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/minidaqapp
-       cd minidaqapp; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/networkmanager.git
-       cd networkmanager; git checkout develop; cd ..
-       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git
-       cd nwqueueadapters; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/readoutlibs.git
-       cd readoutlibs; git checkout feature/NetworkManager; cd ..
-       git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
-       git clone https://github.com/DUNE-DAQ/timinglibs.git
-       cd timinglibs; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/dfmessages.git -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
+       git clone https://github.com/DUNE-DAQ/ipm.git -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/minidaqapp -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/NetworkManager
+       git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/NetworkManager
        git clone https://github.com/DUNE-DAQ/utilities.git -b develop 
-       git clone https://github.com/DUNE-DAQ/trigger.git 
-       cd trigger; git checkout feature/NetworkManager; cd ..
+       git clone https://github.com/DUNE-DAQ/trigger.git -b feature/NetworkManager
        git clone https://github.com/DUNE-DAQ/dqm.git # Needed to rebuild DQMProcessor using fixed timinglibs
        cd ..
    fi
