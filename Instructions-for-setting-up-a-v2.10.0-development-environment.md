@@ -1,9 +1,9 @@
 ### Instructions for setting up a v2.10.0 software area
-22-Nov-2021 - Work in progress (the following steps have been verified to work)
+23-Nov-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
-1. create a new software area based on the 21-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 23-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.2
-      dbt-create.sh -c -n N21-11-21 <work_dir>
+      dbt-create.sh -c -n N21-11-23 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
