@@ -198,6 +198,9 @@ and remember to re-set these env vars when you next want to interact with system
        git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/NetworkManager
        git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/NetworkManager
        git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/NetworkManager
+       cd timinglibs; git checkout feature/NetworkManager ; cd ..
+       git clone https://github.com/DUNE-DAQ/timing.git -b develop
+       cd timing; git checkout 8756d779 ; cd ..
        git clone https://github.com/DUNE-DAQ/utilities.git -b develop 
        git clone https://github.com/DUNE-DAQ/trigger.git -b feature/NetworkManager
        cd ..
