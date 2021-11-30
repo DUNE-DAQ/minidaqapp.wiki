@@ -3,7 +3,7 @@
 
 [Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
-1. create a new software area based on the 30-Nov nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 01-Dec nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.2
-      dbt-create.sh -c -n N21-11-30 <work_dir>
+      dbt-create.sh -c -n N21-12-01 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -33,6 +33,12 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
+            git clone https://github.com/DUNE-DAQ/logging.git -b develop
+            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
+            git clone https://github.com/DUNE-DAQ/utilities.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -50,7 +56,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd minidaqapp; git checkout 83a57911a; cd ..
+            cd minidaqapp; git checkout 2eb159b5; cd ..
             cd ..
         fi
         ```
@@ -62,7 +68,7 @@
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost -d ./frames.bin -o . -s 10 mdapp_4proc`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost --latency-buffer-size 50000 -d ./frames.bin -o . -s 10 mdapp_4proc`
 1. `nanorc <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `nanorc mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `nanorc mdapp_4proc` itself and input the commands individually
@@ -166,61 +172,6 @@ This is likely because the HTTP proxy environmental variables have not been unse
 * `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`)
 
 and remember to re-set these env vars when you next want to interact with systems on the wider web, e.g. GitHub.
-
-### Steps for development related to the NetworkManager
-
-1. Add repositories to your software area
-   ```
-   # change directory to the "sourcecode" subdir, if possible and needed
-   if [[ -d "sourcecode" ]]; then
-       cd sourcecode
-   fi
-   # double-check that we're in the correct subdir
-   current_subdir=`echo ${PWD} | xargs basename`
-   if [[ "$current_subdir" != "sourcecode" ]]; then
-       echo ""
-       echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
-   else
-       # do the repo clones
-       git clone https://github.com/DUNE-DAQ/appfwk.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/dfmessages.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/dqm.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/fdreadoutlibs.git -b develop
-       git clone https://github.com/DUNE-DAQ/ipm.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/minidaqapp -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
-       git clone https://github.com/DUNE-DAQ/nwqueueadapters.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/readoutlibs.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/readoutmodules.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/timinglibs.git -b feature/NetworkManager
-       git clone https://github.com/DUNE-DAQ/utilities.git -b develop 
-       git clone https://github.com/DUNE-DAQ/trigger.git -b feature/NetworkManager
-       cd ..
-   fi
-   ```
-1. Edit `sourcecode/dbt-build-order.cmake` to add _toolbox_ before _appfwk_ and put _networkmanager_ after _ipm_, moving _ipm_ before _appfwk_.
-   ```
-   cp -p sourcecode/dbt-build-order.cmake sourcecode/dbt-build-order.cmake.orig
-   sed -i 's/"utilities" "appfwk"/"utilities" "ipm" "networkmanager" "appfwk"/' sourcecode/dbt-build-order.cmake
-   sed -i 's/"ipm" "serialization"/"serialization"/' sourcecode/dbt-build-order.cmake
-   ```
-1. (Re)setup the work area and (re)build the software
-   ```
-   dbt-workarea-env
-   dbt-build.sh
-   ```
-1. Obtain the patched version of _nanorc_ that has NetworkManager support
-   ```
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b feature/NetworkManager
-   cd nanorc
-   pip install -U .
-   cd ..
-   ```
-1. Generate the beginnings of a _netmgr_ configuration
-   ```
-   python -m minidaqapp.nanorc.mdapp_multiru_gen -d $PWD/frames.bin -o . -s 10 --use-fake-data-producers --host-ru localhost --host-ru localhost mdapp_netmgr
-   ```
 
 <!--
 
