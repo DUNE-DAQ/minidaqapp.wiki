@@ -1,6 +1,8 @@
 ### Instructions for setting up a v2.10.0 software area
 30-Nov-2021 - Work in progress (the following steps have been verified to work)
 
+&#x1F53A;Please Note&#x1F53A; that we are working through some transition issues with switching to the _develop_ branches that have the NetworkManager changes.  We expect those to be sort out soon, but there may be a little instability in these instructions and the resulting software areas in the meantime.  &#x1F53A;Also, please note&#x1F53A; that the instructions at the bottom of this page that described the special steps for NetworkManager-related development have been removed since the _feature/NetworkManager_ branches have been deleted as part of the merges to _develop_ branches.
+
 [Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
 1. create a new software area based on the 01-Dec nightly build (see step 1.iv for the exact `dbt-create` command to use)
