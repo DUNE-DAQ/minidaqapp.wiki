@@ -1,11 +1,11 @@
 ### Instructions for setting up a v2.10.0 software area
-30-Nov-2021 - Work in progress (the following steps have been verified to work)
+02-Dec-2021 - Work in progress (the following steps have been verified to work)
 
-&#x1F53A;Please Note&#x1F53A; that we are working through some transition issues with switching to the _develop_ branches that have the NetworkManager changes.  We expect those to be sort out soon, but there may be a little instability in these instructions and the resulting software areas in the meantime.  &#x1F53A;Also, please note&#x1F53A; that the instructions at the bottom of this page that described the special steps for NetworkManager-related development have been removed since the _feature/NetworkManager_ branches have been deleted as part of the merges to _develop_ branches.
+&#x1F53A;Please Note&#x1F53A; that the instructions at the bottom of this page that described the special steps for NetworkManager-related development have been removed since the _feature/NetworkManager_ branches have been deleted as part of the merges to _develop_ branches.
 
 [Here are some reference links: [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
-1. create a new software area based on the 01-Dec nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 02-Dec nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -17,7 +17,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.2
-      dbt-create.sh -c -n N21-12-01 <work_dir>
+      dbt-create.sh -c -n N21-12-02 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -35,12 +35,6 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/ipm.git -b develop
-            git clone https://github.com/DUNE-DAQ/logging.git -b develop
-            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
-            git clone https://github.com/DUNE-DAQ/utilities.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
