@@ -62,7 +62,7 @@
             cd readoutlibs; git checkout 07e401059; cd ..
             cd readoutmodules; git checkout b53c2dd04; cd ..
             cd timinglibs; git checkout 97a62ac33; cd ..
-            cd minidaqapp; git checkout 8af88236; cd ..
+            cd minidaqapp; git checkout c750aed9; cd ..
             cd ..
         fi
         ```
