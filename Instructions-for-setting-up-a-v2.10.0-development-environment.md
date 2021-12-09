@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.10.0 software area
-08-Dec-2021 - Work in progress (the following steps have been verified to work)
+09-Dec-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that the instructions at the bottom of this page that described the special steps for NetworkManager-related development have been removed since the _feature/NetworkManager_ branches have been deleted as part of the merges to _develop_ branches.
 
@@ -35,6 +35,11 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutlibs.git -b develop
+            git clone https://github.com/DUNE-DAQ/readoutmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -52,6 +57,11 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
+            cd dfmessages; git checkout 3def1f289; cd ..
+            cd dqm; git checkout 6a7428d250; cd ..
+            cd readoutlibs; git checkout 07e401059; cd ..
+            cd readoutmodules; git checkout b53c2dd04; cd ..
+            cd timinglibs; git checkout 97a62ac33; cd ..
             cd minidaqapp; git checkout 8af88236; cd ..
             cd ..
         fi
