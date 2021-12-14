@@ -183,7 +183,6 @@ and remember to re-set these env vars when you next want to interact with system
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/dfo
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b feature/dfo
             git clone https://github.com/DUNE-DAQ/trigger.git -b feature/dfo
-            git clone https://github.com/DUNE-DAQ/ipm.git -b eflumerf/OneMessageAtATime
             git clone https://github.com/DUNE-DAQ/dqm.git -b kbiery/TryToAvoidCrash
             cd ..
         fi
