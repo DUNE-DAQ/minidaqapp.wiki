@@ -179,10 +179,10 @@ and remember to re-set these env vars when you next want to interact with system
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/dfmessages.git -b feature/dfo
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b feature/dfo
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b feature/dfo
-            git clone https://github.com/DUNE-DAQ/trigger.git -b feature/dfo
+            git clone https://github.com/DUNE-DAQ/dfmessages.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             cd ..
         fi
