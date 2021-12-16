@@ -33,7 +33,9 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
             git clone https://github.com/DUNE-DAQ/dqm.git -b develop
+            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
             git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
@@ -53,10 +55,12 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
+            cd dfmodules; git checkout 3dd7c7fe0; cd ..
             cd dqm; git checkout 7bc9c666; cd ..
+            cd networkmanager; git checkout 8cde14b7; cd ..
             cd trigger; git checkout dec0831f; cd ..
             cd triggeralgs; git checkout 31df0d46; cd ..
-            cd minidaqapp; git checkout 6c090fa65; cd ..
+            cd minidaqapp; git checkout e7061d591; cd ..
             cd ..
         fi
         ```
