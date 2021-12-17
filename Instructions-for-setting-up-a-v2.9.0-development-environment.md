@@ -3,7 +3,7 @@
 
 [Here are some reference links: [v2.9.0 tag collector spreadsheet](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091) from Alessandro, [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
-1. create a new software area based on the 16-Dec nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the 17-Dec nightly build (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -15,7 +15,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.8.2
-      dbt-create.sh -c -n N21-12-16 <work_dir>
+      dbt-create.sh -c -n N21-12-17 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -33,12 +33,12 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/appfwk.git -b develop
+            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
             git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/dqm.git -b develop
             git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
             git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-            git clone https://github.com/DUNE-DAQ/triggeralgs.git -b develop
+            git clone https://github.com/DUNE-DAQ/timing.git -b develop
+            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
@@ -56,28 +56,25 @@
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd appfwk; git checkout 8a0558d11; cd ..
-            cd dfmodules; git checkout 3dd7c7fe0; cd ..
-            cd dqm; git checkout c2346cfba; cd ..
-            cd networkmanager; git checkout 8cde14b7; cd ..
-            cd trigger; git checkout dec0831f; cd ..
-            cd triggeralgs; git checkout 31df0d46; cd ..
-            cd minidaqapp; git checkout f6746d5b; cd ..
+            cd detchannelmaps; git checkout v1.0.3; cd ..
+            cd dfmodules; git checkout v2.4.0; cd ..
+            cd networkmanager; git checkout v1.0.2; cd ..
+            cd trigger; git checkout v1.2.0; cd ..
+            cd timing; git checkout ; cd ..
+            cd timinglibs; git checkout v6.0.0; cd ..
+            cd minidaqapp; git checkout v4.2.0; cd ..
             cd ..
         fi
         ```
-       For ambitious folks:
-        ```
-        cd sourcecode
-        cd networkmanager; git checkout eflumerf/ProtectListenerCallback; cd ..
-        cd ..
-        #git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-        #cd nanorc ; pip install -U .; cd ..
-        ```   
 1. setup the work area and build the software
    ```
    dbt-workarea-env
    dbt-build.sh
+   ```
+1. install the latest version of nanorc
+   ```
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+   cd nanorc ; pip install -U .; cd ..
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
