@@ -70,7 +70,6 @@
         ```
         cd sourcecode
         cd networkmanager; git checkout eflumerf/ProtectListenerCallback; cd ..
-        cd minidaqapp; git checkout plasorak/logs; cd ..
         cd ..
         #git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
         #cd nanorc ; pip install -U .; cd ..
