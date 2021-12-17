@@ -42,6 +42,7 @@
             git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
             cd ..
         fi
+
         ```
     1. check out specific commits (has directory checking; can all be copy/pasted)
         ```
@@ -65,16 +66,19 @@
             cd minidaqapp; git checkout v4.2.0; cd ..
             cd ..
         fi
+
         ```
 1. setup the work area and build the software
    ```
    dbt-workarea-env
    dbt-build.sh
+
    ```
 1. install the latest version of nanorc
    ```
    git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
    cd nanorc ; pip install -U .; cd ..
+
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
