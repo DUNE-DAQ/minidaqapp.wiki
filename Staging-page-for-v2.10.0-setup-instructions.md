@@ -54,28 +54,25 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
         else
             # finally, do the desired checkouts
-            cd appfwk; git checkout 8a0558d11; cd ..
-            cd dfmodules; git checkout 3dd7c7fe0; cd ..
-            cd dqm; git checkout c2346cfba; cd ..
-            cd networkmanager; git checkout 8cde14b7; cd ..
-            cd trigger; git checkout dec0831f; cd ..
-            cd triggeralgs; git checkout 31df0d46; cd ..
-            cd minidaqapp; git checkout f6746d5b; cd ..
+            cd detchannelmaps; git checkout v1.0.3; cd ..
+            cd dfmodules; git checkout v2.4.0; cd ..
+            cd networkmanager; git checkout v1.0.2; cd ..
+            cd trigger; git checkout v1.2.0; cd ..
+            cd timing; git checkout ; cd ..
+            cd timinglibs; git checkout v6.0.0; cd ..
+            cd minidaqapp; git checkout v4.2.0; cd ..
             cd ..
         fi
         ```
-       For ambitious folks:
-        ```
-        cd sourcecode
-        cd networkmanager; git checkout eflumerf/ProtectListenerCallback; cd ..
-        cd ..
-        #git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
-        #cd nanorc ; pip install -U .; cd ..
-        ```   
 1. setup the work area and build the software
    ```
    dbt-workarea-env
    dbt-build.sh
+   ```
+1. install the latest version of nanorc
+   ```
+   git clone https://github.com/DUNE-DAQ/nanorc.git -b develop
+   cd nanorc ; pip install -U .; cd ..
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
