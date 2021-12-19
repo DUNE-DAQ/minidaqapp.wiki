@@ -1,9 +1,9 @@
 ### Instructions for setting up a v2.9.0 software area
-17-Dec-2021 - Work in progress (the following steps have been verified to work)
+19-Dec-2021 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.9.0 tag collector spreadsheet](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091) from Alessandro, [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
-1. create a new software area based on the 17-Dec nightly build (see step 1.iv for the exact `dbt-create` command to use)
+1. create a new software area based on the v2.9.0 release (see step 1.iv for the exact `dbt-create` command to use)
    1. The steps for this are based on the [latest instructions for daq-buildtools](https://dune-daq-sw.readthedocs.io/en/latest/packages/daq-buildtools)
    1. As always, you should verify that your computer has access to _/cvmfs/dunedaq.opensciencegrid.org_
    1. If you are using one of the _np04daq_ computers, enable the web proxy:
@@ -14,12 +14,12 @@
       ```
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-      setup_dbt dunedaq-v2.8.2
-      dbt-create.sh -c -n N21-12-17 <work_dir>
+      setup_dbt dunedaq-v2.9.0
+      dbt-create.sh -c dunedaq-v2.9.0 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
-1. add any necessary repositories to the /sourcecode area. These will be packages that have **very** recent changes that didn't get included in the nightly build.  This step is split into two parts: the cloning of the repositories (with appropriate choices for the branches), and checkouts of particular commits. From these two, you can choose what level of latest-and-greatest code you use. Choosing the HEAD of the respective branches (Step 2.i alone) will get you the truly latest code, but this choice has the possibility of a little bit of instability. Choosing the suggested commit hashes (Steps 2.i and 2.ii) will give you recent code that has been verified to build and run. 
+1. add any desired repositories to the /sourcecode area. Since your work area will be based on a released set of software, there may not be any desired repos to be cloned.  But one is provided here, as an example.
    1. clone the repositories (the following block has some extra directory checking; it can all be copy/pasted into your shell window)
         ```
         # change directory to the "sourcecode" subdir, if possible and needed
@@ -32,38 +32,8 @@
             echo ""
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
-            # finally, do the repo clones
-            git clone https://github.com/DUNE-DAQ/detchannelmaps.git -b develop
-            git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
-            git clone https://github.com/DUNE-DAQ/networkmanager.git -b develop
-            git clone https://github.com/DUNE-DAQ/trigger.git -b develop
-            git clone https://github.com/DUNE-DAQ/timing.git -b develop
-            git clone https://github.com/DUNE-DAQ/timinglibs.git -b develop
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
-            cd ..
-        fi
-
-        ```
-    1. check out specific commits (has directory checking; can all be copy/pasted)
-        ```
-        # change directory to the "sourcecode" subdir, if possible and needed
-        if [[ -d "sourcecode" ]]; then
-            cd sourcecode
-        fi
-        # double-check that we're in the correct subdir
-        current_subdir=`echo ${PWD} | xargs basename`
-        if [[ "$current_subdir" != "sourcecode" ]]; then
-            echo ""
-            echo "*** Current working directory is not \"sourcecode\", skipping specific commit checkouts"
-        else
-            # finally, do the desired checkouts
-            cd detchannelmaps; git checkout v1.0.3; cd ..
-            cd dfmodules; git checkout v2.4.0; cd ..
-            cd networkmanager; git checkout v1.0.2; cd ..
-            cd trigger; git checkout v1.2.0; cd ..
-            cd timing; git checkout ; cd ..
-            cd timinglibs; git checkout v6.0.0; cd ..
-            cd minidaqapp; git checkout v4.2.0; cd ..
+            # finally, do the repo clone(s)
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.9.0
             cd ..
         fi
 
@@ -74,16 +44,10 @@
    dbt-build.sh
 
    ```
-1. install the latest version of nanorc
-   ```
-   git clone https://github.com/DUNE-DAQ/nanorc.git -b v2.0.9
-   cd nanorc ; pip install -U .; cd ..
-
-   ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
 1. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost --latency-buffer-size 50000 -d ./frames.bin -o . -s 10 mdapp_4proc`
+   * e.g. `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_4proc`
 1. `nanorc <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `nanorc mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `nanorc mdapp_4proc` itself and input the commands individually
@@ -95,7 +59,7 @@
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
    * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
-   * `setup_dbt dunedaq-v2.8.0`
+   * `setup_dbt dunedaq-v2.9.0`
    * `dbt-workarea-env`
    * `dbt-build.sh`  # if needed
 
@@ -136,7 +100,7 @@ It is also possible to monitor the system using a [graphic interface](https://gi
 ### Steps to enable and view TRACE debug messages 
 
 Here are suggested steps for enabling and viewing debug messages in the TRACE memory buffer:
-* set up your software area, if needed (e.g. `cd <work_dir>; source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh; setup_dbt dunedaq-v2.8.0; dbt-workarea-env`)
+* set up your software area, if needed (e.g. `cd <work_dir>; source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh; setup_dbt dunedaq-v2.9.0; dbt-workarea-env`)
 * `export TRACE_FILE=$DBT_AREA_ROOT/log/${USER}_dunedaq.trace`
    * this tells TRACE which file on disk to use for its memory buffer, and in this way, enables TRACE in your shell environment and in subsequent runs of the system with `nanorc`.
 * run the application using the `nanorc` commands described above
