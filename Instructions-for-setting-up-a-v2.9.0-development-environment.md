@@ -33,7 +33,7 @@
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b dunedaq-v2.9.0
+            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b v4.2.0
             cd ..
         fi
 
