@@ -1,5 +1,7 @@
 ### Instructions for setting up a v2.9.0 software area
-19-Dec-2021 - Work in progress (the following steps have been verified to work)
+21-Dec-2021 - Work in progress (the following steps have been verified to work)
+
+&#x1F53A;Please Note&#x1F53A; that if you are running these instructions on _lxplus_, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).  Another note: the release was updated with a newer version of `nanorc` late on 21-Dec.  A third note is that these instructions have been updated to use the new Python-based versions of `dbt-create` and `dbt-build`.
 
 [Here are some reference links: [v2.9.0 tag collector spreadsheet](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091) from Alessandro, [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
@@ -15,7 +17,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.9.0
-      dbt-create.sh -c dunedaq-v2.9.0 <work_dir>
+      dbt-create.py -c dunedaq-v2.9.0 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
@@ -41,7 +43,7 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   dbt-build.sh
+   dbt-build.py
 
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
@@ -51,7 +53,8 @@
 1. `nanorc <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `nanorc mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `nanorc mdapp_4proc` itself and input the commands individually
-   * &#x1F53A;Also Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
+   * &#x1F53A;Please Note:&#x1F53A; On the np04 DAQ cluster, the HTTP proxy must be disabled in order to get _nanorc_ to run correctly.  This can be done with `source ~np04daq/bin/web_proxy.sh -u` (which runs `unset HTTPS_PROXY; unset HTTP_PROXY; unset https_proxy; unset http_proxy`).
+   * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
 1. You can generate a configuration with multiple readout processes by adding "--host-run" command-line options:
    1. multiple readout processes
       * `python -m minidaqapp.nanorc.mdapp_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
@@ -61,7 +64,7 @@
    * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
    * `setup_dbt dunedaq-v2.9.0`
    * `dbt-workarea-env`
-   * `dbt-build.sh`  # if needed
+   * `dbt-build.py`  # if needed
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
@@ -137,7 +140,7 @@ In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/Net
 .../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkObjectReceiver.hpp:14:10: fatal error: nwqueueadapters/networkobjectreceiver/Nljs.hpp: No such file or directory
 ```
 
-If this occurs, simply re-run `dbt-build.sh`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
+If this occurs, simply re-run `dbt-build.py`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
 
 ### Occasional command timeouts at the start of the day
 
