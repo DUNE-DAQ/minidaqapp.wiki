@@ -1,7 +1,7 @@
 ### Instructions for setting up a v2.9.0 software area
 21-Dec-2021 - Work in progress (the following steps have been verified to work)
 
-&#x1F53A;Please Note&#x1F53A; that if you are running these instructions on _lxplus_, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).  Another note: the release was updated with a newer version of `nanorc` late on 21-Dec.  A third note is that these instructions have been updated to use the new Python-based versions of `dbt-create` and `dbt-build`.
+&#x1F53A;Please Note&#x1F53A; that if you are running these instructions on _lxplus_, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).  Another note: the _dunedaq-v2.9.0_ release was updated with a newer version of `nanorc` late on 21-Dec.  A third note is that these instructions have been updated to use the new Python-based version of `dbt-build`. If you notice problems, please fall back to `dbt-build.sh`.
 
 [Here are some reference links: [v2.9.0 tag collector spreadsheet](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091) from Alessandro, [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
@@ -17,7 +17,7 @@
       cd <directory_above_where_you_want_the_new_v2.10_software_area>
       source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
       setup_dbt dunedaq-v2.9.0
-      dbt-create.py -c dunedaq-v2.9.0 <work_dir>
+      dbt-create.sh -c dunedaq-v2.9.0 <work_dir>
       cd <work_dir>
       ```
    1. Please note that if you are following these instructions on a computer on which the MiniDAQ has never been run before, there are several _system_ packages that may need to be installed on that computer.  These are mentioned in [this script](https://github.com/DUNE-DAQ/daq-docker/blob/develop/sl7-minimal/Dockerfile).  To check whether a particular one is already installed, you can use a command like `yum list libzstd` and check whether the package is listed under `Installed Packages`.
