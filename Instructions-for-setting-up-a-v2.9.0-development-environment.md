@@ -1,5 +1,5 @@
 ### Instructions for setting up a v2.9.0 software area
-21-Dec-2021 - Work in progress (the following steps have been verified to work)
+22-Dec-2021 - Work in progress (the following steps have been verified to work)
 
 &#x1F53A;Please Note&#x1F53A; that if you are running these instructions on _lxplus_, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).  Another note: the _dunedaq-v2.9.0_ release was updated with a newer version of `nanorc` late on 21-Dec.  A third note is that these instructions have been updated to use the new Python-based version of `dbt-build`. If you notice problems, please fall back to `dbt-build.sh`.
 
