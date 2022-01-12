@@ -1,7 +1,5 @@
 ### Instructions for setting up a v2.9.0 software area
-22-Dec-2021 - Work in progress (the following steps have been verified to work)
-
-&#x1F53A;Please Note&#x1F53A; that if you are running these instructions on _lxplus_, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).  Another note: the _dunedaq-v2.9.0_ release was updated with a newer version of `nanorc` late on 21-Dec.  A third note is that these instructions have been updated to use the new Python-based version of `dbt-build`. If you notice problems, please fall back to `dbt-build.sh`.
+12-Jan-2022 - Work in progress (the following steps have been verified to work)
 
 [Here are some reference links: [v2.9.0 tag collector spreadsheet](https://docs.google.com/spreadsheets/d/1yPNWi11mpVNB_TaaNvQZuzVSt3k9S34a1sUFM_WBHfk/edit#gid=255871091) from Alessandro, [NetworkManager test spreadsheet](https://docs.google.com/spreadsheets/d/1NqdNMQ3-yPoeReD2q7fDY6vnu-GU7sodmwobB8_GPNU/edit?usp=sharing) from Marco, [NP04 hardware allocation (incl. computers)](https://docs.google.com/spreadsheets/d/1bsnlsszfXwNB1DaFwFpp12C3DXOrPdeaqSblNWqrpI0/edit#gid=274982730) from Roland.]
 
@@ -43,7 +41,7 @@
 1. setup the work area and build the software
    ```
    dbt-workarea-env
-   dbt-build.py
+   dbt-build.sh
 
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
@@ -64,7 +62,7 @@
    * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
    * `setup_dbt dunedaq-v2.9.0`
    * `dbt-workarea-env`
-   * `dbt-build.py`  # if needed
+   * `dbt-build.sh`  # if needed
 
 ### Instructions for using the `hdf5_dump.py` script
 This script can be used to print out information from the HDF5 raw data files.  To invoke it use
@@ -140,7 +138,7 @@ In file included from .../sourcecode/nwqueueadapters/include/nwqueueadapters/Net
 .../sourcecode/nwqueueadapters/include/nwqueueadapters/NetworkObjectReceiver.hpp:14:10: fatal error: nwqueueadapters/networkobjectreceiver/Nljs.hpp: No such file or directory
 ```
 
-If this occurs, simply re-run `dbt-build.py`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
+If this occurs, simply re-run `dbt-build.sh`, and the build should succeed on the second attempt. (If it does not, please report the problem on the #np04-daq-integration slack channel).
 
 ### Occasional command timeouts at the start of the day
 
