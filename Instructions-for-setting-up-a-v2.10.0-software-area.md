@@ -61,8 +61,7 @@
       * `nanorc mdapp_Nproc ...`
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
-   * `source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh`
-   * `setup_dbt dunedaq-v2.9.0`
+   * `source ./dbt-env.sh`
    * `dbt-workarea-env`
    * `dbt-build.py`  # if needed
 
