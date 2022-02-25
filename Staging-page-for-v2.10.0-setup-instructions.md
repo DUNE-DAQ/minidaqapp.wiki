@@ -39,6 +39,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
         else
             # finally, do the repo clone(s)
             git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
+            git clone https://github.com/DUNE-DAQ/dfmodules.git -b kbiery/integtest_tweaks
+            git clone https://github.com/DUNE-DAQ/integrationtest.git -b kbiery/confgen_name_is_script
             cd ..
         fi
 
@@ -47,6 +49,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    ```
    dbt-workarea-env
    dbt-build.py
+   cd sourcecode/integrationtest ; pip install -U . ; cd ..
 
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
