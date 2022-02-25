@@ -38,7 +38,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
             echo "*** Current working directory is not \"sourcecode\", skipping repo clones"
         else
             # finally, do the repo clone(s)
-            git clone https://github.com/DUNE-DAQ/minidaqapp.git -b develop
+            git clone https://github.com/DUNE-DAQ/daqconf.git -b develop
             cd ..
         fi
 
@@ -51,8 +51,8 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    ```
 1. download a raw data file ([CERNBox link](https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download)) and put it into ./ (if you put the data anywhere else you'll need to specify that location when you run the `confgen` scripts below).
    * e.g. `curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download`
-1. `python -m minidaqapp.newconf.mdapp_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
-   * e.g. `python -m minidaqapp.newconf.mdapp_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_4proc`
+1. `daqconf_multiru_gen --host-ru localhost <other_options> <subdir name to use for generated config files>`
+   * e.g. `daqconf_multiru_gen --host-ru localhost --latency-buffer-size 200000 -d ./frames.bin -o . -s 10 mdapp_4proc`
 1. `nanorc <config name> boot init conf start <run number> wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * e.g. `nanorc mdapp_4proc boot init conf start 111 wait 2 resume wait 60 pause wait 2 stop scrap terminate`
    * or, you can simply invoke `nanorc mdapp_4proc` itself and input the commands individually
@@ -60,7 +60,7 @@ Warning: this page does not contain the official instructions.  Instead, it is a
    * &#x1F53A;Also Please Note:&#x1F53A; On lxplus, you may need to use the "`--kerberos`" option to `nanorc` in order to get the DAQ applications to boot (e.g. `nanorc --kerberos <other options and arguments>`).
 1. You can generate a configuration with multiple readout processes by adding "--host-run" command-line options:
    1. multiple readout processes
-      * `python -m minidaqapp.newconf.mdapp_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
+      * `daqconf_multiru_gen --host-ru localhost --host-ru localhost [...] <other_options> mdapp_Nproc`
       * `nanorc mdapp_Nproc ...`
 1. When you return to working with the software area after logging out, the steps that you'll need to redo are the following:
    * `cd <work_dir>`
