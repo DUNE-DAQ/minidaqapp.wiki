@@ -1,5 +1,5 @@
-### Instructions for setting up a v2.10.0 software area
-18-Feb-2022 - Work in progress (the following steps have been verified to work)
+### (&#x1F53A;DEPRECATED&#x1F53A;) Instructions for setting up a v2.10.0 software area
+26-Feb-2022 - These instructions are only valid for Nightly builds earlier than 25-Feb-2022.  Please see the newer instructions here: [https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-a-v2.10.0-software-area](https://github.com/DUNE-DAQ/daqconf/wiki/Instructions-for-setting-up-a-v2.10.0-software-area).
 
 &#x1F53A;Please Note:&#x1F53A; as of 09-Feb, these instructions have been updated to use the _newconf_ configuration generation, and they now include a side-note on how to create a software area on a CS8 node (_hint:_ use the yy-mm-dd-**cs8** nightly build identifier).
 
